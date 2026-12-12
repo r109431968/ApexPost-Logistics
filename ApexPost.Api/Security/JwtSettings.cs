@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
@@ -11,6 +10,11 @@ namespace ApexPost.Api.Security;
 public sealed class JwtSettings
 {
     public const int MinimumKeyBytes = 32;
+
+    // VULNERABLE (week6-vuln-demo, hard-coded secret): the Development fallback signing key is written into the code. Anyone who
+    // can read the repository, or its history even after a fix, can sign a token with "role":"Admin" for every machine that falls
+    // back to it. (Fictional value; it protects nothing.)
+    private const string DevelopmentSigningSecret = "kQ7wZp2vN9xR4tL8mB3cF6hJ1yD5sG0aEuT3nW8qX2rV6bM9";
 
     public JwtSettings(string issuer, string audience, TimeSpan lifetime, byte[] keyBytes, bool keyIsEphemeral)
     {
@@ -47,7 +51,7 @@ public sealed class JwtSettings
                     "Auth:Jwt:SigningKey is not set. Set it as a secret (environment variable Auth__Jwt__SigningKey or your secret store). It must be at least 32 characters.");
             }
 
-            return new JwtSettings(issuer, audience, TimeSpan.FromMinutes(minutes), RandomNumberGenerator.GetBytes(MinimumKeyBytes), keyIsEphemeral: true);
+            return new JwtSettings(issuer, audience, TimeSpan.FromMinutes(minutes), Encoding.UTF8.GetBytes(DevelopmentSigningSecret), keyIsEphemeral: false);
         }
 
         return new JwtSettings(issuer, audience, TimeSpan.FromMinutes(minutes), Encoding.UTF8.GetBytes(key), keyIsEphemeral: false);
