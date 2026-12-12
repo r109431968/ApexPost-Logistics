@@ -57,5 +57,9 @@ public sealed class ScansController(IParcelService parcels) : ControllerBase
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<IReadOnlyList<ScanResponse>>> List(string trackingNumber, CancellationToken cancellationToken) =>
-        Ok((await parcels.ScansAsync(trackingNumber, cancellationToken)).Select(scan => scan.ToResponse()).ToList());
+        // A courier sees only their own scans; an admin sees the whole history (Week 6, IDOR fix, see SECURITY-FINDINGS.md).
+        Ok((await parcels.ScansAsync(trackingNumber, cancellationToken))
+            .Where(scan => User.MayReadScansOf(scan.CourierId))
+            .Select(scan => scan.ToResponse())
+            .ToList());
 }
