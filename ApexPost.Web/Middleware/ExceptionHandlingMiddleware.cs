@@ -22,22 +22,28 @@ public sealed class ExceptionHandlingMiddleware(
         }
         catch (Exception exception)
         {
-            var known = ProblemMapping.TryMap(exception, out var status, out var title, out var message);
-
-            if (known)
-                logger.LogWarning("Request rejected with {Status}: {Message}", status, exception.Message);
-            else
-                logger.LogError(exception, "Unhandled exception while processing the request.");
-
-            if (context.Response.HasStarted)
-            {
-                logger.LogWarning("The response had already started, so the error page could not be sent.");
-                return;
-            }
-
-            context.Response.Clear();
-            var detail = environment.IsDevelopment() && !known ? exception.ToString() : message;
-            await ProblemWriter.WriteAsync(context, status, title, detail);
+            await WriteProblemAsync(context, exception);
         }
+    }
+
+    // Week 6 (A1, Sonar S3776): complexity 12 -> 5 + 5. Catching and answering are now two methods.
+    private async Task WriteProblemAsync(HttpContext context, Exception exception)
+    {
+        var known = ProblemMapping.TryMap(exception, out var status, out var title, out var message);
+
+        if (known)
+            logger.LogWarning("Request rejected with {Status}: {Message}", status, exception.Message);
+        else
+            logger.LogError(exception, "Unhandled exception while processing the request.");
+
+        if (context.Response.HasStarted)
+        {
+            logger.LogWarning("The response had already started, so the error page could not be sent.");
+            return;
+        }
+
+        context.Response.Clear();
+        var detail = environment.IsDevelopment() && !known ? exception.ToString() : message;
+        await ProblemWriter.WriteAsync(context, status, title, detail);
     }
 }

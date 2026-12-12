@@ -38,7 +38,7 @@ Sign in with `admin` (everything) or `courier007` (read-only, may change a statu
 | Errors | One component, `ApiErrorAlert`, for every page | Same look everywhere: heading by status, the API's title/detail, field errors and the **trace id** (the same id as in the API logs and the trace view). |
 | Paging and filtering | Server side (`page`, `pageSize`, `status`, `city` of `GET /api/v2/shipments`) | Never loads all shipments into the browser or the circuit. The dashboard links straight to a filtered list (`/shipments?status=InTransit`). |
 | Telemetry | Every API call is a custom span `ApexPost.Admin.<operation>`; logs go through the same Serilog conventions as the API | One trace shows Admin -> API -> SQL (OBSERVABILITY.md). |
-| Security headers | CSP `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none' ...`, nosniff, X-Frame-Options DENY | Blazor Server needs no inline script and no `eval`. `'unsafe-inline'` for styles only, for Blazor's reconnect UI. |
+| Security headers | CSP `default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none' ...`, nosniff, X-Frame-Options DENY | Blazor Server needs no inline script, no inline style and no `eval`, so nothing `unsafe-*` is allowed (Sonar S7039 was raised on a first version that allowed inline styles; fixed). |
 | Output encoding | Razor's normal encoding everywhere, no `MarkupString` | Text from the API (problem details, names) cannot inject markup. |
 
 ## 3. Structure

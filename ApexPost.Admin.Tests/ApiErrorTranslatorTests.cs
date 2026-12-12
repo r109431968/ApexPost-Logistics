@@ -7,6 +7,7 @@ namespace ApexPost.Admin.Tests;
 public class ApiErrorTranslatorTests
 {
     private static readonly IReadOnlyDictionary<string, IEnumerable<string>> NoHeaders = new Dictionary<string, IEnumerable<string>>();
+    private static readonly string[] PhoneError = ["The phone number is not valid."];
 
     [Fact]
     public void ValidationProblem_KeepsEveryFieldError()
@@ -27,7 +28,7 @@ public class ApiErrorTranslatorTests
 
         Assert.Equal(400, error.Status);
         Assert.Equal("Some values are not valid", error.Heading);
-        Assert.Equal(new[] { "The phone number is not valid." }, error.FieldErrors["recipientPhone"]);
+        Assert.Equal(PhoneError, error.FieldErrors["recipientPhone"]);
         Assert.Equal(2, error.FieldErrors.Count);
     }
 

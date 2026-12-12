@@ -52,32 +52,28 @@ public sealed class IpRestrictionMiddleware(
         await next(context);
     }
 
+    // Week 6 (A1, Sonar S3776): complexity 17 -> 1 + 4. One method per question: "which address is this?" and
+    // "does this one entry allow it?".
     private static bool IsAllowed(IPAddress remote, string[] allowList)
     {
-        if (remote.IsIPv4MappedToIPv6)
-            remote = remote.MapToIPv4();
+        var caller = AsIPv4WhenMapped(remote);
+        return allowList.Any(entry => Allows(entry, caller));
+    }
 
-        foreach (var entry in allowList)
-        {
-            if (string.IsNullOrWhiteSpace(entry))
-                continue;
+    /// <summary>::ffff:127.0.0.1 and 127.0.0.1 are the same caller.</summary>
+    private static IPAddress AsIPv4WhenMapped(IPAddress address) =>
+        address.IsIPv4MappedToIPv6 ? address.MapToIPv4() : address;
 
-            var text = entry.Trim();
+    /// <summary>One allow-list entry: a network in CIDR form (10.0.0.0/8) or a single address. An empty entry allows nobody.</summary>
+    private static bool Allows(string entry, IPAddress caller)
+    {
+        if (string.IsNullOrWhiteSpace(entry))
+            return false;
 
-            if (text.Contains('/'))
-            {
-                if (IPNetwork.TryParse(text, out var network) && network.Contains(remote))
-                    return true;
-            }
-            else if (IPAddress.TryParse(text, out var address))
-            {
-                if (address.IsIPv4MappedToIPv6)
-                    address = address.MapToIPv4();
-                if (address.Equals(remote))
-                    return true;
-            }
-        }
+        var text = entry.Trim();
+        if (text.Contains('/'))
+            return IPNetwork.TryParse(text, out var network) && network.Contains(caller);
 
-        return false;
+        return IPAddress.TryParse(text, out var address) && AsIPv4WhenMapped(address).Equals(caller);
     }
 }

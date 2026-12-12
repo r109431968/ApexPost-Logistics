@@ -107,6 +107,7 @@ public sealed class ParcelService(
         var duplicates = 0;
         var status = parcel.Status;
 
+        // Week 6 (A1, Sonar S3776): complexity 13 -> 7. The rejection rules and the saving moved into two small methods below.
         foreach (var scan in scans.OrderBy(scan => scan.ScannedAtUtc))
         {
             if (alreadyStored.Contains(scan.ScanId) || !seenInThisBatch.Add(scan.ScanId))
@@ -115,15 +116,9 @@ public sealed class ParcelService(
                 continue;
             }
 
-            if (scan.ScannedAtUtc > now + ClockSkew)
+            if (RejectionReason(scan, status, now) is { } reason)
             {
-                rejected.Add(new ScanRejection(scan.ScanId, "The scan time is in the future."));
-                continue;
-            }
-
-            if (ParcelTransitions.IsFinal(status))
-            {
-                rejected.Add(new ScanRejection(scan.ScanId, $"The shipment is already {status}, so no more scans are accepted."));
+                rejected.Add(new ScanRejection(scan.ScanId, reason));
                 continue;
             }
 
@@ -133,19 +128,39 @@ public sealed class ParcelService(
                 status = next;
         }
 
-        if (accepted.Count > 0)
-        {
-            await parcels.AddScansAsync(trackingNumber, courierId, accepted, now, cancellationToken);
-
-            if (status != parcel.Status)
-                await parcels.SetStatusAsync(trackingNumber, parcel.Status, status, now, cancellationToken);
-
-            await unitOfWork.SaveChangesAsync(cancellationToken);
-        }
+        await SaveAcceptedAsync(trackingNumber, courierId, accepted, parcel.Status, status, now, cancellationToken);
 
         var result = new ScanUploadResult(accepted.Count, duplicates, rejected);
         RecordUpload(activity, trackingNumber, courierId, scans.Count, result);
         return result;
+    }
+
+    /// <summary>Why a scan that is not a duplicate is refused, or null when it is accepted.</summary>
+    private static string? RejectionReason(ScanInput scan, ParcelStatus status, DateTimeOffset now)
+    {
+        if (scan.ScannedAtUtc > now + ClockSkew)
+            return "The scan time is in the future.";
+
+        if (ParcelTransitions.IsFinal(status))
+            return $"The shipment is already {status}, so no more scans are accepted.";
+
+        return null;
+    }
+
+    /// <summary>One SaveChanges for the accepted scans and, when they moved the shipment on, its new status.</summary>
+    private async Task SaveAcceptedAsync(
+        string trackingNumber, string courierId, List<ScanInput> accepted, ParcelStatus before, ParcelStatus after,
+        DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        if (accepted.Count == 0)
+            return;
+
+        await parcels.AddScansAsync(trackingNumber, courierId, accepted, now, cancellationToken);
+
+        if (after != before)
+            await parcels.SetStatusAsync(trackingNumber, before, after, now, cancellationToken);
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
     /// <summary>Span tags, the two custom metrics and one structured log line for a finished upload batch.</summary>

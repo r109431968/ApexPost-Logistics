@@ -86,7 +86,7 @@ public static partial class SensitiveData
         return ReferenceEquals(masked, text) ? original : new ScalarValue(masked);
     }
 
-    private static LogEventPropertyValue MaskStructure(StructureValue structure)
+    private static StructureValue MaskStructure(StructureValue structure)
     {
         var changed = false;
         var properties = new List<LogEventProperty>(structure.Properties.Count);
@@ -100,7 +100,7 @@ public static partial class SensitiveData
         return changed ? new StructureValue(properties, structure.TypeTag) : structure;
     }
 
-    private static LogEventPropertyValue MaskSequence(SequenceValue sequence)
+    private static SequenceValue MaskSequence(SequenceValue sequence)
     {
         var changed = false;
         var elements = new List<LogEventPropertyValue>(sequence.Elements.Count);
@@ -114,7 +114,7 @@ public static partial class SensitiveData
         return changed ? new SequenceValue(elements) : sequence;
     }
 
-    private static LogEventPropertyValue MaskDictionary(DictionaryValue dictionary)
+    private static DictionaryValue MaskDictionary(DictionaryValue dictionary)
     {
         var changed = false;
         var entries = new List<KeyValuePair<ScalarValue, LogEventPropertyValue>>(dictionary.Elements.Count);

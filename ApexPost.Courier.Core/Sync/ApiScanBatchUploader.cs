@@ -29,36 +29,50 @@ public sealed class ApiScanBatchUploader(ApexApiClient api) : IScanBatchUploader
                 continue;
             }
 
-            var items = group.Select(ToDto).ToList();
-            var result = await api.UploadScansAsync(group.Key.TrackingNumber, group.Key.CourierId, items, cancellationToken).ConfigureAwait(false);
+            var result = await api.UploadScansAsync(
+                group.Key.TrackingNumber, group.Key.CourierId, group.Select(ToDto).ToList(), cancellationToken).ConfigureAwait(false);
 
-            if (result.IsSuccess)
-            {
-                var rejected = result.Value!.Rejected.ToDictionary(item => item.ScanId, item => item.Reason);
-                outcomes.AddRange(group.Select(scan => rejected.TryGetValue(scan.Id, out var reason)
-                    ? new ScanOutcome(scan.Id, ScanOutcomeKind.Rejected, reason)
-                    : new ScanOutcome(scan.Id, ScanOutcomeKind.Synced)));
-                continue;
-            }
-
-            var error = result.Error!;
-            if (error.Kind == ApiFailureKind.Unauthorized)
-            {
-                stopOutcome = new ScanOutcome("", ScanOutcomeKind.Unauthorized, "Sign in again.");
-                outcomes.AddRange(group.Select(scan => stopOutcome with { ScanId = scan.Id }));
-            }
-            else if (error.IsTransient || error.Kind == ApiFailureKind.Unexpected)
-            {
-                stopOutcome = new ScanOutcome("", ScanOutcomeKind.RetryLater, error.Message);
-                outcomes.AddRange(group.Select(scan => stopOutcome with { ScanId = scan.Id }));
-            }
-            else
-            {
-                outcomes.AddRange(group.Select(scan => new ScanOutcome(scan.Id, ScanOutcomeKind.Rejected, error.Message)));
-            }
+            stopOutcome = result.IsSuccess ? null : StopOutcomeFor(result.Error!);
+            outcomes.AddRange(OutcomesFor(group, result, stopOutcome));
         }
 
         return outcomes;
+    }
+
+    // Week 6 (A1, Sonar S3776): complexity 14 -> 3 + 3 + 3. "What happened to these scans?" and "must the batch stop?"
+    // are now separate methods; the rules in the class comment did not change.
+
+    /// <summary>The outcome of every scan of one group (one shipment, one courier).</summary>
+    private static IEnumerable<ScanOutcome> OutcomesFor(
+        IEnumerable<ShipmentScan> group, ApiResult<ScanUploadResponseDto> result, ScanOutcome? stopOutcome)
+    {
+        if (result.IsSuccess)
+        {
+            var rejected = result.Value!.Rejected.ToDictionary(item => item.ScanId, item => item.Reason);
+            return group.Select(scan => rejected.TryGetValue(scan.Id, out var reason)
+                ? new ScanOutcome(scan.Id, ScanOutcomeKind.Rejected, reason)
+                : new ScanOutcome(scan.Id, ScanOutcomeKind.Synced)).ToList();
+        }
+
+        if (stopOutcome is { } stop)
+            return group.Select(scan => stop with { ScanId = scan.Id }).ToList();
+
+        var message = result.Error!.Message;
+        return group.Select(scan => new ScanOutcome(scan.Id, ScanOutcomeKind.Rejected, message)).ToList();
+    }
+
+    /// <summary>
+    /// 401 and "no decision" failures (offline, timeout, circuit open, 5xx, 429, unexpected) stop the batch;
+    /// a decision about the data (400, 403, 404, 409) only rejects this group. Null = go on with the next group.
+    /// </summary>
+    private static ScanOutcome? StopOutcomeFor(ApiError error)
+    {
+        if (error.Kind == ApiFailureKind.Unauthorized)
+            return new ScanOutcome("", ScanOutcomeKind.Unauthorized, "Sign in again.");
+
+        return error.IsTransient || error.Kind == ApiFailureKind.Unexpected
+            ? new ScanOutcome("", ScanOutcomeKind.RetryLater, error.Message)
+            : null;
     }
 
     private static ScanItemDto ToDto(ShipmentScan scan) => new(
