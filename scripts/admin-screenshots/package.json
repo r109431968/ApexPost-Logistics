@@ -1,0 +1,12 @@
+{
+  "name": "apexpost-admin-screenshots",
+  "private": true,
+  "description": "Week 6 Part B: takes the ApexPost Admin panel screenshots (docs/week6/b-*.png) with Playwright.",
+  "type": "module",
+  "scripts": {
+    "screenshots": "node take-screenshots.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}

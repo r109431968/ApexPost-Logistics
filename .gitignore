@@ -18,3 +18,8 @@ logs/
 *.log
 .env
 .env.*
+
+# Week 6: Playwright screenshot helper (npm install creates these)
+scripts/admin-screenshots/node_modules/
+scripts/admin-screenshots/package-lock.json
+scripts/admin-screenshots/failed/

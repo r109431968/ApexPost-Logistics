@@ -10,6 +10,26 @@ log entry with the same trace id, `traceparent` header in Burp).
 
 ## 1. How to run it
 
+One command starts the dashboard and the three apps, sends demo traffic (including one request with a fixed `traceparent`) and
+prints where each screenshot is:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\week6-run.ps1        # -Stop closes the app windows again
+```
+
+| Screenshot | What it shows |
+|---|---|
+| `a5-01-console-log.png` | API console: structured lines with `trace=`, `CorrelationId`, `CourierId`, `UserRole` |
+| `a5-02-log-file.png` | `ApexPost.Api/logs/apexpost-api-<date>.json` (compact JSON, one event per line), recipient data shown as `***` |
+| `a5-03-dashboard-logs.png` | Aspire dashboard, Structured logs of `apexpost-api` |
+| `a5-04-trace-by-id.png` | the trace of the request sent with `traceparent: 00-0af7651916cd43dd8448eb211c80319c-...` |
+| `a5-05-trace-admin-api-sql.png` | one trace across Admin -> API -> SQL (section 4) |
+| `a5-06-trace-upload-span.png` | the custom `ApexPost.UploadScans` span and its tags |
+| `a5-07-metrics.png` | `apexpost.scans.uploaded` / `apexpost.scans.per_batch` |
+| `a5-08-correlation-id.png` | `X-Correlation-Id` response header = trace id |
+
+By hand, the same thing is:
+
 ```powershell
 # Aspire dashboard (UI on 18888, OTLP gRPC on 4317). The login token is printed in the container log.
 docker run -d --name aspire-dashboard -p 18888:18888 -p 4317:18889 mcr.microsoft.com/dotnet/aspire-dashboard:latest

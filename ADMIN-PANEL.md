@@ -8,7 +8,7 @@ Every call goes through the Week 4 typed client (`ApexPost.Client`, generated fr
 Browser --(SignalR circuit)--> ApexPost.Admin (Blazor Server) --(HTTPS + Bearer JWT, typed client)--> ApexPost.Api --> SQL Server
 ```
 
-Screenshots: `docs/week6/b-*.png` (sign-in, dashboard, list, details, create with validation errors, 403, 404, 409, expired session).
+Screenshots: `docs/week6/b-*.png`, taken by `scripts/admin-screenshots.ps1` (Playwright drives Microsoft Edge through the panel; the step log is `docs/week6/b-playwright-run.txt`): sign-in (b-01), failed sign-in (b-02), dashboard (b-03), list and filter (b-04, b-05), details with scans (b-06), create with required-field and API validation errors (b-07, b-08), created (b-09), edited (b-10), 409 on an impossible status (b-11), delete confirmation and result (b-12, b-13), shipment not found (b-14), page not found (b-15), signed out (b-16), courier view and 403 (b-17, b-18), session end time and expired session (b-19, b-20; API started with `-TokenMinutes 2`).
 
 ## 1. How to run
 
