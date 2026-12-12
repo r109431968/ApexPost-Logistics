@@ -4,6 +4,7 @@
 @inject AdminAuthenticationStateProvider Authentication
 @inject TimeProvider Time
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
 
 <PageTitle>Sign in - ApexPost Admin</PageTitle>
 
@@ -82,6 +83,13 @@
             }
 
             await Authentication.SignInAsync(session);
+
+            // VULNERABLE (week6-vuln-demo, insecure storage): a "stay signed in" shortcut keeps the raw access token in the
+            // browser's localStorage: plain text, readable by any script on this origin (one XSS = stolen token), kept after the
+            // browser is closed and visible in DevTools > Application > Local Storage. ProtectedSessionStorage (above) is the
+            // safe store: encrypted with ASP.NET Core Data Protection, per tab, gone when the tab closes.
+            await JS.InvokeVoidAsync("localStorage.setItem", "apexpost.accessToken", token.AccessToken);
+
             Navigation.NavigateTo(LocalReturnUrl.Sanitize(ReturnUrl), replace: true);
         }
         finally
