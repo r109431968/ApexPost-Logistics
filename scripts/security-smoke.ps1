@@ -152,10 +152,11 @@ $scan = @{ courierId = 'courier-007'; scans = @(@{ scanId = 'scan::' + [guid]::N
 $null = Invoke-Http -Method POST -Url "$ApiBase/api/v2/shipments/APX-10000004/scans" -Headers @("Authorization: Bearer $courier7") -Json $scan
 $r = Invoke-Http -Url "$ApiBase/api/v2/shipments/APX-10000004/scans" -Headers @("Authorization: Bearer $courier8")
 $foreign = -1
-if ($r.Status -eq 200) { $foreign = @(($r.Body | ConvertFrom-Json) | Where-Object { $_.courierId -eq 'courier-007' }).Count }
+if ($r.Status -eq 200) { $courier8Scans = $r.Body | ConvertFrom-Json; $foreign = @($courier8Scans | Where-Object { $_.courierId -eq 'courier-007' }).Count }
 $adminView = Invoke-Http -Url "$ApiBase/api/v2/shipments/APX-10000004/scans" -Headers @("Authorization: Bearer $admin")
 $all = 0
-if ($adminView.Status -eq 200) { $all = @($adminView.Body | ConvertFrom-Json).Count }
+# Windows PowerShell 5.1 returns a JSON array as ONE pipeline object: parse into a variable first, then count.
+if ($adminView.Status -eq 200) { $adminScans = $adminView.Body | ConvertFrom-Json; $all = @($adminScans).Count }
 Add-Result 'B-07' "courier008 lists APX-10000004's scans (IDOR)" "200, 0 scans of courier-007" "HTTP $($r.Status), courier-007 scans visible to courier008: $foreign (admin sees $all)" (PassIf ($r.Status -eq 200 -and $foreign -eq 0))
 
 $other = @{ courierId = 'courier-008'; scans = @(@{ scanId = 'scan::' + [guid]::NewGuid(); scanType = 'InTransit'; location = 'Northvale depot';
