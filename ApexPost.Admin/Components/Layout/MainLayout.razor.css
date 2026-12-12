@@ -1,0 +1,10 @@
+.admin-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-main {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}

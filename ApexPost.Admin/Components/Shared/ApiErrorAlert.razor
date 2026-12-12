@@ -1,0 +1,47 @@
+@* Shows an API failure clearly: what happened (by status), the API's own explanation, field errors and the trace id.
+   Everything is written with Razor's normal HTML encoding (no MarkupString), so text from the API cannot inject markup. *@
+@if (Error is not null)
+{
+    <div class="alert @Error.AlertCss" role="alert">
+        <div class="fw-semibold">@(Heading ?? Error.Heading)</div>
+        @if (!string.IsNullOrWhiteSpace(Error.Title) && !string.Equals(Error.Title, Heading ?? Error.Heading, StringComparison.Ordinal))
+        {
+            <div>@Error.Title</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Error.Detail))
+        {
+            <div>@Error.Detail</div>
+        }
+        @if (ShowFieldErrors && Error.FieldErrors.Count > 0)
+        {
+            <ul class="mb-0 mt-2">
+                @foreach (var (field, messages) in Error.FieldErrors)
+                {
+                    foreach (var message in messages)
+                    {
+                        <li><span class="fw-semibold">@FieldLabel(field)</span>: @message</li>
+                    }
+                }
+            </ul>
+        }
+        <div class="small mt-2 opacity-75">
+            HTTP @(Error.Status == 0 ? "-" : Error.Status.ToString())
+            @if (!string.IsNullOrEmpty(Error.TraceId))
+            {
+                <span> &middot; trace id <code>@Error.TraceId</code></span>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public ApiError? Error { get; set; }
+
+    /// <summary>Replaces the status-based heading, for example "Sign-in failed" for a 401 on the sign-in page.</summary>
+    [Parameter] public string? Heading { get; set; }
+
+    /// <summary>False on forms that already show each field error next to its input.</summary>
+    [Parameter] public bool ShowFieldErrors { get; set; } = true;
+
+    private static string FieldLabel(string field) => string.IsNullOrWhiteSpace(field) ? "Request" : field.TrimStart('$', '.');
+}

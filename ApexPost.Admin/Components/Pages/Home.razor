@@ -1,0 +1,57 @@
+@page "/"
+@inject AdminApi Api
+
+<PageTitle>Dashboard - ApexPost Admin</PageTitle>
+
+<h1 class="h3 mb-4">Dashboard</h1>
+
+<ApiErrorAlert Error="_error" />
+
+@if (_counts is null && _error is null)
+{
+    <p class="text-muted">Loading...</p>
+}
+else if (_counts is not null)
+{
+    <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+            <a class="card h-100 text-decoration-none" href="shipments">
+                <div class="card-body">
+                    <div class="text-muted small">All shipments</div>
+                    <div class="display-6">@_total</div>
+                </div>
+            </a>
+        </div>
+        @foreach (var (status, count) in _counts)
+        {
+            <div class="col-sm-6 col-lg-3">
+                <a class="card h-100 text-decoration-none" href="@($"shipments?status={status}")">
+                    <div class="card-body">
+                        <StatusBadge Status="status" />
+                        <div class="display-6 mt-1">@count</div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<(ParcelStatus Status, int Count)>? _counts;
+    private int _total;
+    private ApiError? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // One small page per status: the API returns the total count with every page.
+        var statuses = Enum.GetValues<ParcelStatus>();
+        var results = await Task.WhenAll(statuses.Select(status => Api.ListShipmentsAsync(1, 1, status, null, CancellationToken.None)));
+
+        _error = results.FirstOrDefault(result => result.Error is not null)?.Error;
+        if (_error is not null)
+            return;
+
+        _counts = statuses.Zip(results, (status, result) => (Status: status, Count: result.Value?.TotalCount ?? 0)).ToList();
+        _total = _counts.Sum(item => item.Count);
+    }
+}

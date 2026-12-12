@@ -1,0 +1,16 @@
+<span class="badge @Css">@Status</span>
+
+@code {
+    [Parameter] public ParcelStatus Status { get; set; }
+
+    private string Css => Status switch
+    {
+        ParcelStatus.Created => "text-bg-secondary",
+        ParcelStatus.PickedUp => "text-bg-info",
+        ParcelStatus.InTransit => "text-bg-primary",
+        ParcelStatus.OutForDelivery => "text-bg-warning",
+        ParcelStatus.Delivered => "text-bg-success",
+        ParcelStatus.Failed => "text-bg-danger",
+        _ => "text-bg-light"
+    };
+}

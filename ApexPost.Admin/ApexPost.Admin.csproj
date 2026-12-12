@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!--
+    Week 6 Part B: the ApexPost Admin panel. Blazor Web App, Interactive Server, no prerendering.
+    Front end only: it talks to ApexPost.Api through the Week 4 typed client and never touches the database (see ADMIN-PANEL.md).
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="10.0.14" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ApexPost.Client\ApexPost.Client.csproj" />
+    <ProjectReference Include="..\ApexPost.Observability\ApexPost.Observability.csproj" />
+  </ItemGroup>
+</Project>

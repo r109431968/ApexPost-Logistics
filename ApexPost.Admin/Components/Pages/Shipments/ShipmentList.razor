@@ -1,0 +1,108 @@
+@page "/shipments"
+@inject AdminApi Api
+
+<PageTitle>Shipments - ApexPost Admin</PageTitle>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Shipments</h1>
+    <a class="btn btn-primary" href="shipments/new">New shipment<AdminOnlyMark /></a>
+</div>
+
+<div class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label class="form-label small mb-1" for="status-filter">Status</label>
+        <select id="status-filter" class="form-select" value="@(_status?.ToString() ?? "")" @onchange="OnStatusChangedAsync">
+            <option value="">All statuses</option>
+            @foreach (var status in Enum.GetValues<ParcelStatus>())
+            {
+                <option value="@status">@status</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <label class="form-label small mb-1" for="city-filter">City</label>
+        <input id="city-filter" class="form-control" maxlength="80" placeholder="Any city"
+               @bind="_city" @bind:after="OnFilterChangedAsync" />
+    </div>
+    <div class="col-auto">
+        <button type="button" class="btn btn-outline-secondary" @onclick="ClearFiltersAsync">Clear</button>
+    </div>
+</div>
+
+<ApiErrorAlert Error="_error" />
+
+<div class="table-responsive">
+    <QuickGrid @ref="_grid" ItemsProvider="_itemsProvider" Pagination="_pagination" Class="table table-hover align-middle mb-2">
+        <TemplateColumn Title="Tracking number" Context="shipment">
+            <a href="@($"shipments/{shipment.TrackingNumber}")">@shipment.TrackingNumber</a>
+        </TemplateColumn>
+        <PropertyColumn Title="Recipient" Property="@(shipment => shipment.Recipient.Name)" />
+        <PropertyColumn Title="City" Property="@(shipment => shipment.Recipient.City)" />
+        <TemplateColumn Title="Status" Context="shipment">
+            <StatusBadge Status="shipment.Status" />
+        </TemplateColumn>
+        <PropertyColumn Title="Weight (kg)" Property="@(shipment => shipment.WeightKg)" Format="0.0" />
+        <PropertyColumn Title="Updated (UTC)" Property="@(shipment => shipment.UpdatedAtUtc)" Format="yyyy-MM-dd HH:mm" />
+    </QuickGrid>
+</div>
+<Paginator State="_pagination" />
+
+@code {
+    /// <summary>Lets the dashboard link straight to one status: /shipments?status=InTransit.</summary>
+    [SupplyParameterFromQuery(Name = "status")] public string? StatusQuery { get; set; }
+
+    private QuickGrid<ShipmentResponseV2>? _grid;
+    private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+    private GridItemsProvider<ShipmentResponseV2>? _itemsProvider;
+    private ParcelStatus? _status;
+    private string? _city;
+    private ApiError? _error;
+
+    protected override void OnInitialized()
+    {
+        _status = Enum.TryParse<ParcelStatus>(StatusQuery, ignoreCase: true, out var status) ? status : null;
+        // Kept in a field: a new delegate on every render would make the grid reload again and again.
+        _itemsProvider = LoadPageAsync;
+    }
+
+    /// <summary>Server-side paging: the grid asks for one page, the API returns it with the total count.</summary>
+    private async ValueTask<GridItemsProviderResult<ShipmentResponseV2>> LoadPageAsync(GridItemsProviderRequest<ShipmentResponseV2> request)
+    {
+        var pageSize = _pagination.ItemsPerPage;
+        var page = request.StartIndex / pageSize + 1;
+        try
+        {
+            var result = await Api.ListShipmentsAsync(page, pageSize, _status, _city, request.CancellationToken);
+            _error = result.Error;
+            StateHasChanged();
+            return result.Value is { } pageOfShipments
+                ? GridItemsProviderResult.From(pageOfShipments.Items.ToArray(), pageOfShipments.TotalCount)
+                : GridItemsProviderResult.From(Array.Empty<ShipmentResponseV2>(), 0);
+        }
+        catch (OperationCanceledException)
+        {
+            // A newer request (next page, new filter) replaced this one; the grid ignores this result.
+            return GridItemsProviderResult.From(Array.Empty<ShipmentResponseV2>(), 0);
+        }
+    }
+
+    private async Task OnStatusChangedAsync(ChangeEventArgs args)
+    {
+        _status = Enum.TryParse<ParcelStatus>(args.Value?.ToString(), out var status) ? status : null;
+        await OnFilterChangedAsync();
+    }
+
+    private async Task ClearFiltersAsync()
+    {
+        _status = null;
+        _city = null;
+        await OnFilterChangedAsync();
+    }
+
+    private async Task OnFilterChangedAsync()
+    {
+        await _pagination.SetCurrentPageIndexAsync(0);
+        if (_grid is not null)
+            await _grid.RefreshDataAsync();
+    }
+}

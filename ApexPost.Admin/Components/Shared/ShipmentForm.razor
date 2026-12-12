@@ -1,0 +1,114 @@
+@* Create and edit share this form. The form checks only required fields and lengths; the API checks formats and ranges, and its
+   ValidationProblemDetails are shown next to the matching field (ServerError). *@
+@if (_editContext is not null)
+{
+    <EditForm EditContext="_editContext" OnValidSubmit="SubmitAsync">
+        <DataAnnotationsValidator />
+        <ValidationSummary class="text-danger small" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="tracking-number">Tracking number</label>
+                <InputText id="tracking-number" class="form-control" @bind-Value="Model.TrackingNumber"
+                           disabled="@(!IsNew)" placeholder="APX-12345678" />
+                <div class="form-text">Format APX- followed by 8 digits. It cannot be changed later.</div>
+                <ValidationMessage For="() => Model.TrackingNumber" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="weight">Weight (kg)</label>
+                <InputNumber id="weight" class="form-control" @bind-Value="Model.WeightKg" step="0.1" />
+                <div class="form-text">0.1 to 70 kg.</div>
+                <ValidationMessage For="() => Model.WeightKg" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="recipient-name">Recipient name</label>
+                <InputText id="recipient-name" class="form-control" @bind-Value="Model.RecipientName" />
+                <ValidationMessage For="() => Model.RecipientName" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="recipient-phone">Recipient phone</label>
+                <InputText id="recipient-phone" class="form-control" @bind-Value="Model.RecipientPhone" placeholder="+44 7700 900123" />
+                <ValidationMessage For="() => Model.RecipientPhone" />
+            </div>
+            <div class="col-md-8">
+                <label class="form-label" for="recipient-address">Address</label>
+                <InputText id="recipient-address" class="form-control" @bind-Value="Model.RecipientAddress" />
+                <ValidationMessage For="() => Model.RecipientAddress" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="recipient-city">City</label>
+                <InputText id="recipient-city" class="form-control" @bind-Value="Model.RecipientCity" />
+                <ValidationMessage For="() => Model.RecipientCity" />
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary" disabled="@Busy">@(Busy ? "Saving..." : SubmitText)</button>
+            <a class="btn btn-outline-secondary" href="@CancelHref">Cancel</a>
+        </div>
+    </EditForm>
+}
+
+@code {
+    [Parameter, EditorRequired] public ShipmentFormModel Model { get; set; } = default!;
+    [Parameter] public bool IsNew { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public string SubmitText { get; set; } = "Save";
+    [Parameter] public string CancelHref { get; set; } = "shipments";
+    [Parameter] public EventCallback<ShipmentFormModel> OnSubmit { get; set; }
+
+    /// <summary>The last API error; its field errors are attached to the inputs.</summary>
+    [Parameter] public ApiError? ServerError { get; set; }
+
+    private EditContext? _editContext;
+    private ValidationMessageStore? _serverMessages;
+    private ShipmentFormModel? _boundModel;
+    private ApiError? _shownError;
+
+    protected override void OnParametersSet()
+    {
+        if (!ReferenceEquals(_boundModel, Model))
+        {
+            _boundModel = Model;
+            var context = new EditContext(Model);
+            var messages = new ValidationMessageStore(context);
+            // A server message disappears as soon as the user edits that field.
+            context.OnFieldChanged += (_, args) =>
+            {
+                messages.Clear(args.FieldIdentifier);
+                context.NotifyValidationStateChanged();
+            };
+            _editContext = context;
+            _serverMessages = messages;
+            _shownError = null;
+        }
+
+        if (!ReferenceEquals(_shownError, ServerError))
+        {
+            _shownError = ServerError;
+            ShowServerErrors();
+        }
+    }
+
+    private void ShowServerErrors()
+    {
+        if (_editContext is null || _serverMessages is null)
+            return;
+
+        _serverMessages.Clear();
+        if (ServerError is not null)
+        {
+            foreach (var (field, messages) in ServerError.FieldErrors)
+            {
+                var property = ShipmentFormModel.PropertyFor(field);
+                var identifier = property is null ? new FieldIdentifier(Model, string.Empty) : _editContext.Field(property);
+                foreach (var message in messages)
+                    _serverMessages.Add(identifier, message);
+            }
+        }
+
+        _editContext.NotifyValidationStateChanged();
+    }
+
+    private Task SubmitAsync() => OnSubmit.InvokeAsync(Model);
+}

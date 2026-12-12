@@ -11,10 +11,12 @@
   <Project Path="ApexPost.Observability/ApexPost.Observability.csproj" />
   <Project Path="ApexPost.Web/ApexPost.Web.csproj" />
   <Project Path="ApexPost.Api/ApexPost.Api.csproj" />
+  <Project Path="ApexPost.Admin/ApexPost.Admin.csproj" />
   <Project Path="ApexPost.Client/ApexPost.Client.csproj" />
   <Project Path="ApexPost.Client.Demo/ApexPost.Client.Demo.csproj" />
   <Project Path="ApexPost.Specs/ApexPost.Specs.csproj" />
   <Project Path="ApexPost.UnitTests/ApexPost.UnitTests.csproj" />
+  <Project Path="ApexPost.Admin.Tests/ApexPost.Admin.Tests.csproj" />
   <Project Path="ApexPost.Api.IntegrationTests/ApexPost.Api.IntegrationTests.csproj" />
   <Project Path="ApexPost.IntegrationTests/ApexPost.IntegrationTests.csproj" />
 </Solution>

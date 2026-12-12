@@ -1,0 +1,16 @@
+@inject NavigationManager Navigation
+@inject AdminAuthenticationStateProvider Authentication
+
+@code {
+    protected override void OnInitialized()
+    {
+        var reason = Authentication.LastSignOutReason switch
+        {
+            SignOutReason.Expired => "expired",
+            SignOutReason.SignedOut => "signedout",
+            _ => null
+        };
+
+        Navigation.NavigateTo(LocalReturnUrl.LoginUrl(Navigation.ToBaseRelativePath(Navigation.Uri), reason), replace: true);
+    }
+}

@@ -1,0 +1,62 @@
+@page "/shipments/{TrackingNumber}/edit"
+@inject AdminApi Api
+@inject FlashMessages Flash
+@inject NavigationManager Navigation
+
+<PageTitle>Edit @TrackingNumber - ApexPost Admin</PageTitle>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="shipments">Shipments</a></li>
+        <li class="breadcrumb-item"><a href="@($"shipments/{TrackingNumber}")">@TrackingNumber</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Edit</li>
+    </ol>
+</nav>
+
+<h1 class="h3 mb-3">Edit @TrackingNumber<AdminOnlyMark /></h1>
+
+<ApiErrorAlert Error="_error" ShowFieldErrors="false" />
+
+@if (_loading)
+{
+    <p class="text-muted">Loading...</p>
+}
+else if (_model is not null)
+{
+    <ShipmentForm Model="_model" IsNew="false" Busy="_busy" SubmitText="Save changes" CancelHref="@($"shipments/{TrackingNumber}")"
+                  ServerError="_error" OnSubmit="SaveAsync" />
+}
+
+@code {
+    [Parameter] public string TrackingNumber { get; set; } = "";
+
+    private ShipmentFormModel? _model;
+    private ApiError? _error;
+    private bool _loading = true;
+    private bool _busy;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        var result = await Api.GetShipmentAsync(TrackingNumber, CancellationToken.None);
+        _loading = false;
+        _error = result.Error;   // 404 when the tracking number does not exist
+        _model = result.Value is { } shipment ? ShipmentFormModel.From(shipment) : null;
+    }
+
+    private async Task SaveAsync(ShipmentFormModel model)
+    {
+        _busy = true;
+        var result = await Api.ReplaceShipmentAsync(TrackingNumber, model.ToUpdateRequest(), CancellationToken.None);
+        _busy = false;
+
+        if (result.Value is null)
+        {
+            _error = result.Error;   // 400 -> next to the fields, 409 -> already delivered/failed, 403 -> not an Admin
+            return;
+        }
+
+        Flash.Success($"Shipment {TrackingNumber} was saved.");
+        Navigation.NavigateTo($"shipments/{TrackingNumber}");
+    }
+}
