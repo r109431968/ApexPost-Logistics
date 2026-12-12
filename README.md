@@ -260,13 +260,41 @@ docker logs aspire-dashboard        # open the http://localhost:18888/login?t=..
 The launch profiles send logs, traces and metrics to it (`OpenTelemetry__OtlpEndpoint`). Without the dashboard the apps run normally
 and still log to the console and to `logs/*.json`.
 
-### SonarQube scan (baseline and after)
+### Tests (Week 6)
+
+Same command as Week 5 (`dotnet test ApexPost.slnx`). **Last full run on the lab VM after the Week 6 refactor: 434 passed, 0 failed,
+0 skipped.**
+
+|Project|Passed|New in Week 6|
+|-|-|-|
+|`ApexPost.UnitTests`|197|masking of sensitive data in logs (Serilog enricher and destructuring policy)|
+|`ApexPost.IntegrationTests`|73|-|
+|`ApexPost.Courier.Offline.Tests`|48|-|
+|`ApexPost.Courier.Core.Tests`|47|-|
+|`ApexPost.Admin.Tests`|41|new project: token expiry, safe return URLs, API error translation, form model|
+|`ApexPost.Specs` (BDD)|15|-|
+|`ApexPost.Api.IntegrationTests`|13|security headers (6), IDOR on scans (3)|
+
+The Week 5 mutation proof still passes on the refactored code (6 of 6 mutations caught):
 
 ```powershell
-$env:SONAR_TOKEN = '<SonarQube token>'
-powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label baseline   # on branch week6-baseline
-powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label after      # on branch week6-security-admin
+powershell -ExecutionPolicy Bypass -File .\scripts\prove-tests-can-fail.ps1 -LogPath docs\week6\a1-mutation-proof-after-refactor.txt
 ```
+
+### SonarQube scan
+
+Needs a SonarQube **user** token (`squ_...`, My Account > Security). Never commit it or paste it anywhere.
+
+```powershell
+$env:SONAR_TOKEN = '<SonarQube user token>'
+powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label baseline                  # on branch week6-baseline
+powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label after-1 -Version after    # on week6-security-admin
+powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label after                     # after the refactor
+powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label final -Version after      # last scan
+```
+
+`-Version after` keeps the SonarQube new-code period at "everything since the baseline"; `-Label` only names the evidence folder
+`docs/week6/sonar/<Label>/`.
 
 ### AI usage (Week 6)
 

@@ -1,6 +1,10 @@
 # prove-tests-can-fail.ps1  -  breaks production code on purpose and checks that the tests FAIL, then restores the code.
 # Run from the repository root:  powershell -ExecutionPolicy Bypass -File .\scripts\prove-tests-can-fail.ps1
 # Needs a clean working copy for the files below (it restores them with git checkout).
+# -LogPath writes the log somewhere else, e.g. the Week 6 proof after the refactor:
+#   powershell -ExecutionPolicy Bypass -File .\scripts\prove-tests-can-fail.ps1 -LogPath docs\week6\a1-mutation-proof-after-refactor.txt
+
+param([string]$LogPath = 'docs\week5\mutation-proof.log')
 
 $ErrorActionPreference = 'Continue'
 Set-Location (Resolve-Path (Join-Path $PSScriptRoot '..'))
@@ -67,8 +71,9 @@ foreach ($m in $mutations) {
     else         { Write-Host "BAD: the tests still PASSED. They do not protect this code." -ForegroundColor Red; $log += "$($m.Name): tests PASSED (not protected!)"; $allGood = $false }
 }
 
-New-Item -ItemType Directory -Force -Path 'docs\week5' | Out-Null
-$log | Set-Content -Path 'docs\week5\mutation-proof.log' -Encoding UTF8
+$logFolder = Split-Path -Parent $LogPath
+if ($logFolder) { New-Item -ItemType Directory -Force -Path $logFolder | Out-Null }
+$log | Set-Content -Path $LogPath -Encoding UTF8
 Write-Host ""; git status --short | Select-String -NotMatch 'Screenshots|api-docs|week3'
-if ($allGood) { Write-Host "All mutations were caught. Log: docs\week5\mutation-proof.log" -ForegroundColor Green }
-else { Write-Host "At least one mutation was NOT caught or skipped. Log: docs\week5\mutation-proof.log" -ForegroundColor Red }
+if ($allGood) { Write-Host "All mutations were caught. Log: $LogPath" -ForegroundColor Green }
+else { Write-Host "At least one mutation was NOT caught or skipped. Log: $LogPath" -ForegroundColor Red }

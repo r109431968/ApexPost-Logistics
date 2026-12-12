@@ -37,6 +37,20 @@
 | SEC-15 | SonarQube S2245 (Major) | Weak random | `ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs:151` | Low | **False positive / accepted** | - | `new Random(RandomSeed)` makes the **fictional demo data** repeatable (same seed = same demo transactions every time). It is never used for anything secret (tokens, passwords, keys use `RandomNumberGenerator`). Marked "Accept" in SonarQube. |
 | SEC-16 | SonarQube Web:S5725 (4, Minor) | Remote script without integrity check | `docs/api-docs/swagger-v1.html:4,6`, `swagger-v2.html:4,6` (local, untracked copies on the lab VM, not in the repository) and the same pattern in `ApexPost.Api/Composition/SwaggerPage.cs` | Low | **Fixed** | `53aaa2f` | The Swagger UI page loaded CSS/JS from a CDN without Subresource Integrity, so a changed CDN file would run in the page. Now loaded from jsDelivr (exact npm files) with `integrity="sha384-..."` and `crossorigin="anonymous"`; the API CSP for /swagger allows only that host. The untracked local HTML copies were deleted from the VM. |
 | SEC-17 | SonarQube security hotspots | - | whole solution | - | **0 hotspots** at baseline | - | Nothing to review at baseline; any hotspot on new code must be reviewed (quality gate condition). |
+| SEC-18 | SonarQube S7039 (`after-1` scan, Major; Security) | Content Security Policy too permissive | `ApexPost.Admin/Program.cs:41` (new Week 6 code) | Medium | **Fixed** | `84114ce` | The first Admin panel CSP allowed `style-src 'unsafe-inline'`, so injected markup could style the page (and inline styles are a common XSS foothold). The panel needs no inline styles (Bootstrap and `app.css` are files), so the policy is now `default-src 'self'; script-src 'self'; style-src 'self'; ...`. The `after` scan shows 0 vulnerabilities. Caught by the quality gate's new-code scan before the merge, which is the point of the gate. |
+
+### Before and after (numbers from the scans)
+
+| Measure | Baseline (`week6-baseline`) | after-1 | after |
+|---|---|---|---|
+| SonarQube vulnerabilities / security rating | **5** / C (4 x Web:S5725, 1 x S2245) | 1 / C (S7039, SEC-18) | **0** / **A** |
+| SonarQube issues with a Security impact (MQR) | **17** (incl. 12 x S6967) | 1 | **0** |
+| Security hotspots | 0 | 0 | 0 |
+| Vulnerable packages | **2 High + 1 Moderate** advisories, 7 of 17 projects | none | **none**, 20 of 20 projects |
+| NuGet audit at restore | **off** (`NuGetAudit=false`) | on, NU1903/NU1904 fail the build (it stopped SEC-01c) | on |
+
+Sources: `docs/week6/sonar/<scan>/summary.md`, `docs/week6/sast/<scan>-vulnerable-packages.txt`. The S6967 (12) and S2245 (1)
+issues are closed as False Positive / Accepted with the reasons in SEC-14 and SEC-15, so they no longer count as open.
 
 ## 3. Demonstrations on `week6-vuln-demo` (never merged)
 

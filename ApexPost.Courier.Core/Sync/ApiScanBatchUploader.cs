@@ -43,7 +43,7 @@ public sealed class ApiScanBatchUploader(ApexApiClient api) : IScanBatchUploader
     // are now separate methods; the rules in the class comment did not change.
 
     /// <summary>The outcome of every scan of one group (one shipment, one courier).</summary>
-    private static IEnumerable<ScanOutcome> OutcomesFor(
+    private static List<ScanOutcome> OutcomesFor(
         IEnumerable<ShipmentScan> group, ApiResult<ScanUploadResponseDto> result, ScanOutcome? stopOutcome)
     {
         if (result.IsSuccess)

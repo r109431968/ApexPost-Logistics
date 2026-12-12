@@ -211,6 +211,30 @@ try {
 }
 Save-Json $hotspots 'hotspots.json'
 
+# Coverage by file (line coverage). Explains the overall number: which projects and files hold the uncovered lines,
+# and how much of it is new code. Optional: a failure here does not stop the script.
+$coverageRows = @()
+try {
+    $tree = Get-AllPages "/api/measures/component_tree?component=$ProjectKey&qualifiers=FIL&metricKeys=lines_to_cover,uncovered_lines,new_lines_to_cover,new_uncovered_lines" 'components'
+    foreach ($file in $tree) {
+        $row = [ordered]@{ Path = $file.path; LinesToCover = 0; Uncovered = 0; NewLinesToCover = 0; NewUncovered = 0 }
+        foreach ($m in @($file.measures)) {
+            $value = $m.value
+            if ($null -eq $value -and $null -ne $m.period) { $value = $m.period.value }
+            if ($null -eq $value -and $null -ne $m.periods) { $value = @($m.periods)[0].value }
+            if ($null -eq $value) { continue }
+            if ($m.metric -eq 'lines_to_cover') { $row['LinesToCover'] = [int]$value }
+            elseif ($m.metric -eq 'uncovered_lines') { $row['Uncovered'] = [int]$value }
+            elseif ($m.metric -eq 'new_lines_to_cover') { $row['NewLinesToCover'] = [int]$value }
+            elseif ($m.metric -eq 'new_uncovered_lines') { $row['NewUncovered'] = [int]$value }
+        }
+        if ($row['LinesToCover'] -gt 0) { $coverageRows += New-Object PSObject -Property $row }
+    }
+    Save-Json $coverageRows 'coverage-by-file.json'
+} catch {
+    Write-Host "  (coverage by file not exported: $($_.Exception.Message))" -ForegroundColor Yellow
+}
+
 # summary.md: the numbers for QUALITY-REPORT.md
 $md = New-Object System.Collections.Generic.List[string]
 $md.Add("# SonarQube results: $Label")
@@ -266,6 +290,29 @@ foreach ($g in @($hotspots | Group-Object vulnerabilityProbability, status | Sor
     $parts = $g.Name -split ', '
     $md.Add("| $($parts[0]) | $($parts[1]) | $($g.Count) |")
 }
+if ($coverageRows.Count -gt 0) {
+    $md.Add("")
+    $md.Add("## Line coverage by project")
+    $md.Add("")
+    $md.Add("| Project | Lines to cover | Uncovered | Line coverage | New lines to cover | New uncovered |")
+    $md.Add("|---|---|---|---|---|---|")
+    foreach ($g in @($coverageRows | Group-Object { ($_.Path -split '/')[0] } | Sort-Object Name)) {
+        $toCover = [int](($g.Group | Measure-Object -Property LinesToCover -Sum).Sum)
+        $uncovered = [int](($g.Group | Measure-Object -Property Uncovered -Sum).Sum)
+        $newToCover = [int](($g.Group | Measure-Object -Property NewLinesToCover -Sum).Sum)
+        $newUncovered = [int](($g.Group | Measure-Object -Property NewUncovered -Sum).Sum)
+        $percent = '{0:0.0} %' -f (100.0 * ($toCover - $uncovered) / $toCover)
+        $md.Add("| $($g.Name) | $toCover | $uncovered | $percent | $newToCover | $newUncovered |")
+    }
+    $md.Add("")
+    $md.Add("## Files with the most uncovered lines (top 20)")
+    $md.Add("")
+    $md.Add("| File | Lines to cover | Uncovered | New uncovered |")
+    $md.Add("|---|---|---|---|")
+    foreach ($r in @($coverageRows | Sort-Object -Property Uncovered -Descending | Select-Object -First 20)) {
+        $md.Add("| $($r.Path) | $($r.LinesToCover) | $($r.Uncovered) | $($r.NewUncovered) |")
+    }
+}
 $md | Set-Content -Path (Join-Path $outDir 'summary.md') -Encoding UTF8
 
 # ---------------------------------------------------------------- 6. vulnerable packages (second SAST tool)
@@ -281,6 +328,6 @@ Write-Host ""
 Write-Host "Done." -ForegroundColor Green
 Write-Host "  Quality gate : $($gate.projectStatus.status)"
 Write-Host "  Open issues  : $($issues.Count)   Hotspots: $($hotspots.Count)"
-Write-Host "  Evidence     : docs\week6\sonar\$Label\ (summary.md, issues.json, hotspots.json, measures.json, quality-gate.json)"
+Write-Host "  Evidence     : docs\week6\sonar\$Label\ (summary.md, issues.json, hotspots.json, measures.json, quality-gate.json, coverage-by-file.json)"
 Write-Host "  Packages     : docs\week6\sast\$Label-vulnerable-packages.txt"
 Write-Host "  Dashboard    : $SonarUrl/dashboard?id=$ProjectKey   (take the screenshot for docs\week6\)"

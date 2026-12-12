@@ -124,7 +124,8 @@ public sealed class ValidationFilter : IActionFilter
             return;
         }
 
-        context.Result = RedirectWithMessage(context)
+        // The cast gives "??" one common type; the two helpers return their concrete result types (CA1859).
+        context.Result = (IActionResult?)RedirectWithMessage(context)
             ?? RedisplayForm(context)
             ?? new BadRequestObjectResult(new ValidationProblemDetails(context.ModelState));
     }
@@ -134,7 +135,7 @@ public sealed class ValidationFilter : IActionFilter
         || request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Forms marked [OnInvalidModel]: the messages go to TempData and the browser is sent to the named action.</summary>
-    private static IActionResult? RedirectWithMessage(ActionExecutingContext context)
+    private static RedirectToActionResult? RedirectWithMessage(ActionExecutingContext context)
     {
         var redirect = context.ActionDescriptor.EndpointMetadata.OfType<OnInvalidModelAttribute>().FirstOrDefault();
         if (redirect is null || context.Controller is not Controller redirecting)
@@ -153,7 +154,7 @@ public sealed class ValidationFilter : IActionFilter
     }
 
     /// <summary>Every other MVC form: the same view again, with the posted model and its validation messages.</summary>
-    private static IActionResult? RedisplayForm(ActionExecutingContext context)
+    private static ViewResult? RedisplayForm(ActionExecutingContext context)
     {
         if (context.Controller is not Controller controller)
             return null;

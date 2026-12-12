@@ -1,11 +1,12 @@
 # QUALITY-REPORT.md - SonarQube code quality and quality gate (Week 6, A1)
 
-> Draft. Values marked **(to fill)** come from `docs/week6/sonar/baseline/summary.md` and `docs/week6/sonar/after/summary.md`,
-> which `scripts/sonar-scan.ps1` writes. Screenshots: `docs/week6/a1-*.png`.
+> Every number below comes from the files `scripts/sonar-scan.ps1` wrote for each scan: `docs/week6/sonar/<scan>/summary.md`
+> (+ `measures.json`, `issues.json`, `hotspots.json`, `quality-gate.json`). Screenshots: `docs/week6/a1-*.png`.
+> Values marked **(to fill)** come from the last scan (`final`).
 
 ## 1. Set-up
 
-* SonarQube Community Build **(version, to fill)** in Docker, `http://localhost:9000`, project key `ApexPost-Logistics` (container `week6-sonarqube`). New code definition: **Previous version**.
+* SonarQube Community Build **26.11.0.134175** (MQR mode) in Docker, `http://localhost:9000`, project key `ApexPost-Logistics` (container `week6-sonarqube`). New code definition: **Previous version**.
 * Scanner: `dotnet-sonarscanner` (global tool). Analysis of `ApexPost.slnx` (every project except the MAUI app, which is not in the
   solution and not part of this submission).
 * Coverage: **coverlet** (`coverlet.collector` in every test project, `coverlet.runsettings`, **OpenCover** format), imported with
@@ -18,24 +19,49 @@
 * The scan sends `-Label` as the project version (`baseline`, then `after`), so SonarQube's "previous version" new-code period treats
   every change after the baseline as **new code**.
 
-## 2. Baseline (before any fix)
+## 2. Before and after
 
-Scan of 2026-12-12 21:25, SonarQube Community Build 26.11.0.134175 (MQR mode), profile "Sonar way core" (C# default, 121 rules),
-gate "Week6 Training Quality Gate" (the instance default left from an earlier lab: new issues > 0, new uncovered lines > 10).
-Source: `docs/week6/sonar/baseline/summary.md` (+ `issues.json`, `measures.json`). Tests: all green (exit code 0), 6 coverage files.
+Four scans, each with the whole test suite (exit code 0 every time):
 
-| Measure | Baseline | After |
-|---|---|---|
-| Quality gate | **Passed** ("Week6 Training Quality Gate": `new_violations` = 0, `new_uncovered_lines` = 0; the first analysis has no new code) | (to fill) |
-| Bugs / Reliability rating | **3** / **C** | (to fill) |
-| Vulnerabilities / Security rating | **5** / **C** | (to fill) |
-| Security hotspots / review rating | **0** / A | (to fill) |
-| Code smells / Maintainability rating | **39** / **A** | (to fill) |
-| Coverage (overall / line / branch) | **78.5 %** / 79.6 % / 73.5 % (674 of 3 299 lines uncovered) | (to fill) |
-| Duplications | **15.6 %** (223 blocks, 2 452 lines) | (to fill) |
-| Technical debt / debt ratio | **75 min** / 0.0 % | (to fill) |
-| Lines of code / cognitive complexity (total) | 12 711 / 679 | (to fill) |
-| Issues by impact (MQR) | Blocker 0, High 12; Security 17, Reliability 18, Maintainability 37 | (to fill) |
+| Scan | Code | Date | Profile / gate |
+|---|---|---|---|
+| `baseline` | branch `week6-baseline` (`ad85572`): Week 5 code + coverage tooling | 2026-12-12 21:25 | "Sonar way core" / "Week6 Training Quality Gate" (instance default left from an earlier lab: new issues > 0, new uncovered lines > 10) |
+| `after-1` | Week 6 features (security headers, IDOR fix, observability, Admin panel) + the fixes Q-01..Q-10 | 2026-12-12 23:58 | **ApexPost way / ApexPost Gate** (section 3) |
+| `after` | + the 10 S3776 refactors and the after-1 new-code issues (Q-11, Q-12, commit `84114ce`) | 2026-12-13 00:25 | ApexPost way / ApexPost Gate |
+| `final` | + the last 3 CA1859 issues (Q-13) | (to fill) | ApexPost way / ApexPost Gate |
+
+`after-1`, `after` and `final` are sent with the project version `after` (`-Version after`), so SonarQube's "previous version"
+new-code period is **everything changed since the baseline** (the whole of Week 6). Proof: `quality-gate.json` of each scan has
+`"period": {"mode": "PREVIOUS_VERSION", "parameter": "baseline", "date": "2026-12-12T15:54:55+0000"}`.
+
+| Measure | Baseline | after-1 | after | final |
+|---|---|---|---|---|
+| Quality gate | **Passed** (old gate; the first analysis has no new code) | **Passed** (new-code coverage 76.0 %) | **Passed**: new-code coverage **85.1 %** (>= 70), new duplications **0.0 %** (<= 3), Blocker **0**, High **0**, maintainability **A** | (to fill) |
+| Open issues | **47** | 16 | **3** | (to fill) |
+| Bugs / reliability rating | **3** / **C** | 0 / A | **0** / **A** | (to fill) |
+| Vulnerabilities / security rating | **5** / **C** | 1 / C (S7039, new Admin CSP) | **0** / **A** | (to fill) |
+| Security hotspots / review rating | 0 / A | 0 / A | **0** / A | (to fill) |
+| Code smells / maintainability rating | **39** / A | 15 / A | **3** / A (3 x CA1859, Info) | (to fill) |
+| Issues by impact (MQR; one issue can have more than one impact) | Blocker 0, **High 12**; Security 17, Reliability 18, Maintainability 37 | Blocker 0, High 10 (S3776); Security 1, Reliability 0, Maintainability 15 | Blocker 0, **High 0**; Security 0, Reliability 0, Maintainability 3 | (to fill) |
+| Methods above cognitive complexity 10 (S3776) | not checked (limit 15: none above it) | **10** | **0** | (to fill) |
+| Coverage, overall / line / branch | 78.5 % / 79.6 % / 73.5 % (674 of 3 299 lines uncovered) | 71.7 % / 74.2 % / 63.0 % (1 046 of 4 049) | 72.3 % / 74.6 % / 64.0 % (1 043 of 4 105) | (to fill) |
+| Coverage on new code (gate condition) | - | 76.0 % | **85.1 %** | (to fill) |
+| Duplications | 15.6 % (223 blocks, 2 452 lines) | 0.7 % (4 blocks, 114 lines) | **0.7 %** (4 blocks, 114 lines) | (to fill) |
+| Technical debt / debt ratio | 75 min / 0.0 % | 60 min / 0.0 % | **0 min** / 0.0 % | (to fill) |
+| Lines of code / total cognitive complexity | 12 711 / 679 | 11 074 / 858 | 11 140 / 792 | (to fill) |
+| Vulnerable packages (`dotnet list package --vulnerable --include-transitive`) | **2 High + 1 Moderate** advisories in 7 of 17 projects | none | **none** (20 of 20 projects) | (to fill) |
+
+**How to read three of these numbers (asked in the viva):**
+
+* **Duplications 15.6 % -> 0.7 %** is mostly *not* a code change. The baseline analysed two Swagger exports that existed only on the
+  lab VM (`docs/api-docs/swagger-v1.html`, `swagger-v2.html`, never in Git; they also raised the 4 Web:S5725 issues). They were
+  deleted before `after-1`. The sign: lines of code went *down* by 1 637 although Week 6 added two projects. Since then the code has
+  4 duplicated blocks (114 lines), and new code has 0.0 %.
+* **Total cognitive complexity 679 -> 792** went up because Week 6 added code (Admin panel, observability, masking). The rule that
+  matters is per method: no method is above 10 any more (S3776: 10 -> 0). The refactor itself took the total from 858 to 792.
+* **Overall coverage 78.5 % -> 72.3 %** went down while **new code is covered at 85.1 %**. Lines to cover grew by 806 (Admin panel,
+  `ApexPost.Observability`, telemetry in the services). (to fill: the per-project table of the `final` scan, section 6, shows where
+  the uncovered lines are.) The gate is deliberately on new code: it stops new untested code without failing on history.
 
 Open issues by type and severity (baseline, 47):
 
@@ -74,6 +100,10 @@ matters pair "Blocker = 0, High = 0" plus "Maintainability rating A": serious pr
 tracked as debt instead of blocking. Why on new code at all: the gate stops new problems without failing on history; old issues are
 reduced step by step (section 4).
 
+Because "Issues > 0" was removed and coverage is 70 % instead of 80 %, SonarQube shows this gate as **not "Clean as You Code"
+compliant** (`"caycStatus": "non-compliant"` in `quality-gate.json`). That is the deliberate trade-off described above, not an
+oversight; in practice every scan after the baseline still reduced the open issues (47 -> 16 -> 3).
+
 ## 4. Fixes
 
 | # | Rule | Type / severity | File | What changed | Commit |
@@ -90,6 +120,7 @@ reduced step by step (section 4).
 | Q-10 | Web:S5725 (x4) | Vulnerability / Minor | Swagger UI page | Subresource Integrity added (SECURITY-FINDINGS SEC-16). | `53aaa2f` |
 | Q-11 | **S3776 Cognitive Complexity** (limit 10 in "ApexPost way") | Code smell / **Critical** (High) | 10 methods found by the `after-1` scan (`docs/week6/sonar/after-1/`) | All 10 refactored below 10 by extracting named steps; behaviour unchanged, all 434 tests green. Main example (viva): **`BatchSyncService.RunAsync` 22 -> 3** = `UploadSafelyAsync` (try/catch, 2) + `ApplyOutcomes` (decide stop, 4) + `Record` (store one answer, 3). Others: `IpRestrictionMiddleware.IsAllowed` 17 -> 1 (+ `Allows` 4); `DemoDataSeeder.BuildTransactions` 15 -> 1 (+ `AddLines`, `AddTypicalLines`, `Settle`); `ApiScanBatchUploader.UploadBatchAsync` 14 -> 5; `OutboxService.ProcessPendingAsync` 14 -> 9; `ParcelService.UploadScansAsync` 13 -> 7; `ExceptionHandlingMiddleware.InvokeAsync` 12 -> 5; `ReportService.AlertsAsync` 11 -> 0 (+ `AlertsFor` 4); `ValidationFilter.OnActionExecuting` 11 -> 3; harness `Program.cs` (top level) 20 -> 0 (menu moved to `HarnessMenu`). The text the mutation script (`scripts/prove-tests-can-fail.ps1`) looks for was kept, so the Week 5 mutation proof still works. | (see git log) |
 | Q-12 | CA1859 (x3), CA1861, CA1873, S7039 | Code smell / Info; Vulnerability / Major | new Week 6 code (`SensitiveData`, admin tests, Web request log, **Admin CSP**) | Precise return types; static readonly test array; the sanitised path is only built when the log line is written; the Admin panel CSP no longer allows `'unsafe-inline'` styles. | (see git log) |
+| Q-13 | external_roslyn:CA1859 (x3) | Code smell / Info | `ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs:46`, `ApexPost.Web/Filters/ActionFilters.cs:137,156` | Found by the `after` scan in the helper methods the S3776 refactor (Q-11) had just extracted: `OutcomesFor` returns `List<ScanOutcome>`, `RedirectWithMessage` returns `RedirectToActionResult?`, `RedisplayForm` returns `ViewResult?`. One cast to `IActionResult?` gives the `??` chain in `OnActionExecuting` a common type. Lesson: a refactor is new code and gets the same scan. | (see git log) |
 
 ## 5. Suppressed rules and why
 
@@ -103,4 +134,11 @@ Rule: a rule is only suppressed with a written reason in this table and at the c
 
 ## 6. After
 
-(to fill: the "after" column in section 2, screenshot of the passed quality gate, `docs/week6/sonar/after/summary.md`)
+* Quality gate **Passed** on `ApexPost Gate` in every scan after the baseline; `after`: new-code coverage 85.1 %, new duplications
+  0.0 %, 0 Blocker, 0 High, maintainability A. Open issues 47 -> 16 -> 3 -> (final, to fill). Screenshots:
+  `a1-09-after-dashboard.png`, `a1-10-after-gate.png`, `a1-11-after-issues.png` **(to add)**.
+* Behaviour unchanged after the refactors: all 434 tests green, and the Week 5 mutation proof run again on the refactored code
+  (`scripts/prove-tests-can-fail.ps1 -LogPath docs\week6\a1-mutation-proof-after-refactor.txt`): **(to fill: date of the run,
+  6 of 6 mutations caught)**.
+* Line coverage by project (`final` scan, `docs/week6/sonar/final/summary.md`): **(to fill)**.
+* What stays open: nothing on new code. Accepted items are listed in section 5 with their reason.
