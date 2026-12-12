@@ -68,6 +68,9 @@ try {
     throw "SonarQube is not reachable at $SonarUrl. Start the Docker container first (docker start sonarqube)."
 }
 
+# MSBuild worker nodes of an earlier build keep the scanner's DLLs in .sonarqube open, so stop them before cleaning up.
+dotnet build-server shutdown | Out-Null
+
 $results = Join-Path $root 'TestResults'
 foreach ($folder in @($results, (Join-Path $root '.sonarqube'))) {
     if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
@@ -90,7 +93,7 @@ if ($LASTEXITCODE -ne 0) { throw "sonarscanner begin failed." }
 Write-Step "2/6 dotnet build"
 # Warnings must not stop the analysis build: SonarQube needs to SEE them. Directory.Build.props still treats warnings as errors
 # in a normal build; only this scan build overrides it.
-dotnet build ApexPost.slnx --no-incremental -c Debug -p:TreatWarningsAsErrors=false
+dotnet build ApexPost.slnx --no-incremental -c Debug -p:TreatWarningsAsErrors=false -nodeReuse:false
 if ($LASTEXITCODE -ne 0) { throw "Build failed. Fix the build, then run the scan again." }
 
 # ---------------------------------------------------------------- 3. tests + coverage
