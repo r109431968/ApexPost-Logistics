@@ -53,6 +53,9 @@ builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 var app = builder.Build();
 
+// First, so every response gets the browser protection headers, including errors and 401/403 (Week 6, see SECURITY-FINDINGS.md).
+app.UseMiddleware<SecurityHeadersMiddleware>();
+
 app.UseExceptionHandler();   // IExceptionHandler: turns exceptions into ProblemDetails
 app.UseStatusCodePages();    // bodyless 404/415/... also become ProblemDetails
 
