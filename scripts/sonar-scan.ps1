@@ -7,6 +7,8 @@
 #   -Label        name of this run: "baseline" (before any fix), "after" (after the fixes), or any other word.
 #                 It is also sent as the project version, so the "previous version" new-code period of SonarQube
 #                 treats everything changed after the baseline as NEW code (that is what the quality gate checks).
+#   -Version      the project version sent to SonarQube (default = -Label). Use it to save an extra run under its own folder
+#                 without moving the new-code period, e.g.  -Label after-1 -Version after
 #   -SonarUrl     the SonarQube server (default http://localhost:9000)
 #   -ProjectKey   the SonarQube project key (default ApexPost-Logistics, the project created in SonarQube)
 #   -Token        a SonarQube token; when left out, $env:SONAR_TOKEN is used. The token is never written to a file.
@@ -23,6 +25,7 @@
 # The MAUI app (ApexPost.Courier) is not in ApexPost.slnx, so it is not part of this analysis (mobile is out of scope this week).
 param(
     [string]$Label = "baseline",
+    [string]$Version = "",
     [string]$SonarUrl = "http://localhost:9000",
     [string]$ProjectKey = "ApexPost-Logistics",
     [string]$ProjectName = "ApexPost-Logistics",
@@ -38,6 +41,10 @@ if ([string]::IsNullOrWhiteSpace($Token)) {
 }
 if ($Label -notmatch '^[A-Za-z0-9._-]+$') {
     throw "Use only letters, digits, '.', '_' or '-' in -Label."
+}
+if ([string]::IsNullOrWhiteSpace($Version)) { $Version = $Label }
+if ($Version -notmatch '^[A-Za-z0-9._-]+$') {
+    throw "Use only letters, digits, '.', '_' or '-' in -Version."
 }
 
 # Basic auth with the token as the user name works on every SonarQube version.
@@ -90,7 +97,7 @@ Write-Step "1/6 sonarscanner begin ($Label)"
 $exclusions = '**/bin/**,**/obj/**,**/Migrations/**,**/Generated/**,**/wwwroot/lib/**'
 $coverageExclusions = '**/ApexPost.Courier.Offline.Harness/**,**/ApexPost.Client.Demo/**'
 dotnet sonarscanner begin `
-    /k:"$ProjectKey" /n:"$ProjectName" /v:"$Label" `
+    /k:"$ProjectKey" /n:"$ProjectName" /v:"$Version" `
     /d:sonar.host.url="$SonarUrl" `
     /d:sonar.token="$Token" `
     /d:sonar.cs.opencover.reportsPaths="TestResults/**/coverage.opencover.xml" `
