@@ -10,3 +10,11 @@ ApexPost.Web/data/
 secrets.json
 publish/
 *.zip
+# Week 6: scanner output, memory dumps, local log files and .env files never go into the repository.
+.sonarqube/
+.scannerwork/
+*.dmp
+logs/
+*.log
+.env
+.env.*
