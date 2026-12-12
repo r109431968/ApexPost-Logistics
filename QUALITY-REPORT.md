@@ -20,19 +20,32 @@
 
 ## 2. Baseline (before any fix)
 
+Scan of 2026-12-12 21:25, SonarQube Community Build 26.11.0.134175, default gate "Sonar way", default profile "Sonar way".
+Source: `docs/week6/sonar/baseline/summary.md` (+ `issues.json`, `measures.json`). Tests: all green (exit code 0), 6 coverage files.
+
 | Measure | Baseline | After |
 |---|---|---|
-| Quality gate | (to fill) | (to fill) |
-| Bugs / Reliability rating | (to fill) | (to fill) |
-| Vulnerabilities / Security rating | (to fill) | (to fill) |
-| Security hotspots (reviewed %) | (to fill) | (to fill) |
-| Code smells / Maintainability rating | (to fill) | (to fill) |
-| Coverage (line / branch) | (to fill) | (to fill) |
-| Duplications | (to fill) | (to fill) |
-| Technical debt / debt ratio | (to fill) | (to fill) |
-| Lines of code | (to fill) | (to fill) |
+| Quality gate | **Passed** (Sonar way: `new_violations` = 0, `new_uncovered_lines` = 0; the first analysis has no new code) | (to fill) |
+| Bugs / Reliability rating | **3** / **C** | (to fill) |
+| Vulnerabilities / Security rating | **5** / **C** | (to fill) |
+| Security hotspots / review rating | **0** / A | (to fill) |
+| Code smells / Maintainability rating | **39** / **A** | (to fill) |
+| Coverage (overall / line / branch) | **78.5 %** / 79.6 % / 73.5 % (674 of 3 299 lines uncovered) | (to fill) |
+| Duplications | **15.6 %** (223 blocks, 2 452 lines) | (to fill) |
+| Technical debt / debt ratio | **75 min** / 0.0 % | (to fill) |
+| Lines of code / cognitive complexity (total) | 12 711 / 679 | (to fill) |
+| Issues by impact (MQR) | Blocker 0, High 12; Security 17, Reliability 18, Maintainability 37 | (to fill) |
 
-Open issues by severity (baseline): **(paste the table from `baseline/summary.md`)**.
+Open issues by type and severity (baseline, 47):
+
+| Type | Blocker | Critical | Major | Minor | Info | Total |
+|---|---|---|---|---|---|---|
+| Bug | 0 | 0 | 3 | 0 | 0 | 3 |
+| Vulnerability | 0 | 0 | 1 | 4 | 0 | 5 |
+| Code smell | 0 | 12 | 3 | 0 | 24 | 39 |
+
+Second tool at baseline (`dotnet list package --vulnerable --include-transitive`): **2 High + 1 Moderate advisories** in transitive
+packages (SECURITY-FINDINGS.md SEC-01a/b).
 
 ## 3. Quality gate "ApexPost Gate"
 
@@ -51,19 +64,27 @@ Why on new code: the gate must stop new problems without failing the build for h
 
 ## 4. Fixes
 
-| # | Rule | File | What changed | Commit |
-|---|---|---|---|---|
-| Q-01 | (code smell, to fill) | | | |
-| Q-02 | (code smell, to fill) | | | |
-| Q-03 | (code smell, to fill) | | | |
-| Q-04 | S3776 Cognitive Complexity (to fill: method with the highest value) | | refactored from (n) to (m), below 15; tests still green | |
-| Q-1x | every Critical / Blocker issue | | fixed, or false positive with reason | |
+| # | Rule | Type / severity | File | What changed | Commit |
+|---|---|---|---|---|---|
+| Q-01 | csharpsquid:S6967 (x12) | Code smell / **Critical** | Web controllers (see SECURITY-FINDINGS SEC-14) | **False positive**: `ModelState` is checked for every action by the global `ValidationFilter`; proven by an integration test. Marked in SonarQube with the reason. | - |
+| Q-02 | csharpsquid:S1751 | Bug / Major | `ApexPost.Courier.Offline/Storage/CouchbaseScanRepository.cs:131` | A `foreach` that returned in its first pass is now `FirstOrDefault()`: the code says what it does (COUNT returns one row). | `53aaa2f` |
+| Q-03 | csharpsquid:S3903 (x2) | Bug / Major | `ApexPost.Client.Demo/Program.cs:112,118` | `TokenHolder` and `BearerHandler` moved to `DemoHandlers.cs`, namespace `ApexPost.Client.Demo`. | `53aaa2f` |
+| Q-04 | csharpsquid:S6966 (x2) | Code smell / Major | `ApexPost.Api/Program.cs:88`, `ApexPost.Web/Program.cs:50` | `await app.RunAsync()` instead of the blocking `app.Run()` (also in the new Admin panel). | `53aaa2f` |
+| Q-05 | Web:S9379 | Code smell / Major | `ApexPost.Web/Views/Account/Login.cshtml:11` | `autofocus` removed (screen readers jump past the page heading). | `53aaa2f` |
+| Q-06 | external_roslyn:CA1873 (x6) | Code smell / Info | `ApiExceptionHandler`, `InMemoryNotificationSink`, `CredentialSeeder`, `DemoDataSeeder`, `ActionFilters`, `RequestLoggingMiddleware` | Logging moved to compile-time `[LoggerMessage]` methods (`ApiLog`, `WebLog`, `InfrastructureLog`); the new Week 6 code uses the same pattern (`ApplicationLog`, `AdminLog`). Same templates, so the structured properties did not change. | `53aaa2f` |
+| Q-07 | ASP0015 (x3), ASP0025, ASP0027 (x2), AV0017 | Code smell / Info | Web `SecurityHeadersMiddleware`, `WebServiceRegistration`, both `Program.cs`, `ApiDocumentation` | Typed header properties, `AddAuthorizationBuilder()`, no hand-written `public partial class Program` (.NET 10 makes it public), default value removed. | `53aaa2f` |
+| Q-08 | CA1859 (x3), CA1861 (x3), CA1869, SYSLIB1045, CA2244, xUnit2032 | Code smell / Info | seeder, Couchbase repository, tests | Concrete types for private methods; static readonly arrays; one cached `JsonSerializerOptions`; `[GeneratedRegex]`; a **duplicate key** in the test configuration removed; `Assert.IsType(..., exactMatch: false)`. | `53aaa2f` |
+| Q-09 | csharpsquid:S2245 | Vulnerability / Major | `DemoDataSeeder.cs:151` | **Accepted** (false positive): seeded `Random` for repeatable fictional demo data, never for secrets (SECURITY-FINDINGS SEC-15). | - |
+| Q-10 | Web:S5725 (x4) | Vulnerability / Minor | Swagger UI page | Subresource Integrity added (SECURITY-FINDINGS SEC-16). | `53aaa2f` |
+| Q-11 | S3776 Cognitive Complexity | Code smell | (to fill after the scan with the "ApexPost way" profile, threshold 10) | refactored from (n) to (m), below the threshold; tests still green | |
 
 ## 5. Suppressed rules and why
 
 | Rule | Where | Why |
 |---|---|---|
-| (to fill, if any) | | |
+| CA1822 (mark member static) | `ApexPost.Courier.Core/Resilience/ConnectionStatus.cs`, `BannerText` | `[SuppressMessage]` with a justification: the MAUI view `OfflineBanner.xaml` binds `{Binding BannerText}` to the instance; a static property cannot be a binding target. |
+| S6967 (12x) | Web controllers | Not suppressed in code; marked **False Positive** in SonarQube, reason in Q-01. |
+| S2245 | `DemoDataSeeder` | Not suppressed in code; marked **Accepted** in SonarQube, reason in Q-09. |
 
 Rule: a rule is only suppressed with a written reason in this table and at the code (`// NOSONAR: <reason>` is not used without one).
 
