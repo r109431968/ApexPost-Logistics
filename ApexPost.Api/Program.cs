@@ -3,9 +3,13 @@ using ApexPost.Api.Composition;
 using ApexPost.Api.Development;
 using ApexPost.Api.Errors;
 using ApexPost.Api.Security;
+using ApexPost.Observability;
 
 // Minimal hosting: this file is only the composition root and the request pipeline. There is no Startup class.
 var builder = WebApplication.CreateBuilder(args);
+
+// Week 6 (A5): Serilog structured logging with masking + OpenTelemetry traces and metrics (see OBSERVABILITY.md).
+builder.AddApexPostObservability("apexpost-api");
 
 // A scoped service captured by a singleton fails when the app starts, not in production.
 builder.Host.UseDefaultServiceProvider(options =>
@@ -53,8 +57,12 @@ builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 var app = builder.Build();
 
-// First, so every response gets the browser protection headers, including errors and 401/403 (Week 6, see SECURITY-FINDINGS.md).
+app.UseMiddleware<CorrelationIdMiddleware>();     // first, so every later log line has the correlation id (= trace id unless sent)
+
+// So every response gets the browser protection headers, including errors and 401/403 (Week 6, see SECURITY-FINDINGS.md).
 app.UseMiddleware<SecurityHeadersMiddleware>();
+
+app.UseApexPostRequestLogging();                  // one structured line per request, written after the exception handler below
 
 app.UseExceptionHandler();   // IExceptionHandler: turns exceptions into ProblemDetails
 app.UseStatusCodePages();    // bodyless 404/415/... also become ProblemDetails
@@ -65,6 +73,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRateLimiter();        // limits the sign-in endpoint
 app.UseAuthentication();     // reads the Bearer token (or the API key on the partner route)
+app.UseApexPostUserLogContext();   // adds the caller's courier id to the log lines of the request
 app.UseAuthorization();      // roles, policies and the fallback "must be signed in" rule
 app.MapControllers();
 

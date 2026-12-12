@@ -1,16 +1,24 @@
+using System.Diagnostics;
 using ApexPost.Application.Abstractions;
+using ApexPost.Application.Diagnostics;
 using ApexPost.Application.Exceptions;
 using ApexPost.Application.Parcels;
 using ApexPost.Domain.Parcels;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace ApexPost.Application.Services;
 
 /// <summary>
 /// All parcel business rules live here, so the controllers stay thin and every version of the API behaves the same.
 /// One use case = one SaveChanges.
+/// The logger is optional so the unit tests can build the service without one; the API always injects it.
 /// </summary>
-public sealed class ParcelService(IParcelRepository parcels, IUnitOfWork unitOfWork, IClock clock) : IParcelService
+public sealed class ParcelService(
+    IParcelRepository parcels, IUnitOfWork unitOfWork, IClock clock, ILogger<ParcelService>? logger = null) : IParcelService
 {
+    private readonly ILogger _logger = logger ?? NullLogger<ParcelService>.Instance;
+
     // A phone clock can be a few minutes ahead of the server. Anything further in the future is rejected.
     private static readonly TimeSpan ClockSkew = TimeSpan.FromMinutes(5);
 
@@ -82,6 +90,12 @@ public sealed class ParcelService(IParcelRepository parcels, IUnitOfWork unitOfW
     public async Task<ScanUploadResult> UploadScansAsync(
         string trackingNumber, string courierId, IReadOnlyList<ScanInput> scans, CancellationToken cancellationToken)
     {
+        // Custom span (Week 6, A5): one span for the whole use case, child of the HTTP request span, parent of the SQL spans.
+        using var activity = ApexPostTelemetry.ActivitySource.StartActivity("ApexPost.UploadScans");
+        activity?.SetTag("apexpost.tracking_number", trackingNumber);
+        activity?.SetTag("apexpost.courier_id", courierId);
+        activity?.SetTag("apexpost.scans.received", scans.Count);
+
         var parcel = await GetAsync(trackingNumber, cancellationToken);
         var now = clock.UtcNow;
 
@@ -129,7 +143,27 @@ public sealed class ParcelService(IParcelRepository parcels, IUnitOfWork unitOfW
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
-        return new ScanUploadResult(accepted.Count, duplicates, rejected);
+        var result = new ScanUploadResult(accepted.Count, duplicates, rejected);
+        RecordUpload(activity, trackingNumber, courierId, scans.Count, result);
+        return result;
+    }
+
+    /// <summary>Span tags, the two custom metrics and one structured log line for a finished upload batch.</summary>
+    private void RecordUpload(Activity? activity, string trackingNumber, string courierId, int received, ScanUploadResult result)
+    {
+        activity?.SetTag("apexpost.scans.accepted", result.Accepted);
+        activity?.SetTag("apexpost.scans.duplicates", result.DuplicatesSkipped);
+        activity?.SetTag("apexpost.scans.rejected", result.Rejected.Count);
+
+        ApexPostTelemetry.ScansUploaded.Add(result.Accepted, new KeyValuePair<string, object?>("outcome", "accepted"));
+        ApexPostTelemetry.ScansUploaded.Add(result.DuplicatesSkipped, new KeyValuePair<string, object?>("outcome", "duplicate"));
+        ApexPostTelemetry.ScansUploaded.Add(result.Rejected.Count, new KeyValuePair<string, object?>("outcome", "rejected"));
+        ApexPostTelemetry.ScansPerBatch.Record(result.Accepted);
+
+        var level = result.Rejected.Count > 0 ? LogLevel.Warning : LogLevel.Information;
+        _logger.Log(level,
+            "Scan batch for {TrackingNumber} from courier {CourierId}: {Received} received, {Accepted} accepted, {DuplicatesSkipped} duplicates skipped, {Rejected} rejected",
+            trackingNumber, courierId, received, result.Accepted, result.DuplicatesSkipped, result.Rejected.Count);
     }
 
     private static NewParcel Clean(NewParcel parcel) => parcel with
