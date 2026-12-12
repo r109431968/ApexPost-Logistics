@@ -20,12 +20,13 @@
 
 ## 2. Baseline (before any fix)
 
-Scan of 2026-12-12 21:25, SonarQube Community Build 26.11.0.134175, default gate "Sonar way", default profile "Sonar way".
+Scan of 2026-12-12 21:25, SonarQube Community Build 26.11.0.134175 (MQR mode), profile "Sonar way core" (C# default, 121 rules),
+gate "Week6 Training Quality Gate" (the instance default left from an earlier lab: new issues > 0, new uncovered lines > 10).
 Source: `docs/week6/sonar/baseline/summary.md` (+ `issues.json`, `measures.json`). Tests: all green (exit code 0), 6 coverage files.
 
 | Measure | Baseline | After |
 |---|---|---|
-| Quality gate | **Passed** (Sonar way: `new_violations` = 0, `new_uncovered_lines` = 0; the first analysis has no new code) | (to fill) |
+| Quality gate | **Passed** ("Week6 Training Quality Gate": `new_violations` = 0, `new_uncovered_lines` = 0; the first analysis has no new code) | (to fill) |
 | Bugs / Reliability rating | **3** / **C** | (to fill) |
 | Vulnerabilities / Security rating | **5** / **C** | (to fill) |
 | Security hotspots / review rating | **0** / A | (to fill) |
@@ -47,20 +48,31 @@ Open issues by type and severity (baseline, 47):
 Second tool at baseline (`dotnet list package --vulnerable --include-transitive`): **2 High + 1 Moderate advisories** in transitive
 packages (SECURITY-FINDINGS.md SEC-01a/b).
 
-## 3. Quality gate "ApexPost Gate"
+## 3. Quality profile "ApexPost way" and quality gate "ApexPost Gate"
 
-Created in SonarQube (Quality Gates > Create), set as the default for the project. Conditions on **new code**:
+**Quality profile** (Policies > Quality profiles > C#): `ApexPost way` = a copy of the built-in "Sonar way core" (121 rules) with
+one change: **S3776 Cognitive Complexity threshold 10 instead of 15**. With 15, no method of the baseline was flagged; 10 matches the
+Week 5 rule of small, testable methods and found the methods worth refactoring (section 4, Q-11). Copied, not inherited, so a
+SonarQube update cannot silently change the threshold back. Assigned to the project. Screenshots `a1-05-profile-s3776.png`,
+`a1-06-profile-project.png`.
 
-| Condition | Threshold | Why |
+**Quality gate** (Policies > Quality gates > Create): `ApexPost Gate`, assigned to the project (it replaces the instance default
+left over from an earlier lab). All conditions are on **new code** (the "Previous version" new-code period, so: everything changed
+after the `baseline` analysis). Screenshot `a1-07-quality-gate.png`.
+
+| Condition | Fails when | Why |
 |---|---|---|
-| Coverage on new code | **>= 70 %** | New code must come with tests (Week 5 strategy). 70 % and not 90 %: composition code (`Program.cs`, Razor markup) is proven by integration tests and screenshots, not worth chasing with unit tests. |
-| New Blocker issues (`new_blocker_violations` / High impact) | **= 0** | A blocker is a bug or vulnerability that must never be merged. |
-| New Critical issues (`new_critical_violations`) | **= 0** | Same for critical. Major and lower are allowed but tracked as debt. |
-| Security hotspots reviewed on new code | **= 100 %** | Every hotspot is looked at by a person and marked Safe/Fixed with a reason (SECURITY-FINDINGS.md). |
-| Duplicated lines on new code | **<= 3 %** | Copy-paste is the most common cause of a fix that is applied in one place only. |
-| Maintainability rating on new code | **A** | Keeps the debt ratio of new code under 5 %. |
+| Coverage | **< 70 %** | New code must come with tests (Week 5 strategy). 70 % and not Sonar's 80 %: composition code and Razor markup are proven by integration tests and the admin panel screenshots, not worth chasing with unit tests. |
+| Blocker severity issues | **> 0** | A blocker must never be merged. |
+| High severity issues | **> 0** | High is MQR mode's equivalent of "Critical" (bugs, vulnerabilities, serious smells). |
+| Security hotspots reviewed | **< 100 %** | Every hotspot is looked at by a person and marked Safe or Fixed with a reason (SECURITY-FINDINGS.md). |
+| Duplicated lines (%) | **> 3 %** | Copy-paste is the most common cause of a fix that is applied in one place only. |
+| Maintainability rating | **worse than A** | Keeps the technical-debt ratio of new code under 5 %. |
 
-Why on new code: the gate must stop new problems without failing the build for history; old issues are reduced step by step (section 4).
+Removed from Sonar's recommended set: **"Issues > 0"** (any new issue, even Info, fails the gate). Replaced by the stricter-where-it-
+matters pair "Blocker = 0, High = 0" plus "Maintainability rating A": serious problems always stop the merge, small ones are
+tracked as debt instead of blocking. Why on new code at all: the gate stops new problems without failing on history; old issues are
+reduced step by step (section 4).
 
 ## 4. Fixes
 
