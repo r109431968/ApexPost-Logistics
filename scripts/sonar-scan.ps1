@@ -12,6 +12,8 @@
 #   -SonarUrl     the SonarQube server (default http://localhost:9000)
 #   -ProjectKey   the SonarQube project key (default ApexPost-Logistics, the project created in SonarQube)
 #   -Token        a SonarQube token; when left out, $env:SONAR_TOKEN is used. The token is never written to a file.
+#   -NoScm        do not use git blame: SonarQube then finds "new code" by comparing the lines with the previous analysis.
+#                 Used for the week6-vuln-demo project, whose commits are older than its first analysis.
 #
 # Steps:
 #   1. dotnet sonarscanner begin   (coverage = coverlet OpenCover; generated code and EF migrations are not analysed)
@@ -29,7 +31,8 @@ param(
     [string]$SonarUrl = "http://localhost:9000",
     [string]$ProjectKey = "ApexPost-Logistics",
     [string]$ProjectName = "ApexPost-Logistics",
-    [string]$Token = $env:SONAR_TOKEN
+    [string]$Token = $env:SONAR_TOKEN,
+    [switch]$NoScm
 )
 
 $ErrorActionPreference = 'Stop'
@@ -100,13 +103,16 @@ foreach ($folder in @($results, (Join-Path $root '.sonarqube'))) {
 Write-Step "1/6 sonarscanner begin ($Label)"
 $exclusions = '**/bin/**,**/obj/**,**/Migrations/**,**/Generated/**,**/wwwroot/lib/**'
 $coverageExclusions = '**/ApexPost.Courier.Offline.Harness/**,**/ApexPost.Client.Demo/**'
+$scmArgs = @()
+if ($NoScm) { $scmArgs = @('/d:sonar.scm.disabled=true') }
 dotnet sonarscanner begin `
     /k:"$ProjectKey" /n:"$ProjectName" /v:"$Version" `
     /d:sonar.host.url="$SonarUrl" `
     /d:sonar.token="$Token" `
     /d:sonar.cs.opencover.reportsPaths="TestResults/**/coverage.opencover.xml" `
     /d:sonar.exclusions="$exclusions" `
-    /d:sonar.coverage.exclusions="$coverageExclusions"
+    /d:sonar.coverage.exclusions="$coverageExclusions" `
+    @scmArgs
 if ($LASTEXITCODE -ne 0) { throw "sonarscanner begin failed." }
 
 # ---------------------------------------------------------------- 2. build
