@@ -81,7 +81,11 @@ try {
     $status = Get-Sonar "/api/system/status"
     Write-Host "SonarQube $($status.version) is $($status.status) at $SonarUrl"
 } catch {
-    throw "SonarQube is not reachable at $SonarUrl. Start the Docker container first (docker start sonarqube)."
+    throw "SonarQube is not reachable at $SonarUrl. Start the Docker container first (docker start week6-sonarqube)."
+}
+# Check the token before a long build: a typo or a placeholder such as '<token>' fails here with a clear message.
+if (-not (Get-Sonar "/api/authentication/validate").valid) {
+    throw "SonarQube does not accept the token in SONAR_TOKEN. Set your real user token (squ_...):  `$env:SONAR_TOKEN = 'squ_...'"
 }
 
 # MSBuild worker nodes of an earlier build keep the scanner's DLLs in .sonarqube open, so stop them before cleaning up.
