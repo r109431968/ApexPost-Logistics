@@ -10,10 +10,10 @@ public sealed class CitySearch(ApexPostDbContext db)
 {
     public async Task<IReadOnlyList<string>> TrackingNumbersInCityAsync(string city, CancellationToken cancellationToken)
     {
-        // VULNERABLE (SQL injection): the city is pasted into the SQL text, so it can end the string and add SQL of its own.
-        // city = ' OR 1=1--  returns every shipment; city = x'; WAITFOR DELAY '0:0:5'--  makes the database wait.
+        // FIXED (was SQL injection): FromSql turns every {value} of the interpolated string into a DbParameter (@p0), so the city
+        // is only ever compared as data. ' OR 1=1-- is now a city name that no shipment has. (LINQ .Where would be just as safe.)
         var parcels = await db.Parcels
-            .FromSqlRaw($"SELECT * FROM Parcels WHERE RecipientCity = '{city}'")
+            .FromSql($"SELECT * FROM Parcels WHERE RecipientCity = {city}")
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
