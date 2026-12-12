@@ -1,0 +1,161 @@
+﻿[
+    {
+        "key":  "748c4f66-ee8d-4abf-a9b1-993755e88bfc",
+        "rule":  "external_roslyn:CA1859",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  46,
+        "hash":  "4a65296da6c8122c7c839b1354eb2b07",
+        "textRange":  {
+                          "startLine":  46,
+                          "endLine":  46,
+                          "startOffset":  44,
+                          "endOffset":  55
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Change return type of method \u0027OutcomesFor\u0027 from \u0027System.Collections.Generic.IEnumerable\u003cApexPost.Courier.Offline.Sync.ScanOutcome\u003e\u0027 to \u0027System.Collections.Generic.List\u003cApexPost.Courier.Offline.Sync.ScanOutcome\u003e\u0027 for improved performance",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "noreply@anthropic.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-12-12T18:45:02+0000",
+        "updateDate":  "2026-12-12T18:54:59+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "b98ef066-4e77-415a-b997-1a62a65209a7",
+        "rule":  "external_roslyn:CA1859",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  137,
+        "hash":  "8945a4c755195fe4ecc33862b1fadcb3",
+        "textRange":  {
+                          "startLine":  137,
+                          "endLine":  137,
+                          "startOffset":  34,
+                          "endOffset":  53
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Change return type of method \u0027RedirectWithMessage\u0027 from \u0027Microsoft.AspNetCore.Mvc.IActionResult?\u0027 to \u0027Microsoft.AspNetCore.Mvc.RedirectToActionResult?\u0027 for improved performance",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "noreply@anthropic.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-12-12T18:45:02+0000",
+        "updateDate":  "2026-12-12T18:54:59+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "d75329b6-9706-49e6-8d6c-c9ea356d9470",
+        "rule":  "external_roslyn:CA1859",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  156,
+        "hash":  "80296a4ab6f6384c9ae2d531ec784a93",
+        "textRange":  {
+                          "startLine":  156,
+                          "endLine":  156,
+                          "startOffset":  34,
+                          "endOffset":  47
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Change return type of method \u0027RedisplayForm\u0027 from \u0027Microsoft.AspNetCore.Mvc.IActionResult?\u0027 to \u0027Microsoft.AspNetCore.Mvc.ViewResult?\u0027 for improved performance",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "noreply@anthropic.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-12-12T18:45:02+0000",
+        "updateDate":  "2026-12-12T18:54:59+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    }
+]
