@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 
 namespace ApexPost.Api.DebugDemo;
 
@@ -14,17 +15,17 @@ public static class ManifestCsv
 
     public static string Build(IReadOnlyList<Row> rows, int days, DateOnly lastDay)
     {
-        // PERFORMANCE BUG (planted for A4, investigation 2): "csv +=" in a loop. A .NET string cannot grow, so every line copies
-        // the WHOLE text so far into a new string: n lines cost about n*n/2 characters of copying and garbage, and once the text
-        // is over 85 000 bytes every copy lands on the Large Object Heap.
-        var csv = Header + "\r\n";
+        // FIXED (was investigation 2 on week6-debug-demo): one StringBuilder that grows in chunks, so every character is copied
+        // about once, instead of "csv +=" copying the whole text again for every line (n*n/2 copying, Large Object Heap churn).
+        var csv = new StringBuilder(capacity: (rows.Count * days + 1) * 48);
+        csv.Append(Header).Append("\r\n");
         for (var day = days - 1; day >= 0; day--)
         {
             var date = lastDay.AddDays(-day).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             foreach (var row in rows)
-                csv += date + "," + row.TrackingNumber + "," + row.City + "," + row.Status + "\r\n";
+                csv.Append(date).Append(',').Append(row.TrackingNumber).Append(',').Append(row.City).Append(',').Append(row.Status).Append("\r\n");
         }
 
-        return csv;
+        return csv.ToString();
     }
 }
