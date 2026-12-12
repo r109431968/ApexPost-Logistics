@@ -1,7 +1,7 @@
 # sonar-scan.ps1  -  Week 6 (A1 + A2): SonarQube analysis of ApexPost.slnx with coverlet coverage, saved as evidence.
 #
 # Run from the repository root (Docker SonarQube must be running):
-#   $env:SONAR_TOKEN = '<your SonarQube token>'          # My Account > Security > Generate token (type: Global or Project)
+#   $env:SONAR_TOKEN = '<your SonarQube token>'          # My Account > Security > Generate Tokens, type USER token (squ_...)
 #   powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label baseline
 #
 #   -Label        name of this run: "baseline" (before any fix), "after" (after the fixes), or any other word.
@@ -45,7 +45,16 @@ $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${Token}:"))
 $headers = @{ Authorization = "Basic $basic" }
 
 function Get-Sonar([string]$path) {
-    Invoke-RestMethod -Uri ($SonarUrl.TrimEnd('/') + $path) -Headers $headers -Method Get
+    try {
+        Invoke-RestMethod -Uri ($SonarUrl.TrimEnd('/') + $path) -Headers $headers -Method Get
+    } catch [System.Net.WebException] {
+        $code = 0
+        if ($null -ne $_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }
+        if ($code -eq 401 -or $code -eq 403) {
+            throw "SonarQube answered $code for $path. Analysis tokens (sqp_..., sqa_...) may only run an analysis; reading the results needs a USER token (squ_...): My Account > Security > Generate Tokens > Type: User Token."
+        }
+        throw
+    }
 }
 
 function Write-Step([string]$text) {
