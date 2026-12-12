@@ -196,7 +196,7 @@ public sealed class DomainExceptionFilter(ILogger<DomainExceptionFilter> logger)
         if (!ProblemMapping.TryMap(context.Exception, out var status, out var title, out var message))
             return;
 
-        logger.LogInformation("Business error {Status}: {Message}", status, message);
+        logger.BusinessError(status, message);
 
         var request = context.HttpContext.Request;
         // A client that asks for JSON (or calls /integration) always gets Problem Details with the real status (400, 404, 409...).

@@ -160,10 +160,10 @@ public sealed class ParcelService(
         ApexPostTelemetry.ScansUploaded.Add(result.Rejected.Count, new KeyValuePair<string, object?>("outcome", "rejected"));
         ApexPostTelemetry.ScansPerBatch.Record(result.Accepted);
 
-        var level = result.Rejected.Count > 0 ? LogLevel.Warning : LogLevel.Information;
-        _logger.Log(level,
-            "Scan batch for {TrackingNumber} from courier {CourierId}: {Received} received, {Accepted} accepted, {DuplicatesSkipped} duplicates skipped, {Rejected} rejected",
-            trackingNumber, courierId, received, result.Accepted, result.DuplicatesSkipped, result.Rejected.Count);
+        if (result.Rejected.Count > 0)
+            _logger.ScanBatchWithRejections(trackingNumber, courierId, received, result.Accepted, result.DuplicatesSkipped, result.Rejected.Count);
+        else
+            _logger.ScanBatchStored(trackingNumber, courierId, received, result.Accepted, result.DuplicatesSkipped, result.Rejected.Count);
     }
 
     private static NewParcel Clean(NewParcel parcel) => parcel with

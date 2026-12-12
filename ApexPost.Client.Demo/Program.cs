@@ -1,6 +1,6 @@
 using System.Net;
-using System.Net.Http.Headers;
 using ApexPost.Client;
+using ApexPost.Client.Demo;
 using Microsoft.Extensions.DependencyInjection;
 
 // A console consumer of the generated client (ApexPost.Client, generated from contracts/v2.json).
@@ -106,21 +106,4 @@ try
 catch (ApiException<ProblemDetails> notFound) when (notFound.StatusCode == (int)HttpStatusCode.NotFound)
 {
     Console.WriteLine($"404 as expected: {notFound.Result.Title} - {notFound.Result.Detail}");
-}
-
-/// <summary>Holds the current access token. A real app keeps it in secure storage (the MAUI app uses SecureStorage).</summary>
-internal sealed class TokenHolder
-{
-    public string? Token { get; set; }
-}
-
-/// <summary>Adds the Bearer token to every request.</summary>
-internal sealed class BearerHandler(TokenHolder holder) : DelegatingHandler
-{
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-    {
-        if (holder.Token is not null)
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", holder.Token);
-        return base.SendAsync(request, cancellationToken);
-    }
 }

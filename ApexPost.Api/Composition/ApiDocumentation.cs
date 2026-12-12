@@ -21,8 +21,8 @@ public static class ApiDocumentation
             .AddApiVersioning(options =>
             {
                 // The version is part of the URL (/api/v2/shipments), so it is always explicit.
+                // (AssumeDefaultVersionWhenUnspecified stays at its default, false: a request without a version is rejected.)
                 options.DefaultApiVersion = new ApiVersion(2, 0);
-                options.AssumeDefaultVersionWhenUnspecified = false;
                 options.ApiVersionReader = new UrlSegmentApiVersionReader();
 
                 // Each response reports its own version's state: api-supported-versions for v2, api-deprecated-versions for the deprecated v1.

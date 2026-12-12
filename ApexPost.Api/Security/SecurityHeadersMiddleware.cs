@@ -12,12 +12,13 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, IHostEnviron
     public const string ApiPolicy = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 
     /// <summary>
-    /// The policy for the /swagger page (Development only). That page is HTML that loads Swagger UI from cdnjs and uses inline script,
-    /// so it needs more than the API policy. It still cannot be framed and can only call this API (connect-src 'self').
+    /// The policy for the /swagger page (Development only). That page is HTML that loads Swagger UI from jsDelivr (with Subresource
+    /// Integrity hashes) and uses inline script, so it needs more than the API policy. It still cannot be framed and can only call
+    /// this API (connect-src 'self').
     /// </summary>
     public const string SwaggerPagePolicy =
-        "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; " +
-        "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; " +
+        "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " +
+        "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; " +
         "frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 
     public Task InvokeAsync(HttpContext context)

@@ -14,6 +14,8 @@ namespace ApexPost.UnitTests.Infrastructure;
 
 public class AuditStoreTests
 {
+    private static readonly string[] ExpectedAuditStoreMethods = ["AppendAsync", "ReadRecentAsync"];
+
     [Fact]
     public void The_audit_entry_has_no_field_that_could_hold_a_secret()
     {
@@ -27,7 +29,7 @@ public class AuditStoreTests
     {
         var methods = typeof(ApexPost.Application.Abstractions.IAuditStore).GetMethods().Select(m => m.Name).OrderBy(n => n);
 
-        Assert.Equal(new[] { "AppendAsync", "ReadRecentAsync" }, methods.ToArray());
+        Assert.Equal(ExpectedAuditStoreMethods, methods.ToArray());
     }
 }
 
@@ -106,7 +108,7 @@ public class CacheAndCourierTests
 
         var error = await Record.ExceptionAsync(() => courier.GetStatusAsync("SLOW0001", source.Token));
 
-        Assert.IsAssignableFrom<OperationCanceledException>(error);
+        Assert.IsType<OperationCanceledException>(error, exactMatch: false);
         Assert.IsNotType<ExternalServiceTimeoutException>(error);
     }
 }

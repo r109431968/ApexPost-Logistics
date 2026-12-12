@@ -9,6 +9,7 @@ namespace ApexPost.UnitTests.Parcels;
 public class ParcelServiceTests
 {
     private static readonly DateTimeOffset Now = new(2026, 11, 10, 12, 0, 0, TimeSpan.Zero);
+    private static readonly string[] SecondPageOfTwo = ["APX-00000003", "APX-00000004"];
 
     private readonly FakeParcelRepository _repository = new();
     private readonly SpyUnitOfWork _unitOfWork = new();
@@ -114,7 +115,7 @@ public class ParcelServiceTests
 
         var page = await _service.ListAsync(new ParcelFilter(2, 2, null, null), default);
         Assert.Equal(5, page.TotalCount);
-        Assert.Equal(new[] { "APX-00000003", "APX-00000004" }, page.Items.Select(p => p.TrackingNumber).ToArray());
+        Assert.Equal(SecondPageOfTwo, page.Items.Select(p => p.TrackingNumber).ToArray());
 
         var created = await _service.ListAsync(new ParcelFilter(1, 20, ParcelStatus.Created, "brightport"), default);
         Assert.Equal(4, created.TotalCount);

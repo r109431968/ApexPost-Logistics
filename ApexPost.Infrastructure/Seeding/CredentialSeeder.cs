@@ -1,5 +1,6 @@
 using ApexPost.Application.Abstractions;
 using ApexPost.Domain.Entities;
+using ApexPost.Infrastructure.Logging;
 using Microsoft.Extensions.Logging;
 
 namespace ApexPost.Infrastructure.Seeding;
@@ -37,7 +38,7 @@ public sealed class CredentialSeeder(
         if (created > 0)
         {
             await unitOfWork.SaveChangesAsync(cancellationToken);
-            logger.LogInformation("Set the demo password for {Count} staff accounts.", created);
+            logger.DemoPasswordsSet(created);
         }
     }
 }

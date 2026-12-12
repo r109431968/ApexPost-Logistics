@@ -15,7 +15,8 @@ internal static class SwaggerPage
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width,initial-scale=1">
           <title>ApexPost Logistics API</title>
-          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui.min.css">
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui.css"
+                integrity="sha384-wxLW6kwyHktdDGr6Pv1zgm/VGJh99lfUbzSn6HNHBENZlCN7W602k9VkGdxuFvPn" crossorigin="anonymous">
           <style>
             body { margin: 0; }
             #bar { padding: 12px 20px; background: #1b1b1b; color: #fff; font-family: sans-serif; display: flex; gap: 12px; align-items: center; }
@@ -30,7 +31,8 @@ internal static class SwaggerPage
             <button id="b-v1" onclick="show('v1')">v1 (deprecated)</button>
           </div>
           <div id="ui"></div>
-          <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-bundle.min.js"></script>
+          <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"
+                  integrity="sha384-wmyclcVGX/WhUkdkATwhaK1X1JtiNrr2EoYJ+diV3vj4v6OC5yCeSu+yW13SYJep" crossorigin="anonymous"></script>
           <script>
             const ui = SwaggerUIBundle({ dom_id: '#ui', docExpansion: 'list', deepLinking: false, persistAuthorization: true });
             async function show(version) {

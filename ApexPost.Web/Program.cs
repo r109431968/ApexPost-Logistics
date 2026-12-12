@@ -52,7 +52,6 @@ app.UseAuthorization();                             // 16. may they do this? (po
 app.MapHealthChecks("/health").AllowAnonymous();
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.Run();
+await app.RunAsync();
 
-// Lets the integration tests start the real app with WebApplicationFactory<Program>.
-public partial class Program;
+// No "public partial class Program;" any more: since .NET 10 the generated Program class is public (analyzer ASP0027).

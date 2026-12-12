@@ -113,7 +113,7 @@ public class SecurityHeadersTests(ApiFactory factory) : IClassFixture<ApiFactory
         // Act
         var response = await client.GetAsync("/swagger");
 
-        // Assert: the page may load Swagger UI from cdnjs, but it still cannot be framed.
+        // Assert: the page may load Swagger UI from jsDelivr, but it still cannot be framed.
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal(SecurityHeadersMiddleware.SwaggerPagePolicy, Header(response, "Content-Security-Policy"));
         Assert.Equal("DENY", Header(response, "X-Frame-Options"));

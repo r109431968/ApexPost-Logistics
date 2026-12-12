@@ -72,8 +72,7 @@ public sealed class ApexFactory : WebApplicationFactory<Program>
                 ["Courier:SimulatedLatencyMilliseconds"] = "0",
                 // High by default so ordinary tests never hit the limit. Rate limit tests lower it.
                 ["RateLimiting:LoginPermitLimit"] = "1000",
-                ["RateLimiting:PartnerPermitLimit"] = "1000",
-                ["Integration:ApiKeys:TestPartner"] = ApiKey
+                ["RateLimiting:PartnerPermitLimit"] = "1000"
             };
 
             foreach (var pair in _overrides)

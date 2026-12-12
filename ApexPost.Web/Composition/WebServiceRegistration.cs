@@ -59,23 +59,20 @@ public static class WebServiceRegistration
             });
 
         services.AddSingleton<IAuthorizationHandler, SameBranchHandler>();
-        services.AddAuthorization(options =>
-        {
-            options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build();
-
-            options.AddPolicy(AuthPolicies.BranchManagerOnly, policy =>
-                policy.RequireRole(nameof(StaffRole.BranchManager)));
-            options.AddPolicy(AuthPolicies.CanTransact, policy =>
-                policy.RequireRole(nameof(StaffRole.CounterClerk), nameof(StaffRole.BranchManager)));
-            options.AddPolicy(AuthPolicies.CanViewReports, policy =>
-                policy.RequireRole(nameof(StaffRole.BranchManager), nameof(StaffRole.Auditor), nameof(StaffRole.Administrator)));
-            options.AddPolicy(AuthPolicies.AdministratorOnly, policy =>
-                policy.RequireRole(nameof(StaffRole.Administrator)));
-            options.AddPolicy(AuthPolicies.AuditViewers, policy =>
-                policy.RequireRole(nameof(StaffRole.Auditor), nameof(StaffRole.Administrator)));
-            options.AddPolicy(AuthPolicies.SameBranchOnly, policy =>
+        services.AddAuthorizationBuilder()
+            .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
+            .AddPolicy(AuthPolicies.BranchManagerOnly, policy =>
+                policy.RequireRole(nameof(StaffRole.BranchManager)))
+            .AddPolicy(AuthPolicies.CanTransact, policy =>
+                policy.RequireRole(nameof(StaffRole.CounterClerk), nameof(StaffRole.BranchManager)))
+            .AddPolicy(AuthPolicies.CanViewReports, policy =>
+                policy.RequireRole(nameof(StaffRole.BranchManager), nameof(StaffRole.Auditor), nameof(StaffRole.Administrator)))
+            .AddPolicy(AuthPolicies.AdministratorOnly, policy =>
+                policy.RequireRole(nameof(StaffRole.Administrator)))
+            .AddPolicy(AuthPolicies.AuditViewers, policy =>
+                policy.RequireRole(nameof(StaffRole.Auditor), nameof(StaffRole.Administrator)))
+            .AddPolicy(AuthPolicies.SameBranchOnly, policy =>
                 policy.RequireAuthenticatedUser().AddRequirements(new SameBranchRequirement()));
-        });
 
         services.AddRateLimiter(options =>
         {

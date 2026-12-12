@@ -4,6 +4,7 @@ using ApexPost.Domain.Entities;
 using ApexPost.Domain.Enums;
 using ApexPost.Domain.Rules;
 using ApexPost.Domain.ValueObjects;
+using ApexPost.Infrastructure.Logging;
 using Microsoft.Extensions.Logging;
 
 namespace ApexPost.Infrastructure.Seeding;
@@ -163,9 +164,7 @@ public sealed class DemoDataSeeder(
         // One commit for everything. A seed that fails half way leaves nothing behind, so the next start runs it again.
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        logger.LogInformation(
-            "Seeded {Branches} branches, {Staff} staff, {Products} products, {Zones} zones, {Stock} stock rows and {Transactions} transactions.",
-            branchList.Count, staffList.Count, productList.Count, zoneList.Count, stock.Count, transactionList.Count);
+        logger.DemoDataSeeded(branchList.Count, staffList.Count, productList.Count, zoneList.Count, stock.Count, transactionList.Count);
 
         return true;
     }
@@ -251,7 +250,7 @@ public sealed class DemoDataSeeder(
         .ToList();
 
     private static Dictionary<string, StockItem> BuildStock(
-        IReadOnlyList<Branch> branchList, IReadOnlyList<Product> productList)
+        IReadOnlyList<Branch> branchList, List<Product> productList)
     {
         var result = new Dictionary<string, StockItem>(StringComparer.Ordinal);
         var branchNumber = 0;
@@ -460,7 +459,7 @@ public sealed class DemoDataSeeder(
 
     // Replaces a few stock rows with low numbers (one is zero) so the low-stock report has something to show.
     private static void ApplyLowStockDemo(
-        IReadOnlyList<Branch> branchList, IReadOnlyList<Product> productList, Dictionary<string, StockItem> stock)
+        IReadOnlyList<Branch> branchList, List<Product> productList, Dictionary<string, StockItem> stock)
     {
         var activeBranches = branchList.Where(branch => branch.IsActive).ToList();
 

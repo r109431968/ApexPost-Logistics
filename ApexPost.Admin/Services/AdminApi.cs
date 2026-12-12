@@ -80,7 +80,7 @@ public sealed class AdminApi(
             var error = ApiErrorTranslator.From(exception);
             activity?.SetStatus(ActivityStatusCode.Error, error.Heading);
             activity?.SetTag("http.response.status_code", error.Status);
-            logger.LogWarning("API call {Operation} failed with {StatusCode}: {ProblemTitle}", operation, error.Status, error.Title ?? error.Heading);
+            logger.ApiCallFailed(operation, error.Status, error.Title ?? error.Heading);
 
             if (error.Status == StatusCodes.Status401Unauthorized && requiresSession)
                 await authentication.SignOutAsync(SignOutReason.Expired);
@@ -90,13 +90,13 @@ public sealed class AdminApi(
         catch (HttpRequestException exception)
         {
             activity?.SetStatus(ActivityStatusCode.Error, "API unreachable");
-            logger.LogError(exception, "API call {Operation} could not reach the API", operation);
+            logger.ApiUnreachable(exception, operation);
             return ApiResult<T>.Fail(ApiError.Unreachable("Check that ApexPost.Api is running (dotnet run --project ApexPost.Api --launch-profile https)."));
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
             activity?.SetStatus(ActivityStatusCode.Error, "Timeout");
-            logger.LogWarning("API call {Operation} timed out", operation);
+            logger.ApiTimedOut(operation);
             return ApiResult<T>.Fail(ApiError.Unreachable("The API did not answer in time. Please try again."));
         }
     }

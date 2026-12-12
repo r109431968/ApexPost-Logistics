@@ -97,7 +97,7 @@ if (app.Environment.IsDevelopment())
     await app.PrepareAsync();
 }
 
-app.Run();
+await app.RunAsync();
 
-// Lets integration tests start the real API with WebApplicationFactory<Program>.
-public partial class Program;
+// No "public partial class Program;" any more: since .NET 10 the generated Program class is public, which is all that
+// WebApplicationFactory<Program> in the integration tests needs (analyzer ASP0027).

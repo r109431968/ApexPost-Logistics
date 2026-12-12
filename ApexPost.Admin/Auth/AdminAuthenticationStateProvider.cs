@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
+using ApexPost.Admin.Services;
 using Microsoft.JSInterop;
 
 namespace ApexPost.Admin.Auth;
@@ -49,7 +50,7 @@ public sealed class AdminAuthenticationStateProvider(
         LastSignOutReason = SignOutReason.None;
         _restoreAttempted = true;
         ScheduleExpiry();
-        logger.LogInformation("Admin panel sign-in: role {UserRole}, session ends at {ExpiresAtUtc:u}", newSession.Role, newSession.ExpiresAtUtc);
+        logger.SignedIn(newSession.Role, newSession.ExpiresAtUtc);
 
         await TryStorageAsync(() => storage.SetAsync(StorageKey, newSession).AsTask());
         NotifyAuthenticationStateChanged(Task.FromResult(new AuthenticationState(session.ToPrincipal())));
@@ -62,7 +63,7 @@ public sealed class AdminAuthenticationStateProvider(
         LastSignOutReason = reason;
         CancelExpiryTimer();
         if (wasActive)
-            logger.LogInformation("Admin panel sign-out: {SignOutReason}", reason);
+            logger.SignedOut(reason);
 
         await TryStorageAsync(() => storage.DeleteAsync(StorageKey).AsTask());
         NotifyAuthenticationStateChanged(Task.FromResult(Anonymous));
@@ -96,7 +97,7 @@ public sealed class AdminAuthenticationStateProvider(
         }
         catch (Exception exception) when (IsStorageFailure(exception))
         {
-            logger.LogDebug(exception, "Browser session storage is not available");
+            logger.StorageUnavailable(exception);
             return null;
         }
     }
@@ -117,7 +118,7 @@ public sealed class AdminAuthenticationStateProvider(
         // it is expired anyway, so the next restore throws it away.
         session.Clear();
         LastSignOutReason = SignOutReason.Expired;
-        logger.LogInformation("Admin panel session expired; the user is sent to the sign-in page");
+        logger.SessionExpired();
         NotifyAuthenticationStateChanged(Task.FromResult(Anonymous));
     }
 
@@ -139,7 +140,7 @@ public sealed class AdminAuthenticationStateProvider(
         }
         catch (Exception exception) when (IsStorageFailure(exception))
         {
-            logger.LogDebug(exception, "Browser session storage is not available");
+            logger.StorageUnavailable(exception);
         }
     }
 

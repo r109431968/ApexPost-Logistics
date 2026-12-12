@@ -1,5 +1,6 @@
 using ApexPost.Application.Abstractions;
 using ApexPost.Application.DTOs;
+using ApexPost.Infrastructure.Logging;
 using Microsoft.Extensions.Logging;
 
 namespace ApexPost.Infrastructure.Notifications;
@@ -23,8 +24,7 @@ public sealed class InMemoryNotificationSink(ILogger<InMemoryNotificationSink> l
                 _items.RemoveAt(0);
         }
 
-        logger.LogInformation(
-            "Notification {Kind}: {Title} - {Message}", notification.Kind, notification.Title, notification.Message);
+        logger.NotificationSent(notification.Kind, notification.Title, notification.Message);
     }
 
     /// <summary>Newest first.</summary>

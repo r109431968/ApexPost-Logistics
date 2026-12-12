@@ -26,8 +26,7 @@ public sealed class RequestLoggingMiddleware(RequestDelegate next, ILogger<Reque
         finally
         {
             stopwatch.Stop();
-            logger.LogInformation(
-                "HTTP {Method} {Path} responded {StatusCode} in {ElapsedMs} ms",
+            logger.RequestFinished(
                 context.Request.Method,
                 LogSanitiser.Clean(context.Request.Path.Value),
                 context.Response.StatusCode,

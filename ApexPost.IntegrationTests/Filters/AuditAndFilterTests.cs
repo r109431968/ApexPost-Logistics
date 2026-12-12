@@ -7,8 +7,14 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace ApexPost.IntegrationTests.Filters;
 
-public class AuditAndFilterTests : IClassFixture<ApexFactory>
+public partial class AuditAndFilterTests : IClassFixture<ApexFactory>
 {
+    // One cached instance (CA1869) and a compile-time regex (SYSLIB1045).
+    private static readonly JsonSerializerOptions WebJson = new(JsonSerializerDefaults.Web);
+
+    [System.Text.RegularExpressions.GeneratedRegex("<option value=\"([0-9a-fA-F-]{36})\"")]
+    private static partial System.Text.RegularExpressions.Regex CounterOption();
+
     private readonly ApexFactory _factory;
 
     public AuditAndFilterTests(ApexFactory factory) => _factory = factory;
@@ -20,7 +26,7 @@ public class AuditAndFilterTests : IClassFixture<ApexFactory>
         var entries = await store.ReadRecentAsync(1000, default);
 
         return entries
-            .Select(entry => JsonSerializer.SerializeToElement(entry, new JsonSerializerOptions(JsonSerializerDefaults.Web)))
+            .Select(entry => JsonSerializer.SerializeToElement(entry, WebJson))
             .ToList();
     }
 
@@ -32,7 +38,7 @@ public class AuditAndFilterTests : IClassFixture<ApexFactory>
     {
         var client = await _factory.SignedInAsync(ApexFactory.ClerkEmail);
         var page = await client.GetStringAsync("/Transactions/New");
-        var counterId = System.Text.RegularExpressions.Regex.Match(page, "<option value=\"([0-9a-fA-F-]{36})\"").Groups[1].Value;
+        var counterId = CounterOption().Match(page).Groups[1].Value;
 
         var request = new HttpRequestMessage(HttpMethod.Post, "/Transactions/Open");
         request.Headers.Add("X-Correlation-Id", "audit-test-001");
