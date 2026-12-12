@@ -54,8 +54,22 @@ issues are closed as False Positive / Accepted with the reasons in SEC-14 and SE
 
 ## 3. Demonstrations on `week6-vuln-demo` (never merged)
 
-**(to add)** For each category without a real instance (XSS, insecure storage, hard-coded secret; SQL injection is shown too), the
-branch has one clearly labelled vulnerable commit, the scan or test that catches it, and the fix commit.
+Three of the required categories have **no real instance** in ApexPost (XSS SEC-06, insecure storage SEC-07, hard-coded secret
+SEC-09), so each is planted on the separate branch `week6-vuln-demo` in one clearly labelled vulnerable commit, caught by the tools,
+and removed again in a fix commit; SQL injection is shown the same way. The branch is **never merged**; details and run steps in
+`VULN-DEMO.md` on that branch. All values are fictional.
+
+| # | Category | Vulnerable / fix commit | Caught by | Evidence (filled from the runs) |
+|---|---|---|---|---|
+| D-1 | SQL injection: `FromSqlRaw($"... '{city}'")` | `e55f61e` / `473204a` (`FromSql` = parameters, + `VulnDemoSqlInjectionTests`) | build (EF1002 as error), SonarQube S2077 + external EF1002, Burp (`' OR 1=1--` returns everything; `WAITFOR DELAY`) | **(to fill)** `a2-demo-vulnerable.md`, `a2-sqli-burp-before/after.png`, `sonar/demo-2-vulnerable/` |
+| D-2 | Stored XSS: recipient name as `MarkupString` in the Admin panel | `ffa8b80` / `c7990f4` | code review (`git grep "(MarkupString)"`), browser/Burp; the Admin CSP blocked the inline script (defence in depth) but the injected link worked | **(to fill)** `a2-xss-before/after.png` |
+| D-3 | Insecure storage: access token in `localStorage` | `6272b4f` / `f66c770` | code review (`git grep "localStorage.setItem"`), browser DevTools | **(to fill)** `a2-storage-before/after.png` |
+| D-4 | Hard-coded secrets: JWT signing secret + DB password | `fc8ff06` / `04aa5a7` | SonarQube S6418 / S2068 hotspots (gate fails: hotspots not reviewed), Week 5 unit test for the random Development key fails | **(to fill)** `sonar/demo-2-vulnerable/hotspots.json`, `a2-sonar-gate-failed.png` |
+
+Separate SonarQube project `ApexPost-VulnDemo`, scanned three times with `-NoScm` (new code by comparison with the previous
+analysis, because the demo commits are older than the first scan): **clean** `5ecd0f9` -> **all vulnerable** `fc8ff06` (gate must
+fail) -> **all fixed** (gate passes again). Lesson recorded for D-4: deleting a secret from the code does not remove it from Git
+history; a real leak also needs **rotation**.
 
 ## 4. Burp testing (A3)
 
