@@ -1,0 +1,28 @@
+﻿{
+    "projectStatus":  {
+                          "status":  "OK",
+                          "conditions":  [
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_uncovered_lines",
+                                                 "comparator":  "GT",
+                                                 "errorThreshold":  "10",
+                                                 "actualValue":  "0"
+                                             },
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_violations",
+                                                 "comparator":  "GT",
+                                                 "errorThreshold":  "0",
+                                                 "actualValue":  "0"
+                                             }
+                                         ],
+                          "ignoredConditions":  false,
+                          "period":  {
+                                         "mode":  "PREVIOUS_VERSION",
+                                         "date":  "2026-12-12T12:35:42+0000",
+                                         "parameter":  "not provided"
+                                     },
+                          "caycStatus":  "over-compliant"
+                      }
+}

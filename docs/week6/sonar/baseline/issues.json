@@ -1,0 +1,2592 @@
+﻿[
+    {
+        "key":  "91cbfd44-4937-4b9f-beae-25558486ff88",
+        "rule":  "Web:S5725",
+        "severity":  "MINOR",
+        "component":  "ApexPost-Logistics:docs/api-docs/swagger-v1.html",
+        "project":  "ApexPost-Logistics",
+        "line":  4,
+        "hash":  "bc133980076ba109b3e03fc229e052fb",
+        "textRange":  {
+                          "startLine":  4,
+                          "endLine":  4,
+                          "startOffset":  0,
+                          "endOffset":  107
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Add integrity and crossorigin=\"anonymous\" attributes to this element to enforce integrity checks.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "cwe",
+                     "former-hotspot"
+                 ],
+        "creationDate":  "2026-12-12T12:35:42+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "COMPLETE",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "LOW"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "9bbf4dc8-4daa-4f7e-bf46-64f6bc939368",
+        "rule":  "Web:S5725",
+        "severity":  "MINOR",
+        "component":  "ApexPost-Logistics:docs/api-docs/swagger-v1.html",
+        "project":  "ApexPost-Logistics",
+        "line":  6,
+        "hash":  "41253e1362d44fa49355809a18fd9534",
+        "textRange":  {
+                          "startLine":  6,
+                          "endLine":  6,
+                          "startOffset":  0,
+                          "endOffset":  97
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Add integrity and crossorigin=\"anonymous\" attributes to this element to enforce integrity checks.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "cwe",
+                     "former-hotspot"
+                 ],
+        "creationDate":  "2026-12-12T12:35:42+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "COMPLETE",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "LOW"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "ea3bfaa3-feed-410c-b44c-f594c5c3edae",
+        "rule":  "Web:S5725",
+        "severity":  "MINOR",
+        "component":  "ApexPost-Logistics:docs/api-docs/swagger-v2.html",
+        "project":  "ApexPost-Logistics",
+        "line":  4,
+        "hash":  "bc133980076ba109b3e03fc229e052fb",
+        "textRange":  {
+                          "startLine":  4,
+                          "endLine":  4,
+                          "startOffset":  0,
+                          "endOffset":  107
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Add integrity and crossorigin=\"anonymous\" attributes to this element to enforce integrity checks.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "cwe",
+                     "former-hotspot"
+                 ],
+        "creationDate":  "2026-12-12T12:35:42+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "COMPLETE",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "LOW"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "b6154cf7-ec1c-4e74-9355-42e6cfdb1d30",
+        "rule":  "Web:S5725",
+        "severity":  "MINOR",
+        "component":  "ApexPost-Logistics:docs/api-docs/swagger-v2.html",
+        "project":  "ApexPost-Logistics",
+        "line":  6,
+        "hash":  "41253e1362d44fa49355809a18fd9534",
+        "textRange":  {
+                          "startLine":  6,
+                          "endLine":  6,
+                          "startOffset":  0,
+                          "endOffset":  97
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Add integrity and crossorigin=\"anonymous\" attributes to this element to enforce integrity checks.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "cwe",
+                     "former-hotspot"
+                 ],
+        "creationDate":  "2026-12-12T12:35:42+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "COMPLETE",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "LOW"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "ef2cba0b-85ee-4dfe-af40-a990f2f3b08e",
+        "rule":  "external_roslyn:CA1822",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Resilience/ConnectionStatus.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  33,
+        "hash":  "37b98ad0220042938ec5b59dcae8c26b",
+        "textRange":  {
+                          "startLine":  33,
+                          "endLine":  33,
+                          "startOffset":  18,
+                          "endOffset":  28
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Member \u0027BannerText\u0027 does not access instance data and can be marked as static",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-09T22:36:22+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "516b2017-9d25-496f-8451-efe236e4ce1b",
+        "rule":  "csharpsquid:S3903",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-Logistics:ApexPost.Client.Demo/Program.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  112,
+        "hash":  "4c974d54167b03536000f99382e0ac64",
+        "textRange":  {
+                          "startLine":  112,
+                          "endLine":  112,
+                          "startOffset":  22,
+                          "endOffset":  33
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Move \u0027TokenHolder\u0027 into a named namespace.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-09T22:20:51+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "BUG",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "MODULAR",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "7847c3fc-cb33-4865-b145-e8967d2ead31",
+        "rule":  "csharpsquid:S3903",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-Logistics:ApexPost.Client.Demo/Program.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  118,
+        "hash":  "b9c15008d71b3268c705ae958562bd86",
+        "textRange":  {
+                          "startLine":  118,
+                          "endLine":  118,
+                          "startOffset":  22,
+                          "endOffset":  35
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Move \u0027BearerHandler\u0027 into a named namespace.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-09T22:20:51+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "BUG",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "MODULAR",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "c862b4b4-258d-4d51-a6b5-59f5caf0d386",
+        "rule":  "external_roslyn:AV0017",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Api/Composition/ApiDocumentation.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  25,
+        "hash":  "8407ede4caf7a0171b8d7fd1ece63b2b",
+        "textRange":  {
+                          "startLine":  25,
+                          "endLine":  25,
+                          "startOffset":  16,
+                          "endOffset":  67
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "The default value is unnecessary",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-09T21:57:17+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "712a5e5c-d66e-4ba7-be0d-b2cb01025f1f",
+        "rule":  "external_roslyn:CA1873",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Api/Errors/ApiExceptionHandler.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  38,
+        "hash":  "f104c597fe86bd26d1f9a75a7ab7228b",
+        "textRange":  {
+                          "startLine":  38,
+                          "endLine":  38,
+                          "startOffset":  12,
+                          "endOffset":  164
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Evaluation of this argument may be expensive and unnecessary if logging is disabled (array creation)",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-09T20:56:15+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "d36a2dbe-09a6-4563-9135-5e2010497aa3",
+        "rule":  "csharpsquid:S6966",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-Logistics:ApexPost.Api/Program.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  88,
+        "hash":  "2c00f42b764b8134043380893434076b",
+        "textRange":  {
+                          "startLine":  88,
+                          "endLine":  88,
+                          "startOffset":  0,
+                          "endOffset":  9
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Await RunAsync instead.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "async-await"
+                 ],
+        "creationDate":  "2026-11-09T20:56:15+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "COMPLETE",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "27f0b4e7-604c-4d12-826f-644cb94fb7d9",
+        "rule":  "external_roslyn:ASP0027",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Api/Program.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  91,
+        "hash":  "8cd80b6bffff4d649b55f27fc0ef140a",
+        "textRange":  {
+                          "startLine":  91,
+                          "endLine":  91,
+                          "startOffset":  0,
+                          "endOffset":  29
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Using public partial class Program { } to make the generated Program class public is no longer required in ASP.NET Core apps. See https://aka.ms/aspnetcore-warnings/ASP0027 for more details.",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-09T20:56:15+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "03e8471c-04b9-40bd-8b13-7e6ebaa6a35a",
+        "rule":  "external_roslyn:CA1861",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.UnitTests/Parcels/ParcelServiceTests.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  117,
+        "hash":  "56a6c3ea8183736f68354508fa56604b",
+        "textRange":  {
+                          "startLine":  117,
+                          "endLine":  117,
+                          "startOffset":  21,
+                          "endOffset":  61
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Prefer \u0027static readonly\u0027 fields over constant array arguments if the called method is called repeatedly and is not mutating the passed array",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-09T20:56:15+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "TEST",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "b0420de6-fd28-4c15-8185-b9b792cdeba1",
+        "rule":  "csharpsquid:S1751",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Storage/CouchbaseScanRepository.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  131,
+        "hash":  "dde15d5c91fae8238729c5b074530ffe",
+        "textRange":  {
+                          "startLine":  131,
+                          "endLine":  131,
+                          "startOffset":  12,
+                          "endOffset":  39
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor the containing loop to do more than one iteration.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "bad-practice",
+                     "confusing"
+                 ],
+        "creationDate":  "2026-11-03T06:55:58+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "BUG",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CLEAR",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "11797391-570f-42b8-a4cb-c47e6be0a88a",
+        "rule":  "external_roslyn:CA1859",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Storage/CouchbaseScanRepository.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  179,
+        "hash":  "f88c2d19574e6189d670a1a3c8572513",
+        "textRange":  {
+                          "startLine":  179,
+                          "endLine":  179,
+                          "startOffset":  40,
+                          "endOffset":  52
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Change return type of method \u0027RunScanQuery\u0027 from \u0027System.Collections.Generic.IReadOnlyList\u003cApexPost.Courier.Offline.Domain.ShipmentScan\u003e\u0027 to \u0027System.Collections.Generic.List\u003cApexPost.Courier.Offline.Domain.ShipmentScan\u003e\u0027 for improved performance",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-03T06:55:58+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "a7660ac9-a208-43dc-8754-e3ece10d9509",
+        "rule":  "external_roslyn:CA1869",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.IntegrationTests/Filters/AuditAndFilterTests.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  23,
+        "hash":  "a599c4983d20634312aca9ca6cbff470",
+        "textRange":  {
+                          "startLine":  23,
+                          "endLine":  23,
+                          "startOffset":  70,
+                          "endOffset":  123
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Avoid creating a new \u0027JsonSerializerOptions\u0027 instance for every serialization operation. Cache and reuse instances instead.",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-01T12:19:10+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "TEST",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "1295a52e-9cb7-46a1-882c-921ecbde9b0a",
+        "rule":  "external_roslyn:CA1861",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.UnitTests/Services/PriceRevisionServiceTests.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  69,
+        "hash":  "53e31be5bb4d5001878613cc0a0b22df",
+        "textRange":  {
+                          "startLine":  69,
+                          "endLine":  69,
+                          "startOffset":  21,
+                          "endOffset":  53
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Prefer \u0027static readonly\u0027 fields over constant array arguments if the called method is called repeatedly and is not mutating the passed array",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-11-01T12:19:10+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "TEST",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "fe60fc14-6644-445b-8815-8944e46dce52",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/CatalogueController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  48,
+        "hash":  "882fdfa01f6bb91489137ca70c3ef3db",
+        "textRange":  {
+                          "startLine":  48,
+                          "endLine":  48,
+                          "startOffset":  37,
+                          "endOffset":  49
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-11-01T12:19:10+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "45e7adc9-3ab3-4b31-ad30-12a3023dea95",
+        "rule":  "external_roslyn:CA1873",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Notifications/InMemoryNotificationSink.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  26,
+        "hash":  "6dddeb2b1426927e63b1d697e0ab4f2c",
+        "textRange":  {
+                          "startLine":  26,
+                          "endLine":  27,
+                          "startOffset":  8,
+                          "endOffset":  116
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Evaluation of this argument may be expensive and unnecessary if logging is disabled (array creation)",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "b21b7308-0fe6-4c5a-a2b2-d858cfc97726",
+        "rule":  "external_roslyn:CA1873",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/CredentialSeeder.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  40,
+        "hash":  "5664bd93f8428d2e0c4aa9a9e8a9ef39",
+        "textRange":  {
+                          "startLine":  40,
+                          "endLine":  40,
+                          "startOffset":  12,
+                          "endOffset":  95
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Evaluation of this argument may be expensive and unnecessary if logging is disabled (array creation)",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "3b847ba5-2fe5-436d-a859-23dac0a01446",
+        "rule":  "csharpsquid:S2245",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  151,
+        "hash":  "b188a2d883c27982c6dcfa3c532b88fa",
+        "textRange":  {
+                          "startLine":  151,
+                          "endLine":  151,
+                          "startOffset":  17,
+                          "endOffset":  39
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Use a cryptographically strong random number generator.",
+        "effort":  "10min",
+        "debt":  "10min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "cwe",
+                     "cryptography",
+                     "former-hotspot"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "3278ba02-2b89-4101-a3b3-6f4b2babf956",
+        "rule":  "external_roslyn:CA1873",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  166,
+        "hash":  "6dddeb2b1426927e63b1d697e0ab4f2c",
+        "textRange":  {
+                          "startLine":  166,
+                          "endLine":  168,
+                          "startOffset":  8,
+                          "endOffset":  117
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Evaluation of this argument may be expensive and unnecessary if logging is disabled (array creation)",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "4e0cd091-f71e-40f5-b5d6-8d724a2ff1f9",
+        "rule":  "external_roslyn:CA1859",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  254,
+        "hash":  "676052074ced64055d78b4c4fbbe438e",
+        "textRange":  {
+                          "startLine":  254,
+                          "endLine":  254,
+                          "startOffset":  65,
+                          "endOffset":  76
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Change type of parameter \u0027productList\u0027 from \u0027System.Collections.Generic.IReadOnlyList\u003cApexPost.Domain.Entities.Product\u003e\u0027 to \u0027System.Collections.Generic.List\u003cApexPost.Domain.Entities.Product\u003e\u0027 for improved performance",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "7f1be12c-7576-4936-b61d-7b19799cd85c",
+        "rule":  "external_roslyn:CA1859",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  463,
+        "hash":  "43c589fcb71b48731c282c8752c9e295",
+        "textRange":  {
+                          "startLine":  463,
+                          "endLine":  463,
+                          "startOffset":  65,
+                          "endOffset":  76
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Change type of parameter \u0027productList\u0027 from \u0027System.Collections.Generic.IReadOnlyList\u003cApexPost.Domain.Entities.Product\u003e\u0027 to \u0027System.Collections.Generic.List\u003cApexPost.Domain.Entities.Product\u003e\u0027 for improved performance",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "bd6e0343-9e82-40ff-807b-cc3b052dbe4b",
+        "rule":  "external_roslyn:SYSLIB1045",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.IntegrationTests/Filters/AuditAndFilterTests.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  35,
+        "hash":  "a708327af9b70407f4334050c5c4c7f0",
+        "textRange":  {
+                          "startLine":  35,
+                          "endLine":  35,
+                          "startOffset":  24,
+                          "endOffset":  112
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Use \u0027GeneratedRegexAttribute\u0027 to generate the regular expression implementation at compile-time.",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "TEST",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "37850290-8f5f-457e-b3e8-04f6f56597e5",
+        "rule":  "external_roslyn:CA2244",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.IntegrationTests/Support/ApexFactory.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  70,
+        "hash":  "c68da11291e1de732a7638ad300b7087",
+        "textRange":  {
+                          "startLine":  70,
+                          "endLine":  70,
+                          "startOffset":  16,
+                          "endOffset":  51
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.IntegrationTests/Support/ApexFactory.cs",
+                                                "textRange":  {
+                                                                  "startLine":  70,
+                                                                  "endLine":  70,
+                                                                  "startOffset":  16,
+                                                                  "endOffset":  60
+                                                              },
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Redundant element initialization at index \u0027Integration:ApiKeys:TestPartner\u0027. Object initializer has another element initializer with the same index that overwrites this value.",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "TEST",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "160eb95b-37e8-4293-9d9f-209f7e5f1ee7",
+        "rule":  "external_roslyn:CA1861",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.UnitTests/Infrastructure/InfrastructureTests.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  30,
+        "hash":  "bd3c15f309f6402e7339016f828de092",
+        "textRange":  {
+                          "startLine":  30,
+                          "endLine":  30,
+                          "startOffset":  21,
+                          "endOffset":  63
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Prefer \u0027static readonly\u0027 fields over constant array arguments if the called method is called repeatedly and is not mutating the passed array",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "TEST",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "deeac2ae-804d-4284-9a50-194dc68a3552",
+        "rule":  "external_roslyn:xUnit2032",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.UnitTests/Infrastructure/InfrastructureTests.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  109,
+        "hash":  "4207f1b076d49534b22e7559793fe4ce",
+        "textRange":  {
+                          "startLine":  109,
+                          "endLine":  109,
+                          "startOffset":  8,
+                          "endOffset":  66
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "The naming of Assert.IsAssignableFrom can be confusing. An overload of Assert.IsType is available with an exact match flag which can be set to false to perform the same operation.",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "TEST",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "f1763268-1d45-43b3-8c13-f01e22ca84e4",
+        "rule":  "external_roslyn:ASP0025",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Composition/WebServiceRegistration.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  62,
+        "hash":  "96bb2c02290528d3749810c031a788f1",
+        "textRange":  {
+                          "startLine":  62,
+                          "endLine":  78,
+                          "startOffset":  8,
+                          "endOffset":  10
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Use AddAuthorizationBuilder to register authorization services and construct policies",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "6f7f12a7-ea2c-4082-a9f3-1cfd0def41f4",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/AccountController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  25,
+        "hash":  "49d832ab8c120ebaf729ac4d1b4a38dd",
+        "textRange":  {
+                          "startLine":  25,
+                          "endLine":  25,
+                          "startOffset":  37,
+                          "endOffset":  42
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "37fef44a-855f-4a3c-b116-2eb0e104daa4",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/CatalogueController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  31,
+        "hash":  "ca26dc16ee6d7239415c26f977529d0a",
+        "textRange":  {
+                          "startLine":  31,
+                          "endLine":  31,
+                          "startOffset":  37,
+                          "endOffset":  43
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "eb15e15a-5031-47df-b632-3d5b63e3e514",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/StaffController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  21,
+        "hash":  "985a4f94a7fed1f6d644f93fb64abe4f",
+        "textRange":  {
+                          "startLine":  21,
+                          "endLine":  21,
+                          "startOffset":  37,
+                          "endOffset":  43
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "73bd7129-76ff-429f-84f9-4076dc040f35",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/StaffController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  49,
+        "hash":  "67de7b9c29255e2dc56148c44667f2f6",
+        "textRange":  {
+                          "startLine":  49,
+                          "endLine":  49,
+                          "startOffset":  37,
+                          "endOffset":  41
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "2ead8e4b-bce7-4cea-8184-f4713bf607ba",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  70,
+        "hash":  "dd4ff324287c8bd9889c6cc69f3a3cfd",
+        "textRange":  {
+                          "startLine":  70,
+                          "endLine":  70,
+                          "startOffset":  37,
+                          "endOffset":  44
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "13c6fa2b-55db-4825-b850-54ce27e60501",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  80,
+        "hash":  "5804b3ceb32760b9878161fd025a8a72",
+        "textRange":  {
+                          "startLine":  80,
+                          "endLine":  80,
+                          "startOffset":  37,
+                          "endOffset":  48
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "3333b431-87bb-423d-9c8e-f5cb2917f30b",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  93,
+        "hash":  "c6edf08eeb5b3026291253c6ec597207",
+        "textRange":  {
+                          "startLine":  93,
+                          "endLine":  93,
+                          "startOffset":  37,
+                          "endOffset":  50
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "d657fa19-6aa0-4646-8bb4-d48065dd02f8",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  110,
+        "hash":  "52c3d7f9229e37f0c8eb44b53f9561e3",
+        "textRange":  {
+                          "startLine":  110,
+                          "endLine":  110,
+                          "startOffset":  37,
+                          "endOffset":  43
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "4db544d4-b4fb-4103-89c7-9c09d596989b",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  128,
+        "hash":  "6827b8381cb7ebf864ea870707530f1b",
+        "textRange":  {
+                          "startLine":  128,
+                          "endLine":  128,
+                          "startOffset":  37,
+                          "endOffset":  40
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "7d81aea4-6635-4b02-b78a-c53750a69da2",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  144,
+        "hash":  "3ce661b5cd001b4790e4d97d32506aa0",
+        "textRange":  {
+                          "startLine":  144,
+                          "endLine":  144,
+                          "startOffset":  37,
+                          "endOffset":  41
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "f3ff5c43-b42f-4732-87d7-5859d826dd2a",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  159,
+        "hash":  "1d2599929954e39688a303c5231a59aa",
+        "textRange":  {
+                          "startLine":  159,
+                          "endLine":  159,
+                          "startOffset":  37,
+                          "endOffset":  43
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "80c88cb0-53cc-447c-b473-601f88cf0517",
+        "rule":  "external_roslyn:CA1873",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  199,
+        "hash":  "54cc70c2ec49b3ab0228bd961ffaadd7",
+        "textRange":  {
+                          "startLine":  199,
+                          "endLine":  199,
+                          "startOffset":  8,
+                          "endOffset":  84
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Evaluation of this argument may be expensive and unnecessary if logging is disabled (array creation)",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "bf7c63d4-f1c0-475e-83af-d64282d0e4f5",
+        "rule":  "external_roslyn:CA1873",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/RequestLoggingMiddleware.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  29,
+        "hash":  "6dddeb2b1426927e63b1d697e0ab4f2c",
+        "textRange":  {
+                          "startLine":  29,
+                          "endLine":  34,
+                          "startOffset":  12,
+                          "endOffset":  46
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Evaluation of this argument may be expensive and unnecessary if logging is disabled (array creation)",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "df923680-0d8c-4d9f-b467-228b20a79ff0",
+        "rule":  "external_roslyn:ASP0015",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/SecurityHeadersMiddleware.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  15,
+        "hash":  "33e5f2f4f6f63b20462795df01264999",
+        "textRange":  {
+                          "startLine":  15,
+                          "endLine":  15,
+                          "startOffset":  12,
+                          "endOffset":  46
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "The header \u0027Content-Security-Policy\u0027 can be accessed using the ContentSecurityPolicy property",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "501cb6ba-e26a-4fb9-9f57-db22d2bb5f9a",
+        "rule":  "external_roslyn:ASP0015",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/SecurityHeadersMiddleware.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  16,
+        "hash":  "3bf1206b529f69dff03f60a2a11f270b",
+        "textRange":  {
+                          "startLine":  16,
+                          "endLine":  16,
+                          "startOffset":  12,
+                          "endOffset":  45
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "The header \u0027X-Content-Type-Options\u0027 can be accessed using the XContentTypeOptions property",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "609c224c-87f9-4abc-a072-60bb5ebbfe8b",
+        "rule":  "external_roslyn:ASP0015",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/SecurityHeadersMiddleware.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  17,
+        "hash":  "863317ffbf074dddb2f13f1ebb6f8d5c",
+        "textRange":  {
+                          "startLine":  17,
+                          "endLine":  17,
+                          "startOffset":  12,
+                          "endOffset":  38
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "The header \u0027X-Frame-Options\u0027 can be accessed using the XFrameOptions property",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "5d72bd85-69ac-4d76-8c17-9a0647160803",
+        "rule":  "csharpsquid:S6966",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Program.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  50,
+        "hash":  "2c00f42b764b8134043380893434076b",
+        "textRange":  {
+                          "startLine":  50,
+                          "endLine":  50,
+                          "startOffset":  0,
+                          "endOffset":  9
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Await RunAsync instead.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "async-await"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "COMPLETE",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "1ac484e7-6719-4ef4-a921-ae6339ac1c31",
+        "rule":  "external_roslyn:ASP0027",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Program.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  53,
+        "hash":  "8cd80b6bffff4d649b55f27fc0ef140a",
+        "textRange":  {
+                          "startLine":  53,
+                          "endLine":  53,
+                          "startOffset":  0,
+                          "endOffset":  29
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Using public partial class Program { } to make the generated Program class public is no longer required in ASP.NET Core apps. See https://aka.ms/aspnetcore-warnings/ASP0027 for more details.",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "00d19d94-caec-49a5-a31e-b3d85e630f5b",
+        "rule":  "Web:S9379",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Views/Account/Login.cshtml",
+        "project":  "ApexPost-Logistics",
+        "line":  11,
+        "hash":  "33b2d49565e5fb279d406528212e82a5",
+        "textRange":  {
+                          "startLine":  11,
+                          "endLine":  11,
+                          "startOffset":  12,
+                          "endOffset":  84
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Remove this \"autofocus\" attribute, as it can reduce usability and accessibility for users.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "accessibility"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T12:35:42+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "LOW"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    }
+]
