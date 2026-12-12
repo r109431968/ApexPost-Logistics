@@ -242,6 +242,18 @@ The output of the last full run is in [docs/week5/test-run.log](docs/week5/test-
 
 Screenshots and scan output: [docs/week6](docs/week6). The mobile part of Week 6 is not part of this submission.
 
+Two branches exist only for demonstrations and are **never merged**: `week6-vuln-demo` (A2: SQL injection, XSS, insecure storage
+and hard-coded secrets planted, caught by the tools, then fixed; see VULN-DEMO.md on that branch) and `week6-debug-demo` (A4: a
+planted allocation bug and memory leak for the Diagnostic Tools and dump investigations; see DEBUG-DEMO.md on that branch).
+
+| Script | What it does |
+|-|-|
+| `scripts/week6-run.ps1` | Aspire dashboard + API + Admin + Web, demo traffic with a fixed `traceparent`, list of A5 screenshots (`-Stop` closes them) |
+| `scripts/admin-screenshots.ps1` | Playwright (installed Edge, headless) walks through the Admin panel and saves `docs/week6/b-*.png` |
+| `scripts/security-smoke.ps1` | the Burp plan B-01..B-17 as an automatic re-test, report `docs/week6/a3-security-smoke-<label>.md` |
+| `scripts/sonar-scan.ps1` | SonarQube scan with coverage, exports the results to `docs/week6/sonar/<label>/` |
+| `scripts/prove-tests-can-fail.ps1` | Week 5 mutation proof (`-LogPath` for the Week 6 copy) |
+
 ### Run the admin panel
 
 ```powershell
