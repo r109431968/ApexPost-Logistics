@@ -8,7 +8,7 @@
 #                 It is also sent as the project version, so the "previous version" new-code period of SonarQube
 #                 treats everything changed after the baseline as NEW code (that is what the quality gate checks).
 #   -SonarUrl     the SonarQube server (default http://localhost:9000)
-#   -ProjectKey   the SonarQube project key (default apexpost)
+#   -ProjectKey   the SonarQube project key (default ApexPost-Logistics, the project created in SonarQube)
 #   -Token        a SonarQube token; when left out, $env:SONAR_TOKEN is used. The token is never written to a file.
 #
 # Steps:
@@ -24,8 +24,8 @@
 param(
     [string]$Label = "baseline",
     [string]$SonarUrl = "http://localhost:9000",
-    [string]$ProjectKey = "apexpost",
-    [string]$ProjectName = "ApexPost Logistics",
+    [string]$ProjectKey = "ApexPost-Logistics",
+    [string]$ProjectName = "ApexPost-Logistics",
     [string]$Token = $env:SONAR_TOKEN
 )
 

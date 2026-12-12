@@ -5,7 +5,7 @@
 
 ## 1. Set-up
 
-* SonarQube Community Build **(version, to fill)** in Docker, `http://localhost:9000`, project key `apexpost`.
+* SonarQube Community Build **(version, to fill)** in Docker, `http://localhost:9000`, project key `ApexPost-Logistics` (container `week6-sonarqube`). New code definition: **Previous version**.
 * Scanner: `dotnet-sonarscanner` (global tool). Analysis of `ApexPost.slnx` (every project except the MAUI app, which is not in the
   solution and not part of this submission).
 * Coverage: **coverlet** (`coverlet.collector` in every test project, `coverlet.runsettings`, **OpenCover** format), imported with
