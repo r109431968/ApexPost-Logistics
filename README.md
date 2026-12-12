@@ -311,7 +311,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label final -
 ### AI usage (Week 6)
 
 Claude (Anthropic) was used to draft the Week 6 code (security headers, IDOR fix, NuGet audit setting, ApexPost.Observability,
-the ApexPost.Admin panel and its tests, the Sonar scan script) and the first drafts of the Week 6 documents. Every change was
-reviewed, built and tested on the lab VM; all scans, Burp tests, debugging sessions, measurements and screenshots were done by me.
+the ApexPost.Admin panel and its tests, the refactors, the two demonstration branches) and the helper scripts (Sonar scan, run
+script, Playwright screenshots, security re-test, vulnerability probe, debugging load and dump scripts), and the first drafts of
+the Week 6 documents. Every change was reviewed, built and tested on the lab VM. I ran all scans, the Burp tests, the debugging
+sessions and the measurements myself. Most screenshots were taken by hand; the Admin panel screens (`b-*.png`) were taken by the
+Playwright script and the automatic security re-test (`a3-security-smoke-*.md`) was produced by a script, both run by me.
 Commits written with AI help say so in their message ("AI-assisted").
 
