@@ -1,4 +1,4 @@
-# ApexPost Counter Platform (Week 4: Offline courier app and REST API)
+# ApexPost Counter Platform (Week 6: security, quality, observability and the admin panel)
 
 ASP.NET Core MVC application (.NET 10, C# 14) for ApexPost branches: retail sales, parcel and letter shipping,
 money orders and identity verification from one counter. Data lives in **SQL Server** (Entity Framework Core 10) behind the same
@@ -20,6 +20,9 @@ application interfaces that Week 2 used for JSON files, so the business rules di
 |`ApexPost.Infrastructure`|EF Core `ApexPostDbContext`, entity configurations, migrations, repositories, `UnitOfWork`, stored-procedure services, SQL audit and credential stores, seeding, cache, simulated courier.|
 |`ApexPost.Web`|MVC controllers and views, middleware, filters, composition root (`Program.cs`).|
 |`ApexPost.Api`|Week 4 REST API for shipments and scans (`/api/shipments`), built on the same database, unit of work and services. See [API-NOTES.md](API-NOTES.md). Run: `dotnet run --project ApexPost.Api`.|
+|`ApexPost.Observability`|Week 6: shared Serilog (structured logs, masking of secrets and personal data) and OpenTelemetry setup for Api, Web and Admin. See [OBSERVABILITY.md](OBSERVABILITY.md).|
+|`ApexPost.Admin`|Week 6: Blazor admin panel (Interactive Server). Its only backend is ApexPost.Api, through the typed client. See [ADMIN-PANEL.md](ADMIN-PANEL.md).|
+|`ApexPost.Admin.Tests`|Week 6: tests of the admin panel's own logic (return URL, token, session expiry, error translation).|
 |`ApexPost.UnitTests`|xUnit tests with in-memory fakes and a spy unit of work (business rules, pricing, tax, price revision, cache, courier).|
 |`ApexPost.IntegrationTests`|`WebApplicationFactory` tests against a **disposable SQL Server test database** (pipeline, security, audit, seeding, transactions, concurrency, N+1, stored procedures).|
 
@@ -226,3 +229,49 @@ Run one level: `dotnet test ApexPost.UnitTests`, `dotnet test ApexPost.Api.Integ
 |`ApexPost.Api.IntegrationTests`|4|0|0|
 
 The output of the last full run is in [docs/week5/test-run.log](docs/week5/test-run.log). Proof that the tests can fail: `scripts/prove-tests-can-fail.ps1` and `docs/week5/mutation-proof.log`.
+
+## Week 6: security, quality, observability and the admin panel
+
+| Document | Content |
+|-|-|
+| [QUALITY-REPORT.md](QUALITY-REPORT.md) | SonarQube baseline, quality gate, fixes, before/after |
+| [SECURITY-FINDINGS.md](SECURITY-FINDINGS.md) | SAST findings table, remediation, Burp tests |
+| [DEBUGGING-LOG.md](DEBUGGING-LOG.md) | three investigations (conditional breakpoints, Diagnostic Tools, memory dump) |
+| [OBSERVABILITY.md](OBSERVABILITY.md) | logging conventions, what is never logged, traces and metrics |
+| [ADMIN-PANEL.md](ADMIN-PANEL.md) | admin panel decisions, structure, error handling, token expiry |
+
+Screenshots and scan output: [docs/week6](docs/week6). The mobile part of Week 6 is not part of this submission.
+
+### Run the admin panel
+
+```powershell
+.\scripts\set-dev-secrets.ps1                                   # once: JWT signing key, demo password, partner key (user-secrets)
+dotnet run --project ApexPost.Api   --launch-profile https       # https://localhost:7241
+dotnet run --project ApexPost.Admin --launch-profile https       # https://localhost:7341  -> sign in as admin or courier007
+```
+
+### Telemetry dashboard (optional, for traces and metrics)
+
+```powershell
+docker run -d --name aspire-dashboard -p 18888:18888 -p 4317:18889 mcr.microsoft.com/dotnet/aspire-dashboard:latest
+docker logs aspire-dashboard        # open the http://localhost:18888/login?t=... link
+```
+
+The launch profiles send logs, traces and metrics to it (`OpenTelemetry__OtlpEndpoint`). Without the dashboard the apps run normally
+and still log to the console and to `logs/*.json`.
+
+### SonarQube scan (baseline and after)
+
+```powershell
+$env:SONAR_TOKEN = '<SonarQube token>'
+powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label baseline   # on branch week6-baseline
+powershell -ExecutionPolicy Bypass -File .\scripts\sonar-scan.ps1 -Label after      # on branch week6-security-admin
+```
+
+### AI usage (Week 6)
+
+Claude (Anthropic) was used to draft the Week 6 code (security headers, IDOR fix, NuGet audit setting, ApexPost.Observability,
+the ApexPost.Admin panel and its tests, the Sonar scan script) and the first drafts of the Week 6 documents. Every change was
+reviewed, built and tested on the lab VM; all scans, Burp tests, debugging sessions, measurements and screenshots were done by me.
+Commits written with AI help say so in their message ("AI-assisted").
+
