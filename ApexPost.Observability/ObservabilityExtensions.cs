@@ -10,6 +10,7 @@ using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 using Serilog;
 using Serilog.Events;
+using Serilog.Extensions.Hosting;
 using Serilog.Sinks.OpenTelemetry;
 
 namespace ApexPost.Observability;
@@ -49,31 +50,40 @@ public static class ObservabilityExtensions
         var otlpEndpoint = configuration[OtlpEndpointKey];
         Uri? otlpUri = string.IsNullOrWhiteSpace(otlpEndpoint) ? null : new Uri(otlpEndpoint);
 
-        // Serilog replaces the default providers. writeToProviders keeps ILoggerProviders that a test adds on purpose
-        // (for example the EF command counter of the Week 3 N+1 test); in the running app there are none.
-        builder.Logging.ClearProviders();
-        builder.Services.AddSerilog((services, logger) =>
-        {
-            logger
-                .ReadFrom.Configuration(configuration)
-                .ReadFrom.Services(services)
-                .Enrich.FromLogContext()
-                .Enrich.WithProperty("Application", serviceName)
-                .Enrich.WithProperty("Environment", environmentName)
-                .Enrich.WithProperty("MachineName", Environment.MachineName)
-                .Destructure.With<SensitiveDataDestructuringPolicy>()
-                .Enrich.With<SensitiveDataMaskingEnricher>();   // last, so it also sees the properties added by the enrichers above
+        var loggerConfiguration = new LoggerConfiguration()
+            .ReadFrom.Configuration(configuration)
+            .Enrich.FromLogContext()
+            .Enrich.WithProperty("Application", serviceName)
+            .Enrich.WithProperty("Environment", environmentName)
+            .Enrich.WithProperty("MachineName", Environment.MachineName)
+            .Destructure.With<SensitiveDataDestructuringPolicy>()
+            .Enrich.With<SensitiveDataMaskingEnricher>();   // last, so it also sees the properties added by the enrichers above
 
-            if (otlpUri is not null)
+        if (otlpUri is not null)
+        {
+            loggerConfiguration.WriteTo.OpenTelemetry(options =>
             {
-                logger.WriteTo.OpenTelemetry(options =>
-                {
-                    options.Endpoint = otlpUri.OriginalString;
-                    options.Protocol = OtlpProtocol.Grpc;
-                    options.ResourceAttributes = new Dictionary<string, object> { ["service.name"] = serviceName };
-                });
-            }
-        }, writeToProviders: true);
+                options.Endpoint = otlpUri.OriginalString;
+                options.Protocol = OtlpProtocol.Grpc;
+                options.ResourceAttributes = new Dictionary<string, object> { ["service.name"] = serviceName };
+            });
+        }
+
+        var serilog = loggerConfiguration.CreateLogger();
+
+        // Serilog is the logging PROVIDER behind Microsoft.Extensions.Logging (not a replacement of the logger factory):
+        // every ILogger<T> call goes to Serilog, and a provider that a test adds on purpose (the EF command counter of the Week 3
+        // N+1 test) still receives its events. Serilog decides the levels (Serilog:MinimumLevel), so the factory lets everything
+        // through to it. dispose: true flushes the file sink when the app stops.
+        builder.Logging.ClearProviders();
+        builder.Logging.SetMinimumLevel(LogLevel.Trace);
+        builder.Logging.AddSerilog(serilog, dispose: true);
+
+        // What UseSerilogRequestLogging needs: the logger and the per-request diagnostic context.
+        builder.Services.AddSingleton<Serilog.ILogger>(serilog);
+        var diagnosticContext = new DiagnosticContext(serilog);
+        builder.Services.AddSingleton(diagnosticContext);
+        builder.Services.AddSingleton<IDiagnosticContext>(diagnosticContext);
 
         builder.Services.AddOpenTelemetry()
             .ConfigureResource(resource => resource.AddService(serviceName, serviceVersion: "6.0.0"))
@@ -107,8 +117,10 @@ public static class ObservabilityExtensions
     /// </summary>
     public static IApplicationBuilder UseApexPostRequestLogging(this IApplicationBuilder app)
     {
+        var logger = app.ApplicationServices.GetService(typeof(Serilog.ILogger)) as Serilog.ILogger;
         app.UseSerilogRequestLogging(options =>
         {
+            options.Logger = logger;
             options.MessageTemplate = "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0} ms";
             options.GetLevel = LevelFor;
             options.EnrichDiagnosticContext = (diagnostics, context) =>

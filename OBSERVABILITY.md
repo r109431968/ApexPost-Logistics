@@ -26,7 +26,7 @@ so a test never waits for a collector. Console and file logs work either way.
 
 | Rule | How |
 |---|---|
-| Structured logging with Serilog | `Serilog.AspNetCore`; `Microsoft.Extensions.Logging` calls (`ILogger<T>`) go through Serilog |
+| Structured logging with Serilog | `Serilog.AspNetCore`; Serilog is the logging **provider** behind `Microsoft.Extensions.Logging`, so every `ILogger<T>` call goes through Serilog, and test providers (the Week 3 EF command counter) still work |
 | Message templates, never interpolation | `logger.Log(level, "Scan batch for {TrackingNumber} from courier {CourierId}: {Accepted} accepted ...", ...)` - the values become searchable properties. `$"..."` in a log call is not used (Sonar S2629 / CA2254 would flag it). |
 | Levels in configuration | `Serilog:MinimumLevel` in `appsettings.json`: Default `Information`; `Microsoft`, `Microsoft.EntityFrameworkCore`, `System.Net.Http.HttpClient` = `Warning`; `Microsoft.Hosting.Lifetime` = `Information`. Development: Default `Debug`. ApexPost.Web Development keeps EF commands at `Information` (the Week 3 N+1 evidence). |
 | Two sinks (+ OTLP) | Console (readable, with `trace=` and all properties) and a **rolling JSON file** `logs/apexpost-<service>-<date>.json` (Compact JSON, daily, 10 MB roll, 7 files kept). With an OTLP endpoint, logs also go to the dashboard, linked to their trace. `logs/` is in `.gitignore`. |
