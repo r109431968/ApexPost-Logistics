@@ -85,3 +85,5 @@ change the JWT payload.
 | B-17 | Trace header | any API request with `traceparent: 00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01` added in Repeater | API log line and `X-Correlation-Id` response header show `0af7651916cd43dd8448eb211c80319c`; the trace appears in the dashboard | (to fill) | |
 
 Screenshots: `docs/week6/a3-<#>-<short-name>.png` (Proxy history, Repeater request/response, Decoder for B-02/B-03).
+
+**Automatic re-test.** `scripts/security-smoke.ps1` sends the same 17 cases as plain HTTP requests and writes the table to `docs/week6/a3-security-smoke-<label>.md`: `-Label before` on `week6-baseline` (the IDOR B-07 and the headers B-14 fail there) and `-Label after` on `week6-security-admin` (all pass; B-12 stays a manual look at the Admin panel). Burp shows each attack being built by hand; the script proves the fixes hold every time it runs.
