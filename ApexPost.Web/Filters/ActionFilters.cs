@@ -124,10 +124,10 @@ public sealed class ValidationFilter : IActionFilter
             return;
         }
 
-        // The cast gives "??" one common type; the two helpers return their concrete result types (CA1859).
-        context.Result = (IActionResult?)RedirectWithMessage(context)
-            ?? RedisplayForm(context)
-            ?? new BadRequestObjectResult(new ValidationProblemDetails(context.ModelState));
+        // The helpers return their concrete result types (CA1859), so the answer is collected in one IActionResult first.
+        IActionResult? formAnswer = RedirectWithMessage(context);
+        formAnswer ??= RedisplayForm(context);
+        context.Result = formAnswer ?? new BadRequestObjectResult(new ValidationProblemDetails(context.ModelState));
     }
 
     private static bool WantsJson(HttpRequest request) =>
