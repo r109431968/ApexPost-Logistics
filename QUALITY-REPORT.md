@@ -1,8 +1,8 @@
 # QUALITY-REPORT.md - SonarQube code quality and quality gate (Week 6, A1)
 
 > Every number below comes from the files `scripts/sonar-scan.ps1` wrote for each scan: `docs/week6/sonar/<scan>/summary.md`
-> (+ `measures.json`, `issues.json`, `hotspots.json`, `quality-gate.json`). Screenshots: `docs/week6/a1-*.png`.
-> Values marked **(to fill)** come from the last scan (`final`).
+> (+ `measures.json`, `issues.json`, `hotspots.json`, `quality-gate.json`, and for `final` `coverage-by-file.json`).
+> Screenshots: `docs/week6/a1-*.png`.
 
 ## 1. Set-up
 
@@ -28,28 +28,40 @@ Four scans, each with the whole test suite (exit code 0 every time):
 | `baseline` | branch `week6-baseline` (`ad85572`): Week 5 code + coverage tooling | 2026-12-12 21:25 | "Sonar way core" / "Week6 Training Quality Gate" (instance default left from an earlier lab: new issues > 0, new uncovered lines > 10) |
 | `after-1` | Week 6 features (security headers, IDOR fix, observability, Admin panel) + the fixes Q-01..Q-10 | 2026-12-12 23:58 | **ApexPost way / ApexPost Gate** (section 3) |
 | `after` | + the 10 S3776 refactors and the after-1 new-code issues (Q-11, Q-12, commit `84114ce`) | 2026-12-13 00:25 | ApexPost way / ApexPost Gate |
-| `final` | + the last 3 CA1859 issues (Q-13) | (to fill) | ApexPost way / ApexPost Gate |
+| `final` | + the last 3 CA1859 issues (Q-13, `3b57f28`, `dd486d8`) | 2026-12-13 00:58 | ApexPost way / ApexPost Gate |
 
-`after-1`, `after` and `final` are sent with the project version `after` (`-Version after`), so SonarQube's "previous version"
-new-code period is **everything changed since the baseline** (the whole of Week 6). Proof: `quality-gate.json` of each scan has
-`"period": {"mode": "PREVIOUS_VERSION", "parameter": "baseline", "date": "2026-12-12T15:54:55+0000"}`.
+`after-1`, `after` and `final` are sent with the project version `after` (`-Version after`), so the "previous version" new-code
+period starts at the baseline analysis and does not move between them. Proof: `quality-gate.json` of each scan has
+`"period": {"mode": "PREVIOUS_VERSION", "parameter": "baseline", "date": "2026-12-12T15:54:55+0000"}` (21:24:55 IST).
+
+**What "new code" covered here (important for reading the gate).** SonarQube decides per line, from `git blame`, whether a line
+was changed after that date. The Week 6 feature commits (security headers `0803c71` 20:06, observability `9666124` 20:14, Admin
+panel `cd50e79` 20:27, IDOR fix `1ab8b8a` 20:28) are *older* than the baseline analysis (21:25), because the baseline was scanned
+from the separate `week6-baseline` branch after the features were already committed on `week6-security-admin`. So SonarQube counts
+the features as **overall code**, and the new code is only what changed after 21:25: the Sonar fixes, the refactors and the
+package pins, **117 new lines to cover** (`final`, screenshot `a1-10-after-gate.png`). Consequences:
+
+* The gate judged the fixes and refactors; the features were judged by the **overall** numbers, which are also clean in `final`:
+  0 bugs, 0 vulnerabilities, 0 code smells, 0 hotspots, A/A/A ratings for all 11 140 lines.
+* The overall coverage of the features is shown in section 6 (Admin panel 32.2 %).
+* Lesson for the next lab: scan the baseline **before** the first feature commit, so the gate sees every feature as new code.
 
 | Measure | Baseline | after-1 | after | final |
 |---|---|---|---|---|
-| Quality gate | **Passed** (old gate; the first analysis has no new code) | **Passed** (new-code coverage 76.0 %) | **Passed**: new-code coverage **85.1 %** (>= 70), new duplications **0.0 %** (<= 3), Blocker **0**, High **0**, maintainability **A** | (to fill) |
-| Open issues | **47** | 16 | **3** | (to fill) |
-| Bugs / reliability rating | **3** / **C** | 0 / A | **0** / **A** | (to fill) |
-| Vulnerabilities / security rating | **5** / **C** | 1 / C (S7039, new Admin CSP) | **0** / **A** | (to fill) |
-| Security hotspots / review rating | 0 / A | 0 / A | **0** / A | (to fill) |
-| Code smells / maintainability rating | **39** / A | 15 / A | **3** / A (3 x CA1859, Info) | (to fill) |
-| Issues by impact (MQR; one issue can have more than one impact) | Blocker 0, **High 12**; Security 17, Reliability 18, Maintainability 37 | Blocker 0, High 10 (S3776); Security 1, Reliability 0, Maintainability 15 | Blocker 0, **High 0**; Security 0, Reliability 0, Maintainability 3 | (to fill) |
-| Methods above cognitive complexity 10 (S3776) | not checked (limit 15: none above it) | **10** | **0** | (to fill) |
-| Coverage, overall / line / branch | 78.5 % / 79.6 % / 73.5 % (674 of 3 299 lines uncovered) | 71.7 % / 74.2 % / 63.0 % (1 046 of 4 049) | 72.3 % / 74.6 % / 64.0 % (1 043 of 4 105) | (to fill) |
-| Coverage on new code (gate condition) | - | 76.0 % | **85.1 %** | (to fill) |
-| Duplications | 15.6 % (223 blocks, 2 452 lines) | 0.7 % (4 blocks, 114 lines) | **0.7 %** (4 blocks, 114 lines) | (to fill) |
-| Technical debt / debt ratio | 75 min / 0.0 % | 60 min / 0.0 % | **0 min** / 0.0 % | (to fill) |
-| Lines of code / total cognitive complexity | 12 711 / 679 | 11 074 / 858 | 11 140 / 792 | (to fill) |
-| Vulnerable packages (`dotnet list package --vulnerable --include-transitive`) | **2 High + 1 Moderate** advisories in 7 of 17 projects | none | **none** (20 of 20 projects) | (to fill) |
+| Quality gate | **Passed** (old gate; the first analysis has no new code) | **Passed** (new-code coverage 76.0 %) | **Passed**: new-code coverage **85.1 %** (>= 70), new duplications **0.0 %** (<= 3), Blocker **0**, High **0**, maintainability **A** | **Passed**, same values (85.1 % on 117 new lines, 0.0 %, 0, 0, A) |
+| Open issues | **47** | 16 | 3 | **0** |
+| Bugs / reliability rating | **3** / **C** | 0 / A | 0 / A | **0** / **A** |
+| Vulnerabilities / security rating | **5** / **C** | 1 / C (S7039, new Admin CSP) | 0 / A | **0** / **A** |
+| Security hotspots / review rating | 0 / A | 0 / A | 0 / A | **0** / A |
+| Code smells / maintainability rating | **39** / A | 15 / A | 3 / A (3 x CA1859, Info) | **0** / **A** |
+| Issues by impact (MQR; one issue can have more than one impact) | Blocker 0, **High 12**; Security 17, Reliability 18, Maintainability 37 | Blocker 0, High 10 (S3776); Security 1, Reliability 0, Maintainability 15 | Blocker 0, High 0; Security 0, Reliability 0, Maintainability 3 | Blocker 0, **High 0**; Security **0**, Reliability **0**, Maintainability **0** |
+| Methods above cognitive complexity 10 (S3776) | not checked (limit 15: none above it) | **10** | 0 | **0** |
+| Coverage, overall / line / branch | 78.5 % / 79.6 % / 73.5 % (674 of 3 299 lines uncovered) | 71.7 % / 74.2 % / 63.0 % (1 046 of 4 049) | 72.3 % / 74.6 % / 64.0 % (1 043 of 4 105) | 72.3 % / 74.6 % / 64.1 % (1 043 of 4 105); **80.1 %** line coverage without the two new projects (section 6) |
+| Coverage on new code (gate condition) | - | 76.0 % | 85.1 % | **85.1 %** (117 new lines to cover, 16 uncovered) |
+| Duplications | 15.6 % (223 blocks, 2 452 lines) | 0.7 % (4 blocks, 114 lines) | 0.7 % (4 blocks, 114 lines) | **0.7 %** (new code 0.0 %) |
+| Technical debt / debt ratio | 75 min / 0.0 % | 60 min / 0.0 % | 0 min / 0.0 % | **0 min** / 0.0 % |
+| Lines of code / total cognitive complexity | 12 711 / 679 | 11 074 / 858 | 11 140 / 792 | 11 140 / 792 |
+| Vulnerable packages (`dotnet list package --vulnerable --include-transitive`) | **2 High + 1 Moderate** advisories in 7 of 17 projects | none | none (20 of 20 projects) | **none** (20 of 20 projects) |
 
 **How to read three of these numbers (asked in the viva):**
 
@@ -59,9 +71,10 @@ new-code period is **everything changed since the baseline** (the whole of Week 
   4 duplicated blocks (114 lines), and new code has 0.0 %.
 * **Total cognitive complexity 679 -> 792** went up because Week 6 added code (Admin panel, observability, masking). The rule that
   matters is per method: no method is above 10 any more (S3776: 10 -> 0). The refactor itself took the total from 858 to 792.
-* **Overall coverage 78.5 % -> 72.3 %** went down while **new code is covered at 85.1 %**. Lines to cover grew by 806 (Admin panel,
-  `ApexPost.Observability`, telemetry in the services). (to fill: the per-project table of the `final` scan, section 6, shows where
-  the uncovered lines are.) The gate is deliberately on new code: it stops new untested code without failing on history.
+* **Overall coverage 78.5 % -> 72.3 %** comes from the two **new projects**, not from losing tests: `ApexPost.Admin` adds 491 lines
+  to cover with 333 uncovered (32.2 %) and `ApexPost.Observability` 223 lines with 34 uncovered (84.8 %). Without them the rest of
+  the solution has 3 391 lines to cover and 676 uncovered = **80.1 %** line coverage, slightly *above* the baseline's 79.6 %. The
+  gate did not see this drop because the Admin panel is overall code here (see "What "new code" covered here" above).
 
 Open issues by type and severity (baseline, 47):
 
@@ -134,11 +147,37 @@ Rule: a rule is only suppressed with a written reason in this table and at the c
 
 ## 6. After
 
-* Quality gate **Passed** on `ApexPost Gate` in every scan after the baseline; `after`: new-code coverage 85.1 %, new duplications
-  0.0 %, 0 Blocker, 0 High, maintainability A. Open issues 47 -> 16 -> 3 -> (final, to fill). Screenshots:
-  `a1-09-after-dashboard.png`, `a1-10-after-gate.png`, `a1-11-after-issues.png` **(to add)**.
-* Behaviour unchanged after the refactors: all 434 tests green, and the Week 5 mutation proof run again on the refactored code
-  (`scripts/prove-tests-can-fail.ps1 -LogPath docs\week6\a1-mutation-proof-after-refactor.txt`): **(to fill: date of the run,
-  6 of 6 mutations caught)**.
-* Line coverage by project (`final` scan, `docs/week6/sonar/final/summary.md`): **(to fill)**.
-* What stays open: nothing on new code. Accepted items are listed in section 5 with their reason.
+* **Quality gate Passed** on `ApexPost Gate` in every scan after the baseline. `final`: **0 open issues** (47 -> 16 -> 3 -> 0),
+  0 hotspots, ratings A / A / A, debt 0 min, no vulnerable package. Screenshots: `a1-09-after-dashboard.png` and
+  `a1-09b-after-dashboard.png` (overall code), `a1-10-after-gate.png` (gate and new code), `a1-11-after-issues.png` (0 issues),
+  `a1-12-after-hotspots.png` (0 hotspots), `a1-05-profile-s3776.png` and `a1-06-profile-project.png` (profile).
+* **Behaviour unchanged after the refactors:** all 434 tests green, and the Week 5 mutation proof run again on the refactored code
+  on **2026-12-13 00:55: 6 of 6 mutations caught** (`docs/week6/a1-mutation-proof-after-refactor.txt`, written with
+  `scripts/prove-tests-can-fail.ps1 -LogPath ...` so the Week 5 log stays as it was).
+
+**Line coverage by project (`final`, from `coverage-by-file.json`):**
+
+| Project | Lines to cover | Uncovered | Line coverage | New lines to cover / uncovered |
+|---|---|---|---|---|
+| ApexPost.Infrastructure | 1 033 | 53 | 94.9 % | 19 / 1 |
+| ApexPost.Courier.Core | 234 | 17 | 92.7 % | 12 / 0 |
+| ApexPost.Courier.Domain | 27 | 2 | 92.6 % | 0 / 0 |
+| ApexPost.Domain | 335 | 36 | 89.3 % | 0 / 0 |
+| ApexPost.Courier.Offline | 324 | 35 | 89.2 % | 16 / 0 |
+| ApexPost.Observability (Week 6) | 223 | 34 | 84.8 % | 12 / 1 |
+| ApexPost.Web | 557 | 155 | 72.2 % | 42 / 7 |
+| ApexPost.Application | 464 | 189 | 59.3 % | 8 / 0 |
+| ApexPost.Api | 415 | 187 | 54.9 % | 5 / 4 |
+| ApexPost.Admin (Week 6) | 491 | 333 | 32.2 % | 3 / 3 |
+| ApexPost.Client (NSwag helpers) | 2 | 2 | 0.0 % | 0 / 0 |
+| **Total** | **4 105** | **1 043** | **74.6 %** | **117 / 16** |
+
+**Known coverage gaps (honest list, from the top-20 file table in `docs/week6/sonar/final/summary.md`):**
+
+* **Admin panel UI** (`ShipmentForm.razor`, `ShipmentDetails.razor`, `ApiErrorAlert.razor`, `AdminApi`, `AdminAuthenticationStateProvider`):
+  the logic classes are unit-tested (41 tests: token expiry, safe return URLs, error translation, form model); the Razor components
+  and the HTTP calls are checked by hand and by the screenshots in ADMIN-PANEL.md. Component tests (bUnit) would close this gap.
+* **Older code without tests:** `CheckoutService` (83 lines, 0 % covered) and `CatalogueService` (42 lines) in Application, and the
+  composition code (`Program.cs`, `ApiDocumentation`, `DevelopmentData`) that runs only when the real host starts. These were
+  already uncovered before Week 6 and are listed as technical debt, not hidden.
+* What stays open on Sonar: **nothing**. Closed without a code change: S6967 x12 (False Positive) and S2245 (Accepted), section 5.
