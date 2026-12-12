@@ -32,7 +32,7 @@ so a test never waits for a collector. Console and file logs work either way.
 | Two sinks (+ OTLP) | Console (readable, with `trace=` and all properties) and a **rolling JSON file** `logs/apexpost-<service>-<date>.json` (Compact JSON, daily, 10 MB roll, 7 files kept). With an OTLP endpoint, logs also go to the dashboard, linked to their trace. `logs/` is in `.gitignore`. |
 | Enrichers | `Application` (apexpost-api / -web / -admin), `Environment`, `MachineName`, `CorrelationId` (per request), `CourierId` and `UserRole` (per request, after authentication), `TraceId` / `SpanId` (automatic, from the current Activity). **No user name, e-mail or other personal data.** |
 | One line per request | `UseSerilogRequestLogging`: `HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed} ms` + `UserRole`, `CourierId`. 5xx/exceptions = Error, slower than 1 s = Warning. The query string, headers and body are never logged. (ApexPost.Web keeps its Week 2 request logging middleware, which already writes a structured line.) |
-| Correlation id | `CorrelationIdMiddleware` reuses a safe incoming `X-Correlation-Id` (1-64 of `A-Z a-z 0-9 - _ .`), otherwise uses the **W3C trace id**, so log, response header and trace view show the same value. |
+| Correlation id | `TraceCorrelationMiddleware` (API, Admin; the Web app keeps its Week 2 `CorrelationIdMiddleware`) reuses a safe incoming `X-Correlation-Id` (1-64 of `A-Z a-z 0-9 - _ .`), otherwise uses the **W3C trace id**, so log, response header and trace view show the same value. |
 
 Example (console, API; the shape of a line - replace it with a real line from your run):
 
@@ -87,7 +87,7 @@ Example: an admin changes a status in the Admin panel.
 2. The `HttpClient` call gets a child span and the request carries the **W3C `traceparent`** header:
    `traceparent: 00-<T: 32 hex>-<span id of the HTTP client span: 16 hex>-01`.
 3. **API** - ASP.NET Core reads `traceparent`, so its request span `PATCH api/v{version}/shipments/{trackingNumber}/status`
-   continues trace T. `CorrelationIdMiddleware` sets `CorrelationId` = T, every Serilog line of the request carries `TraceId` = T.
+   continues trace T. `TraceCorrelationMiddleware` sets `CorrelationId` = T, every Serilog line of the request carries `TraceId` = T.
 4. **SQL** - EF Core's commands become `sql` client spans under the request span.
 5. In the dashboard, **Traces** shows one trace T: `apexpost-admin` -> `apexpost-api` -> SQL. **Structured logs**, filtered by
    that trace, shows the Admin and API lines; the JSON log file has `"@tr": "T"`. If the API answers with an error, the problem

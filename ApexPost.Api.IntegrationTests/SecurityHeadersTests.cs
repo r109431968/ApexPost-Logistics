@@ -123,7 +123,11 @@ public class SecurityHeadersTests(ApiFactory factory) : IClassFixture<ApiFactory
     public async Task OutsideDevelopment_HstsIsSent()
     {
         // Arrange: HSTS is only sent outside Development, and never for "localhost" (ASP.NET Core excludes it), so another host name is used.
-        using var production = factory.WithWebHostBuilder(builder => builder.UseEnvironment("Production"));
+        // Outside Development the API refuses to start without a signing key. Program.cs reads it while it builds the host, so it is
+        // given as a host setting (UseSetting); ConfigureAppConfiguration values arrive too late for that. A fictional test-only key.
+        using var production = factory.WithWebHostBuilder(builder => builder
+            .UseEnvironment("Production")
+            .UseSetting("Auth:Jwt:SigningKey", "test-only-hsts-signing-key-0123456789-abcdef"));
         using var client = NewClient(production, "https://apexpost.test");
 
         // Act

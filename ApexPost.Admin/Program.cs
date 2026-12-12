@@ -33,7 +33,7 @@ builder.Services.AddScoped<FlashMessages>();
 
 var app = builder.Build();
 
-app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseMiddleware<TraceCorrelationMiddleware>();
 app.Use(async (context, next) =>
 {
     // Browser protections. Blazor Server needs no inline script and no eval; Blazor's reconnect UI sets inline styles.

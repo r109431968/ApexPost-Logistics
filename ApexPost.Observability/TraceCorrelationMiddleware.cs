@@ -9,9 +9,10 @@ namespace ApexPost.Observability;
 /// Gives every request a correlation id: a short, harmless incoming X-Correlation-Id is reused, otherwise the W3C trace id of the
 /// request is used, so the id in the logs, the response header and the trace view are the same value. The id is added to every
 /// log line of the request (Serilog LogContext), to the request span (tag apexpost.correlation_id) and to the response.
-/// (ApexPost.Web keeps its Week 2 middleware of the same name; this one serves the API and the Admin panel.)
+/// (ApexPost.Web keeps its Week 2 CorrelationIdMiddleware; this one serves the API and the Admin panel. Different names, because
+/// the Web app uses both namespaces.)
 /// </summary>
-public sealed partial class CorrelationIdMiddleware(RequestDelegate next)
+public sealed partial class TraceCorrelationMiddleware(RequestDelegate next)
 {
     public const string HeaderName = "X-Correlation-Id";
 

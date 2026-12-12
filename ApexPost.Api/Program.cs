@@ -57,7 +57,7 @@ builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 var app = builder.Build();
 
-app.UseMiddleware<CorrelationIdMiddleware>();     // first, so every later log line has the correlation id (= trace id unless sent)
+app.UseMiddleware<TraceCorrelationMiddleware>();     // first, so every later log line has the correlation id (= trace id unless sent)
 
 // So every response gets the browser protection headers, including errors and 401/403 (Week 6, see SECURITY-FINDINGS.md).
 app.UseMiddleware<SecurityHeadersMiddleware>();
