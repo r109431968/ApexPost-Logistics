@@ -88,8 +88,10 @@ if (-not $admin) { throw "Sign-in as admin failed (is the API running at $ApiBas
 
 function Search-City([string]$city) {
     $url = "$ApiBase/api/v2/demo/tracking-numbers?city=" + [uri]::EscapeDataString($city)
+    if (Test-Path "$tmp\body.json") { Remove-Item "$tmp\body.json" -Force }
     $result = "$(& curl.exe -k -s -o "$tmp\body.json" -w '%{http_code} %{time_total}' -H "Authorization: Bearer $admin" $url)".Split(' ')
-    $body = [string](Get-Content "$tmp\body.json" -Raw)
+    $body = ''
+    if (Test-Path "$tmp\body.json") { $body = [string](Get-Content "$tmp\body.json" -Raw) }
     $count = '-'
     # Windows PowerShell 5.1 returns a JSON array as ONE pipeline object: parse into a variable first, then count.
     if ($result[0] -eq '200') { $parsed = $body | ConvertFrom-Json; $count = @($parsed).Count }
