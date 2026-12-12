@@ -58,9 +58,9 @@ else if (_shipment is not null)
                 <div class="card-header">Recipient</div>
                 <div class="card-body">
                     <dl class="row mb-0">
-                        @* VULNERABLE (week6-vuln-demo, XSS): MarkupString turns off Razor's HTML encoding, so a recipient name such as
-                           <a href="https://example.org">Verify your account</a> or <img src=x onerror=alert(1)> becomes real HTML. *@
-                        <dt class="col-sm-4">Name</dt><dd class="col-sm-8">@((MarkupString)(_shipment.Recipient?.Name ?? ""))</dd>
+                        @* FIXED (was XSS on week6-vuln-demo): plain @value again, so Razor HTML-encodes the name and markup in it is shown
+                           as text. Never cast data from the API or a user to MarkupString. *@
+                        <dt class="col-sm-4">Name</dt><dd class="col-sm-8">@_shipment.Recipient?.Name</dd>
                         <dt class="col-sm-4">Phone</dt><dd class="col-sm-8">@_shipment.Recipient?.Phone</dd>
                         <dt class="col-sm-4">Address</dt><dd class="col-sm-8">@_shipment.Recipient?.Address</dd>
                         <dt class="col-sm-4">City</dt><dd class="col-sm-8">@_shipment.Recipient?.City</dd>
