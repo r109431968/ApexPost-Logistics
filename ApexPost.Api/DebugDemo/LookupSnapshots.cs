@@ -8,9 +8,12 @@ public sealed record LookupSnapshot(string TrackingNumber, DateTimeOffset TakenA
 /// </summary>
 public static class LookupSnapshots
 {
-    // MEMORY LEAK (planted for A4, investigation 3): a static field is a GC root for the whole life of the process, and nothing
-    // ever removes an entry. Every lookup adds about 32 KB that can never be collected.
-    private static readonly List<LookupSnapshot> Snapshots = [];
+    /// <summary>The most snapshots kept at once; older ones are dropped.</summary>
+    public const int Capacity = 100;
+
+    // FIXED (was investigation 3 on week6-debug-demo): the static list grew with every lookup and was a GC root for the life of the
+    // process. Now it is a bounded buffer: at most Capacity snapshots, the oldest is dropped (and can be collected) for each new one.
+    private static readonly Queue<LookupSnapshot> Snapshots = new(Capacity);
     private static readonly Lock Gate = new();
 
     public static int Count
@@ -28,7 +31,9 @@ public static class LookupSnapshots
     {
         lock (Gate)
         {
-            Snapshots.Add(snapshot);
+            if (Snapshots.Count == Capacity)
+                Snapshots.Dequeue();
+            Snapshots.Enqueue(snapshot);
         }
     }
 }
