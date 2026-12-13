@@ -142,7 +142,7 @@ New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 $results = New-Object System.Collections.Generic.List[object]
 
 function Send([string]$name, [string]$expected, [string]$method, [string]$path, [string]$token = '', [string]$json = '', [string]$traceparent = '', [string]$apiKey = '') {
-    $curlArgs = @('-k', '-s', '-D', "$tmp\headers.txt", '-o', "$tmp\last.json", '-w', '%{http_code}', '-X', $method, "$apiBase$path")
+    $curlArgs = @('-k', '-s', '--max-time', '30', '-D', "$tmp\headers.txt", '-o', "$tmp\last.json", '-w', '%{http_code}', '-X', $method, "$apiBase$path")
     if ($token) { $curlArgs += @('-H', "Authorization: Bearer $token") }
     if ($apiKey) { $curlArgs += @('-H', "X-Api-Key: $apiKey") }
     if ($traceparent) { $curlArgs += @('-H', "traceparent: $traceparent") }
@@ -164,9 +164,9 @@ function Send([string]$name, [string]$expected, [string]$method, [string]$path, 
 function Get-Token([string]$user) {
     $body = @{ userName = $user; password = $DemoPassword } | ConvertTo-Json
     Set-Content -Path "$tmp\login.json" -Value $body -Encoding UTF8 -NoNewline
-    $text = & curl.exe -k -s -X POST "$apiBase/api/v2/auth/token" -H 'Content-Type: application/json' --data-binary "@$tmp\login.json"
+    $text = & curl.exe -k -s --max-time 30 -X POST "$apiBase/api/v2/auth/token" -H 'Content-Type: application/json' --data-binary "@$tmp\login.json"
     $token = ($text | ConvertFrom-Json).accessToken
-    if (-not $token) { throw "Sign-in as $user failed: $text" }
+    if (-not $token) { throw "Sign-in as $user failed: $text (no answer within 30 s? A console window in 'Select' mode pauses its app: press Esc in it.)" }
     return $token
 }
 

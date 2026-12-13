@@ -46,7 +46,7 @@ function Invoke-Http {
     $bodyFile = Join-Path $tmp 'response-body.txt'
     $requestFile = Join-Path $tmp 'request.json'
     foreach ($file in @($headerFile, $bodyFile)) { if (Test-Path $file) { Remove-Item $file -Force } }
-    $curlArgs = @('-k', '-s', '-D', $headerFile, '-o', $bodyFile, '-w', '%{http_code} %{time_total}', '-X', $Method, $Url)
+    $curlArgs = @('-k', '-s', '--max-time', '30', '-D', $headerFile, '-o', $bodyFile, '-w', '%{http_code} %{time_total}', '-X', $Method, $Url)
     foreach ($header in $Headers) { $curlArgs += @('-H', $header) }
     if ($Json) {
         Set-Content -Path $requestFile -Value $Json -Encoding UTF8 -NoNewline
