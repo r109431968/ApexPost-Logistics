@@ -2,20 +2,20 @@
   <!--
     Week 6 (A5): one place for the logging and telemetry conventions of every ApexPost host (Api, Web, Admin).
     Serilog (structured logs, masking of sensitive data) and OpenTelemetry (traces and metrics, OTLP export to the Aspire dashboard).
-    Versions float inside their major version for the first restore; pin them to the resolved versions afterwards
-    (dotnet list ApexPost.slnx package shows them).
+    Versions are pinned to the ones the first restore resolved on the lab VM (docs/week6/a5-observability-packages.txt),
+    so every later restore gets the same packages.
   -->
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Serilog.AspNetCore" Version="9.*" />
-    <PackageReference Include="Serilog.Sinks.OpenTelemetry" Version="4.*" />
-    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.*" />
-    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.*" />
-    <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.*" />
-    <PackageReference Include="OpenTelemetry.Instrumentation.SqlClient" Version="1.*-*" />
-    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.*" />
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Serilog.Sinks.OpenTelemetry" Version="4.3.1" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.SqlClient" Version="1.21.0" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="ApexPost.UnitTests" />

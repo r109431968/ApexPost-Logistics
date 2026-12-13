@@ -148,6 +148,11 @@ span and the SQL spans. The `traceparent` header can be seen in Burp's Proxy his
 
 ## 6. Configuration
 
+Packages (`ApexPost.Observability.csproj`, pinned to the versions restored on the lab VM, see
+`docs/week6/a5-observability-packages.txt`): Serilog.AspNetCore 9.0.0, Serilog.Sinks.OpenTelemetry 4.3.1,
+OpenTelemetry.Extensions.Hosting / Instrumentation.AspNetCore / Instrumentation.Http / Instrumentation.SqlClient /
+Exporter.OpenTelemetryProtocol 1.21.0.
+
 `ApexPost.Api/appsettings.json` (Web and Admin are the same with their own file name):
 
 ```json
