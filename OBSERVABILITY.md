@@ -78,6 +78,14 @@ Proof: `ApexPost.UnitTests/Observability/SensitiveDataMaskingTests.cs` (named pr
 object, JWT inside a header text, record without `@`, header dictionary, log-context property, name detection). The JSON log
 sample in `docs/week6/a5-02-log-file.png` shows `***` where a value was masked: event **4003 `ShipmentCreated`** (`Shipment {TrackingNumber} created for {RecipientName}, {RecipientPhone}, in {RecipientCity}`) carries the recipient's name and phone on purpose as the visible test of the safety net - they reach every sink as `***`, while the tracking number and the city stay readable for support.
 
+Two problems were found by reading the first real console output (2026-12-13) and fixed with tests:
+* **UserRole was always `anonymous`** for couriers and admins: the request log looked only for `ClaimTypes.Role`, but the API's
+  JWTs keep the claim name `role` (`MapInboundClaims = false`). `ObservabilityExtensions.RoleOf` now reads each identity's own
+  `RoleClaimType` (`RequestLogRoleTests`, 3 tests).
+* **Over-masking**: Kestrel's `Now listening on: {address}` came out as `***`, because the name contains "address". A property
+  named exactly `address` whose value is a plain http(s) URL (no user info, no query string) is now kept; a postal address, or a
+  URL that could carry a secret, is still masked (5 new cases in `SensitiveDataMaskingTests`).
+
 Design rule on top: code logs ids (`TrackingNumber`, `CourierId`, `ScanId`), never people.
 
 ## 4. Telemetry (OpenTelemetry)

@@ -125,7 +125,7 @@ public static class ObservabilityExtensions
             options.GetLevel = LevelFor;
             options.EnrichDiagnosticContext = (diagnostics, context) =>
             {
-                diagnostics.Set("UserRole", context.User.FindFirst(ClaimTypes.Role)?.Value ?? "anonymous");
+                diagnostics.Set("UserRole", RoleOf(context.User));
                 var courierId = context.User.FindFirst(CourierIdClaim)?.Value;
                 if (courierId is not null)
                     diagnostics.Set("CourierId", courierId);
@@ -147,6 +147,26 @@ public static class ObservabilityExtensions
                 await next(context);
             }
         });
+
+    /// <summary>
+    /// The caller's role for the request log. Each identity names its own role claim: the API's JWTs keep the token's "role"
+    /// (MapInboundClaims = false, RoleClaimType = "role"), the partner API-key handler uses ClaimTypes.Role. Looking only for
+    /// ClaimTypes.Role logged every courier and admin as "anonymous".
+    /// </summary>
+    internal static string RoleOf(ClaimsPrincipal user)
+    {
+        foreach (var identity in user.Identities)
+        {
+            if (!identity.IsAuthenticated)
+                continue;
+
+            var role = identity.FindFirst(identity.RoleClaimType)?.Value;
+            if (!string.IsNullOrEmpty(role))
+                return role;
+        }
+
+        return "anonymous";
+    }
 
     internal static LogEventLevel LevelFor(HttpContext context, double elapsedMilliseconds, Exception? exception)
     {

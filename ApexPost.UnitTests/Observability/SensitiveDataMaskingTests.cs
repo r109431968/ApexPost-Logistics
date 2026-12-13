@@ -161,4 +161,25 @@ public class SensitiveDataMaskingTests
     {
         Assert.Equal(expected, SensitiveData.IsSensitiveName(name));
     }
+
+    [Theory]
+    [InlineData("https://localhost:7241", "https://localhost:7241")]   // Kestrel: "Now listening on: {address}"
+    [InlineData("http://localhost:5241", "http://localhost:5241")]
+    [InlineData("21 Canal Street, Northvale", "***")]                 // a person's address stays hidden
+    [InlineData("https://partner.test/hook?token=abc123", "***")]     // a URL with a query string could carry a secret
+    [InlineData("https://user:pass@partner.test/", "***")]            // and one with user info certainly does
+    public void A_property_named_address_is_masked_unless_it_is_a_plain_server_url(string value, string expected)
+    {
+        var masked = SensitiveData.MaskValue("address", new ScalarValue(value));
+
+        Assert.Equal(expected, Assert.IsType<ScalarValue>(masked).Value);
+    }
+
+    [Fact]
+    public void A_url_under_any_other_sensitive_name_is_still_masked()
+    {
+        var masked = SensitiveData.MaskValue("RecipientAddress", new ScalarValue("https://localhost:7241"));
+
+        Assert.Equal(SensitiveData.Mask, Assert.IsType<ScalarValue>(masked).Value);
+    }
 }

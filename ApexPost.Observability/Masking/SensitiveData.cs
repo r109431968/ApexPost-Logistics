@@ -68,7 +68,7 @@ public static partial class SensitiveData
     public static LogEventPropertyValue MaskValue(string? name, LogEventPropertyValue value)
     {
         if (IsSensitiveName(name))
-            return new ScalarValue(Mask);
+            return IsServerUrl(name, value) ? value : new ScalarValue(Mask);
 
         return value switch
         {
@@ -79,6 +79,18 @@ public static partial class SensitiveData
             _ => value
         };
     }
+
+    /// <summary>
+    /// Kestrel logs "Now listening on: {address}" - a URL of this server, not a person's address. Only that exact name with a
+    /// plain http(s) URL (no user info, no query string) is let through; "21 Canal Street" under the same name is still masked.
+    /// </summary>
+    private static bool IsServerUrl(string? name, LogEventPropertyValue value) =>
+        string.Equals(name, "address", StringComparison.OrdinalIgnoreCase)
+        && value is ScalarValue { Value: string text }
+        && Uri.TryCreate(text, UriKind.Absolute, out var uri)
+        && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+        && uri.UserInfo.Length == 0
+        && uri.Query.Length == 0;
 
     private static LogEventPropertyValue MaskScalarText(LogEventPropertyValue original, string text)
     {
