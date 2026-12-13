@@ -1,0 +1,1154 @@
+﻿[
+    {
+        "key":  "11c40f97-cb23-41c2-9b32-a72b18eea27b",
+        "rule":  "csharpsquid:S6418",
+        "severity":  "BLOCKER",
+        "component":  "ApexPost-VulnDemo:ApexPost.Api/Security/JwtSettings.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  17,
+        "hash":  "1b6c37f83f55ba18a96014c996d0d1c9",
+        "textRange":  {
+                          "startLine":  17,
+                          "endLine":  17,
+                          "startOffset":  52,
+                          "endOffset":  102
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "\"DevelopmentSigningSecret\" detected here, make sure this is not a hard-coded secret.",
+        "effort":  "30min",
+        "debt":  "30min",
+        "author":  "",
+        "tags":  [
+                     "cwe",
+                     "secret",
+                     "former-hotspot"
+                 ],
+        "creationDate":  "2026-12-13T16:17:54+0000",
+        "updateDate":  "2026-12-13T16:17:54+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "BLOCKER"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "4c6078a4-20bf-42b6-8900-26681f794bca",
+        "rule":  "csharpsquid:S2077",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-VulnDemo:ApexPost.Infrastructure/VulnDemo/CitySearch.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  15,
+        "hash":  "c0e82680be04d6d11149be7fbfa5dd04",
+        "textRange":  {
+                          "startLine":  15,
+                          "endLine":  16,
+                          "startOffset":  28,
+                          "endOffset":  80
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Use a parameterized query instead of string formatting.",
+        "effort":  "20min",
+        "debt":  "20min",
+        "author":  "",
+        "tags":  [
+                     "cwe",
+                     "bad-practice",
+                     "former-hotspot",
+                     "sql"
+                 ],
+        "creationDate":  "2026-12-13T16:17:54+0000",
+        "updateDate":  "2026-12-13T16:17:54+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "COMPLETE",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "LOW"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "98ec52eb-1e28-4c00-bb41-99ba4ce3f985",
+        "rule":  "external_roslyn:EF1002",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-VulnDemo:ApexPost.Infrastructure/VulnDemo/CitySearch.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  16,
+        "hash":  "52af65d8ba1c65bd8b2f4c6acfca9dca",
+        "textRange":  {
+                          "startLine":  16,
+                          "endLine":  16,
+                          "startOffset":  13,
+                          "endOffset":  23
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Method \u0027FromSqlRaw\u0027 inserts interpolated strings directly into the SQL, without any protection against SQL injection. Consider using \u0027FromSql\u0027 instead, which protects against SQL injection, or make sure that the value is sanitized and suppress the warning.",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-12-13T16:17:54+0000",
+        "updateDate":  "2026-12-13T16:17:54+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "870a13bf-b50e-4f3f-b6d0-e18b28f2f5e5",
+        "rule":  "csharpsquid:S2068",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-VulnDemo:ApexPost.Infrastructure/VulnDemo/ReportingDefaults.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  10,
+        "hash":  "44dcdeb0778ffc9100865b4292981af6",
+        "textRange":  {
+                          "startLine":  10,
+                          "endLine":  11,
+                          "startOffset":  24,
+                          "endOffset":  144
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "\"password\" detected here, make sure this is not a hard-coded credential.",
+        "effort":  "30min",
+        "debt":  "30min",
+        "author":  "",
+        "tags":  [
+                     "cwe",
+                     "secret",
+                     "former-hotspot"
+                 ],
+        "creationDate":  "2026-12-13T16:17:54+0000",
+        "updateDate":  "2026-12-13T16:17:54+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "fb206658-2de9-4c32-9717-a78375efbc23",
+        "rule":  "secrets:S6703",
+        "severity":  "BLOCKER",
+        "component":  "ApexPost-VulnDemo:ApexPost.Infrastructure/VulnDemo/ReportingDefaults.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  11,
+        "hash":  "35af83ead8dd05f76e7ff191acad6980",
+        "textRange":  {
+                          "startLine":  11,
+                          "endLine":  11,
+                          "startOffset":  99,
+                          "endOffset":  115
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Make sure this database password gets changed and removed from the code.",
+        "effort":  "30min",
+        "debt":  "30min",
+        "author":  "",
+        "tags":  [
+                     "cwe",
+                     "secret"
+                 ],
+        "creationDate":  "2026-12-13T16:17:54+0000",
+        "updateDate":  "2026-12-13T16:17:54+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "BLOCKER"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "db2229bc-8483-484a-9c6f-7dc453ec7418",
+        "rule":  "csharpsquid:S2245",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-VulnDemo:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  152,
+        "hash":  "b188a2d883c27982c6dcfa3c532b88fa",
+        "textRange":  {
+                          "startLine":  152,
+                          "endLine":  152,
+                          "startOffset":  17,
+                          "endOffset":  39
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Use a cryptographically strong random number generator.",
+        "effort":  "10min",
+        "debt":  "10min",
+        "author":  "",
+        "tags":  [
+                     "cwe",
+                     "cryptography",
+                     "former-hotspot"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "8c238f85-8da5-4d74-a183-a427ea97113a",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/AccountController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  25,
+        "hash":  "49d832ab8c120ebaf729ac4d1b4a38dd",
+        "textRange":  {
+                          "startLine":  25,
+                          "endLine":  25,
+                          "startOffset":  37,
+                          "endOffset":  42
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "9a995e8b-6ea8-42fc-8554-15b721d00dcf",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/CatalogueController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  31,
+        "hash":  "ca26dc16ee6d7239415c26f977529d0a",
+        "textRange":  {
+                          "startLine":  31,
+                          "endLine":  31,
+                          "startOffset":  37,
+                          "endOffset":  43
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "68178506-c152-4609-8eb2-7350f9ab6d4c",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/CatalogueController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  48,
+        "hash":  "882fdfa01f6bb91489137ca70c3ef3db",
+        "textRange":  {
+                          "startLine":  48,
+                          "endLine":  48,
+                          "startOffset":  37,
+                          "endOffset":  49
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "cd6c62e3-7919-4765-b35e-0cf1a5d3f2f2",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/StaffController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  21,
+        "hash":  "985a4f94a7fed1f6d644f93fb64abe4f",
+        "textRange":  {
+                          "startLine":  21,
+                          "endLine":  21,
+                          "startOffset":  37,
+                          "endOffset":  43
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "4fc409ad-a452-479b-b3f5-5ccf7602e565",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/StaffController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  49,
+        "hash":  "67de7b9c29255e2dc56148c44667f2f6",
+        "textRange":  {
+                          "startLine":  49,
+                          "endLine":  49,
+                          "startOffset":  37,
+                          "endOffset":  41
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "1e3ec3f7-953e-4b47-bfce-052639fd4496",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  70,
+        "hash":  "dd4ff324287c8bd9889c6cc69f3a3cfd",
+        "textRange":  {
+                          "startLine":  70,
+                          "endLine":  70,
+                          "startOffset":  37,
+                          "endOffset":  44
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "469f7aed-b82b-4041-9880-038a083bd1d9",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  80,
+        "hash":  "5804b3ceb32760b9878161fd025a8a72",
+        "textRange":  {
+                          "startLine":  80,
+                          "endLine":  80,
+                          "startOffset":  37,
+                          "endOffset":  48
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "6e91b83f-9a20-4a11-bf8a-bee311d19d5f",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  93,
+        "hash":  "c6edf08eeb5b3026291253c6ec597207",
+        "textRange":  {
+                          "startLine":  93,
+                          "endLine":  93,
+                          "startOffset":  37,
+                          "endOffset":  50
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "994ae2f5-c129-46fc-a8f6-e8cb8dfff6bb",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  110,
+        "hash":  "52c3d7f9229e37f0c8eb44b53f9561e3",
+        "textRange":  {
+                          "startLine":  110,
+                          "endLine":  110,
+                          "startOffset":  37,
+                          "endOffset":  43
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "32a4b4dd-b4c8-4bc2-81ab-7e19e0d03a97",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  128,
+        "hash":  "6827b8381cb7ebf864ea870707530f1b",
+        "textRange":  {
+                          "startLine":  128,
+                          "endLine":  128,
+                          "startOffset":  37,
+                          "endOffset":  40
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "cb792c54-4bcb-487d-9360-69e9ff8e1791",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  144,
+        "hash":  "3ce661b5cd001b4790e4d97d32506aa0",
+        "textRange":  {
+                          "startLine":  144,
+                          "endLine":  144,
+                          "startOffset":  37,
+                          "endOffset":  41
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "1d74a4d7-d930-4742-948a-9c78073ddf2d",
+        "rule":  "csharpsquid:S6967",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-VulnDemo:ApexPost.Web/Controllers/TransactionsController.cs",
+        "project":  "ApexPost-VulnDemo",
+        "line":  159,
+        "hash":  "1d2599929954e39688a303c5231a59aa",
+        "textRange":  {
+                          "startLine":  159,
+                          "endLine":  159,
+                          "startOffset":  37,
+                          "endOffset":  43
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "ModelState.IsValid should be checked in controller actions.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "asp.net"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "TRUSTWORTHY",
+        "cleanCodeAttributeCategory":  "RESPONSIBLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "MEDIUM"
+                        },
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "HIGH"
+                        },
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "b47410e3-fc1e-47d7-a72e-1e2dad53d895",
+        "rule":  "Web:S5254",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-VulnDemo:scripts/admin-screenshots/node_modules/playwright-core/lib/vite/htmlReport/index.html",
+        "project":  "ApexPost-VulnDemo",
+        "line":  4,
+        "hash":  "8bcb60752e54283c77f8829d6dc117e4",
+        "textRange":  {
+                          "startLine":  4,
+                          "endLine":  4,
+                          "startOffset":  0,
+                          "endOffset":  51
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Add \"lang\" and/or \"xml:lang\" attributes to the \"\u003chtml\u003e\" or \"\u003cbody\u003e\" element",
+        "effort":  "2min",
+        "debt":  "2min",
+        "author":  "",
+        "tags":  [
+                     "accessibility",
+                     "wcag2-a"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "BUG",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "COMPLETE",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "0bc86b32-2204-4fc0-854d-ab132cc2b699",
+        "rule":  "Web:PageWithoutTitleCheck",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-VulnDemo:scripts/admin-screenshots/node_modules/playwright-core/lib/vite/traceViewer/snapshot.html",
+        "project":  "ApexPost-VulnDemo",
+        "line":  3,
+        "hash":  "708b6d8505ed8761e1e570cdb990c20b",
+        "textRange":  {
+                          "startLine":  3,
+                          "endLine":  3,
+                          "startOffset":  0,
+                          "endOffset":  16
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Add a \u003ctitle\u003e tag to this page.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "",
+        "tags":  [
+                     "user-experience"
+                 ],
+        "creationDate":  "2026-12-13T15:22:39+0000",
+        "updateDate":  "2026-12-13T15:22:39+0000",
+        "type":  "BUG",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "RELIABILITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    }
+]

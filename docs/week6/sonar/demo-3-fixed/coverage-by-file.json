@@ -1,0 +1,1248 @@
+﻿[
+    {
+        "Path":  "ApexPost.Admin/Auth/AccessTokenReader.cs",
+        "LinesToCover":  37,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/AccountController.cs",
+        "LinesToCover":  4,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Filters/ActionFilters.cs",
+        "LinesToCover":  104,
+        "Uncovered":  12,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/ValueObjects/Address.cs",
+        "LinesToCover":  17,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Services/AdminApi.cs",
+        "LinesToCover":  21,
+        "Uncovered":  21,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Auth/AdminAuthenticationStateProvider.cs",
+        "LinesToCover":  25,
+        "Uncovered":  25,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Shared/AdminOnlyMark.razor",
+        "LinesToCover":  3,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Auth/AdminSession.cs",
+        "LinesToCover":  39,
+        "Uncovered":  6,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Services/AdminTelemetry.cs",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Api/ApexApiClient.cs",
+        "LinesToCover":  19,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Resilience/ApexApiRegistration.cs",
+        "LinesToCover":  71,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/ApexController.cs",
+        "LinesToCover":  7,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Client/ApexPostClient.Json.cs",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Client/ApexPostClientExtensions.cs",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Sql/ApexPostDbContext.cs",
+        "LinesToCover":  62,
+        "Uncovered":  13,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Composition/ApexPostDbContextFactory.cs",
+        "LinesToCover":  5,
+        "Uncovered":  5,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Diagnostics/ApexPostTelemetry.cs",
+        "LinesToCover":  6,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Composition/ApiDocumentation.cs",
+        "LinesToCover":  123,
+        "Uncovered":  65,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Services/ApiError.cs",
+        "LinesToCover":  24,
+        "Uncovered":  13,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Shared/ApiErrorAlert.razor",
+        "LinesToCover":  28,
+        "Uncovered":  28,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Services/ApiErrorTranslator.cs",
+        "LinesToCover":  43,
+        "Uncovered":  8,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Errors/ApiExceptionHandler.cs",
+        "LinesToCover":  17,
+        "Uncovered":  17,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Security/ApiKeyAuthenticationHandler.cs",
+        "LinesToCover":  23,
+        "Uncovered":  23,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Middleware/ApiKeyMiddleware.cs",
+        "LinesToCover":  25,
+        "Uncovered":  25,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Api/ApiResult.cs",
+        "LinesToCover":  20,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+        "LinesToCover":  26,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Composition/ApiServiceRegistration.cs",
+        "LinesToCover":  16,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/App.razor",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Validation/AttributeModelValidator.cs",
+        "LinesToCover":  23,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Filters/AuditAttributes.cs",
+        "LinesToCover":  13,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/AuditController.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Controllers/V2/AuthController.cs",
+        "LinesToCover":  9,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Auth/AuthHeaderHandler.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Auth/AuthService.cs",
+        "LinesToCover":  6,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Extensions/BasketExtensions.cs",
+        "LinesToCover":  11,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+        "LinesToCover":  36,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Entities/Branch.cs",
+        "LinesToCover":  24,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/ValueObjects/BranchCode.cs",
+        "LinesToCover":  10,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/BranchesController.cs",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/BranchService.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Caching/CachedCatalog.cs",
+        "LinesToCover":  23,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Caching/Catalogs.cs",
+        "LinesToCover":  17,
+        "Uncovered":  7,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/CatalogueController.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/CatalogueService.cs",
+        "LinesToCover":  42,
+        "Uncovered":  42,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/CheckoutService.cs",
+        "LinesToCover":  83,
+        "Uncovered":  83,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/VulnDemo/CitySearch.cs",
+        "LinesToCover":  2,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/VulnDemo/CitySearchController.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Security/ClaimsPrincipalExtensions.cs",
+        "LinesToCover":  7,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Shared/ConfirmDialog.razor",
+        "LinesToCover":  6,
+        "Uncovered":  6,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Resilience/ConnectionStatus.cs",
+        "LinesToCover":  37,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Middleware/CorrelationIdMiddleware.cs",
+        "LinesToCover":  8,
+        "Uncovered":  8,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Offline/Storage/CouchbaseScanRepository.cs",
+        "LinesToCover":  130,
+        "Uncovered":  13,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Entities/Counter.cs",
+        "LinesToCover":  5,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/CounterEvents.cs",
+        "LinesToCover":  18,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Entities/CounterTransaction.cs",
+        "LinesToCover":  81,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Offline/Storage/CourierDatabase.cs",
+        "LinesToCover":  35,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Seeding/CredentialSeeder.cs",
+        "LinesToCover":  13,
+        "Uncovered":  13,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/DashboardController.cs",
+        "LinesToCover":  2,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Health/DataStoreHealthCheck.cs",
+        "LinesToCover":  4,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+        "LinesToCover":  285,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Security/DemoUserDirectory.cs",
+        "LinesToCover":  17,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Development/DevelopmentData.cs",
+        "LinesToCover":  22,
+        "Uncovered":  22,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Mapping/DomainMappers.cs",
+        "LinesToCover":  222,
+        "Uncovered":  9,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Repositories/EfRepository.cs",
+        "LinesToCover":  6,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Entities/Entity.cs",
+        "LinesToCover":  4,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/ErrorController.cs",
+        "LinesToCover":  19,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+        "LinesToCover":  16,
+        "Uncovered":  16,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Exceptions/Exceptions.cs",
+        "LinesToCover":  25,
+        "Uncovered":  6,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Exceptions/Exceptions.cs",
+        "LinesToCover":  6,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Offline/Sync/FakeShipmentUploader.cs",
+        "LinesToCover":  5,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Shared/FlashMessageList.razor",
+        "LinesToCover":  18,
+        "Uncovered":  18,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Services/FlashMessages.cs",
+        "LinesToCover":  15,
+        "Uncovered":  15,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Pages/Home.razor",
+        "LinesToCover":  11,
+        "Uncovered":  11,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/HomeController.cs",
+        "LinesToCover":  3,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/ValueObjects/IdentityVerification.cs",
+        "LinesToCover":  9,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Notifications/InMemoryNotificationSink.cs",
+        "LinesToCover":  16,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/IntegrationController.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+        "LinesToCover":  14,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Auth/JwtClaimReader.cs",
+        "LinesToCover":  29,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Security/JwtSettings.cs",
+        "LinesToCover":  19,
+        "Uncovered":  0,
+        "NewLinesToCover":  1,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Entities/LineItems.cs",
+        "LinesToCover":  27,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Services/LocalReturnUrl.cs",
+        "LinesToCover":  15,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Pages/Login.razor",
+        "LinesToCover":  7,
+        "Uncovered":  7,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Layout/LoginLayout.razor",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/LoginService.cs",
+        "LinesToCover":  6,
+        "Uncovered":  6,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Layout/MainLayout.razor",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Middleware/MaintenanceModeMiddleware.cs",
+        "LinesToCover":  8,
+        "Uncovered":  8,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/ValueObjects/Money.cs",
+        "LinesToCover":  25,
+        "Uncovered":  5,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Extensions/MoneyExtensions.cs",
+        "LinesToCover":  6,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Layout/NavMenu.razor",
+        "LinesToCover":  4,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/NotificationsController.cs",
+        "LinesToCover":  2,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/NotificationSubscriber.cs",
+        "LinesToCover":  27,
+        "Uncovered":  11,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Observability/ObservabilityExtensions.cs",
+        "LinesToCover":  94,
+        "Uncovered":  9,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Offline/Sync/OutboxService.cs",
+        "LinesToCover":  6,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Sql/Configurations/ParcelConfigurations.cs",
+        "LinesToCover":  29,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Repositories/ParcelRepository.cs",
+        "LinesToCover":  41,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/ParcelService.cs",
+        "LinesToCover":  37,
+        "Uncovered":  7,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Parcels/ParcelTransitions.cs",
+        "LinesToCover":  21,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Controllers/V2/PartnerShipmentsController.cs",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/Pbkdf2PasswordHasher.cs",
+        "LinesToCover":  27,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Offline/Storage/PendingScanMonitor.cs",
+        "LinesToCover":  42,
+        "Uncovered":  9,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/PriceRevisionService.cs",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Entities/Product.cs",
+        "LinesToCover":  10,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Repositories/ProductPriceWriter.cs",
+        "LinesToCover":  3,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Program.cs",
+        "LinesToCover":  36,
+        "Uncovered":  36,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Program.cs",
+        "LinesToCover":  42,
+        "Uncovered":  42,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Program.cs",
+        "LinesToCover":  33,
+        "Uncovered":  33,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Shared/RedirectToLogin.razor",
+        "LinesToCover":  9,
+        "Uncovered":  9,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Sql/Configurations/ReferenceConfigurations.cs",
+        "LinesToCover":  100,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/DTOs/Reports.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/ReportsController.cs",
+        "LinesToCover":  7,
+        "Uncovered":  7,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Reports/ReportService.cs",
+        "LinesToCover":  28,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Repositories/Repositories.cs",
+        "LinesToCover":  35,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Middleware/RequestLoggingMiddleware.cs",
+        "LinesToCover":  13,
+        "Uncovered":  13,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Contracts/Requests.cs",
+        "LinesToCover":  3,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/DTOs/Requests.cs",
+        "LinesToCover":  5,
+        "Uncovered":  5,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Resilience/ResilienceOptions.cs",
+        "LinesToCover":  5,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/ReversalService.cs",
+        "LinesToCover":  2,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Routes.razor",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Offline/Storage/ScanDocumentMapper.cs",
+        "LinesToCover":  66,
+        "Uncovered":  6,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Offline/Storage/ScansChangedEventArgs.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Controllers/ScansController.cs",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Controllers/V2/ScansV2Controller.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Caching/ScopedReadRepository.cs",
+        "LinesToCover":  5,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Security/SecurityHeadersMiddleware.cs",
+        "LinesToCover":  16,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Middleware/SecurityHeadersMiddleware.cs",
+        "LinesToCover":  13,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Security/SecurityRegistration.cs",
+        "LinesToCover":  43,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Security/SecuritySupport.cs",
+        "LinesToCover":  20,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Observability/Masking/SensitiveData.cs",
+        "LinesToCover":  73,
+        "Uncovered":  13,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Observability/Masking/SensitiveDataDestructuringPolicy.cs",
+        "LinesToCover":  34,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Observability/Masking/SensitiveDataMaskingEnricher.cs",
+        "LinesToCover":  13,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Composition/ServiceRegistration.cs",
+        "LinesToCover":  71,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Settings/Settings.cs",
+        "LinesToCover":  20,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Pages/Shipments/ShipmentCreate.razor",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Pages/Shipments/ShipmentDetails.razor",
+        "LinesToCover":  35,
+        "Uncovered":  35,
+        "NewLinesToCover":  1,
+        "NewUncovered":  1
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Pages/Shipments/ShipmentEdit.razor",
+        "LinesToCover":  9,
+        "Uncovered":  9,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Shared/ShipmentForm.razor",
+        "LinesToCover":  41,
+        "Uncovered":  41,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Services/ShipmentFormModel.cs",
+        "LinesToCover":  39,
+        "Uncovered":  8,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Pages/Shipments/ShipmentList.razor",
+        "LinesToCover":  9,
+        "Uncovered":  9,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Mapping/ShipmentMapping.cs",
+        "LinesToCover":  20,
+        "Uncovered":  9,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Mapping/ShipmentMappingV2.cs",
+        "LinesToCover":  11,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Domain/ShipmentScan.cs",
+        "LinesToCover":  27,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Controllers/ShipmentsController.cs",
+        "LinesToCover":  1,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Controllers/V2/ShipmentsV2Controller.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/ShippingPricer.cs",
+        "LinesToCover":  23,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Entities/ShippingZone.cs",
+        "LinesToCover":  16,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Shipping/SimulatedCourierTrackingService.cs",
+        "LinesToCover":  13,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Verification/SimulatedIdentityVerificationService.cs",
+        "LinesToCover":  3,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/ValueObjects/Sku.cs",
+        "LinesToCover":  11,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Specifications/Specifications.cs",
+        "LinesToCover":  16,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Sql/Procedures/SqlCatalogueService.cs",
+        "LinesToCover":  4,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Sql/Reporting/SqlReportService.cs",
+        "LinesToCover":  30,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Stores/SqlStores.cs",
+        "LinesToCover":  20,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Entities/Staff.cs",
+        "LinesToCover":  27,
+        "Uncovered":  8,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/StaffController.cs",
+        "LinesToCover":  9,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/StaffService.cs",
+        "LinesToCover":  9,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Admin/Components/Shared/StatusBadge.razor",
+        "LinesToCover":  11,
+        "Uncovered":  11,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Entities/StockItem.cs",
+        "LinesToCover":  16,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Middleware/Support.cs",
+        "LinesToCover":  39,
+        "Uncovered":  9,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Sync/SyncCoordinator.cs",
+        "LinesToCover":  10,
+        "Uncovered":  10,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/SystemClock.cs",
+        "LinesToCover":  1,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Sql/Configurations/SystemConfigurations.cs",
+        "LinesToCover":  14,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "scripts/admin-screenshots/take-screenshots.mjs",
+        "LinesToCover":  190,
+        "Uncovered":  190,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/TaxCalculator.cs",
+        "LinesToCover":  13,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Api/Security/TokenService.cs",
+        "LinesToCover":  22,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Core/Auth/TokenStore.cs",
+        "LinesToCover":  10,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Observability/TraceCorrelationMiddleware.cs",
+        "LinesToCover":  9,
+        "Uncovered":  9,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Sql/Configurations/TransactionConfigurations.cs",
+        "LinesToCover":  80,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Services/TransactionQueries.cs",
+        "LinesToCover":  5,
+        "Uncovered":  4,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Controllers/TransactionsController.cs",
+        "LinesToCover":  8,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Repositories/UnitOfWork.cs",
+        "LinesToCover":  7,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Courier.Offline/Sync/UploadUnavailableException.cs",
+        "LinesToCover":  3,
+        "Uncovered":  2,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Application/Validation/ValidationRules.cs",
+        "LinesToCover":  29,
+        "Uncovered":  11,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Infrastructure/Persistence/Sql/Converters/ValueConverters.cs",
+        "LinesToCover":  4,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/ViewModels/ViewModels.cs",
+        "LinesToCover":  3,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Web/Composition/WebServiceRegistration.cs",
+        "LinesToCover":  103,
+        "Uncovered":  0,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/ValueObjects/Weight.cs",
+        "LinesToCover":  12,
+        "Uncovered":  3,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    },
+    {
+        "Path":  "ApexPost.Domain/Rules/WeightLimitRule.cs",
+        "LinesToCover":  14,
+        "Uncovered":  1,
+        "NewLinesToCover":  0,
+        "NewUncovered":  0
+    }
+]
