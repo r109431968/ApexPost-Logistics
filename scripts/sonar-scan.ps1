@@ -101,7 +101,7 @@ foreach ($folder in @($results, (Join-Path $root '.sonarqube'))) {
 
 # ---------------------------------------------------------------- 1. begin
 Write-Step "1/6 sonarscanner begin ($Label)"
-$exclusions = '**/bin/**,**/obj/**,**/Migrations/**,**/Generated/**,**/wwwroot/lib/**'
+$exclusions = '**/bin/**,**/obj/**,**/Migrations/**,**/Generated/**,**/wwwroot/lib/**,**/node_modules/**'   # node_modules: Playwright (scripts/admin-screenshots), git-ignored
 $coverageExclusions = '**/ApexPost.Courier.Offline.Harness/**,**/ApexPost.Client.Demo/**'
 $scmArgs = @()
 if ($NoScm) { $scmArgs = @('/d:sonar.scm.disabled=true') }
