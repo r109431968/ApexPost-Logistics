@@ -189,7 +189,7 @@ function Scans([string]$courier, [int]$count) {
 Send 'read with a fixed traceparent (A5 / B-17)' '200' 'GET'   '/api/v2/shipments/APX-10000004' -token $admin -traceparent $fixedTraceparent
 Send 'list, page 1'                             '200' 'GET'   '/api/v2/shipments?page=1&pageSize=10' -token $admin
 Send 'list, filter by city'                     '200' 'GET'   '/api/v2/shipments?city=Northvale' -token $admin
-Send 'create (recipient data is masked in logs)' '201' 'POST'  '/api/v2/shipments' -token $admin -json $parcel
+Send 'create (log event 4003, name/phone masked)' '201' 'POST'  '/api/v2/shipments' -token $admin -json $parcel
 Send 'status PickedUp'                          '200' 'PATCH' "/api/v2/shipments/$tracking/status" -token $admin -json '{"status":"PickedUp"}'
 Send 'courier007 uploads 3 scans (span + metrics)' '200' 'POST' "/api/v2/shipments/$tracking/scans" -token $courier7 -json (Scans 'courier-007' 3)
 Send 'courier007 uploads 5 scans'               '200' 'POST'  "/api/v2/shipments/$tracking/scans" -token $courier7 -json (Scans 'courier-007' 5)
@@ -222,8 +222,8 @@ Write-Step "4/4 A5 screenshots (save them in docs\week6\)"
 $today = (Get-Date).ToString('yyyyMMdd')
 @(
     "a5-01-console-log.png        the 'ApexPost API' window: structured lines with trace=..., CorrelationId, CourierId, UserRole",
-    "a5-02-log-file.png           ApexPost.Api\logs\apexpost-api-$today.json in Notepad/VS Code: one JSON object per line,",
-    "                             the create request shows *** instead of the recipient's name and phone",
+    "a5-02-log-file.png           ApexPost.Api\logs\apexpost-api-$today.json in Notepad/VS Code: one JSON object per line;",
+    "                             Ctrl+F 'created for': event 4003 shows *** for RecipientName and RecipientPhone, the city in clear",
     "a5-03-dashboard-logs.png     http://localhost:18888 > Structured logs > filter Application = apexpost-api",
     "a5-04-trace-by-id.png        Traces > search $fixedTraceId (the request sent with the fixed traceparent)",
     "a5-05-trace-admin-api-sql.png  open a shipment in the Admin panel ($adminBase), then Traces > newest apexpost-admin trace:",

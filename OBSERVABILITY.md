@@ -20,7 +20,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\week6-run.ps1        # -Stop 
 | Screenshot | What it shows |
 |---|---|
 | `a5-01-console-log.png` | API console: structured lines with `trace=`, `CorrelationId`, `CourierId`, `UserRole` |
-| `a5-02-log-file.png` | `ApexPost.Api/logs/apexpost-api-<date>.json` (compact JSON, one event per line), recipient data shown as `***` |
+| `a5-02-log-file.png` | `ApexPost.Api/logs/apexpost-api-<date>.json` (compact JSON, one event per line); event 4003 with `RecipientName` / `RecipientPhone` as `***` |
 | `a5-03-dashboard-logs.png` | Aspire dashboard, Structured logs of `apexpost-api` |
 | `a5-04-trace-by-id.png` | the trace of the request sent with `traceparent: 00-0af7651916cd43dd8448eb211c80319c-...` |
 | `a5-05-trace-admin-api-sql.png` | one trace across Admin -> API -> SQL (section 4) |
@@ -76,7 +76,7 @@ Two layers in `ApexPost.Observability/Masking`, added in code so configuration c
 
 Proof: `ApexPost.UnitTests/Observability/SensitiveDataMaskingTests.cs` (named property, object with `@`, API key and token in an
 object, JWT inside a header text, record without `@`, header dictionary, log-context property, name detection). The JSON log
-sample in `docs/week6/a5-log-file.png` shows `***` where a value was masked.
+sample in `docs/week6/a5-02-log-file.png` shows `***` where a value was masked: event **4003 `ShipmentCreated`** (`Shipment {TrackingNumber} created for {RecipientName}, {RecipientPhone}, in {RecipientCity}`) carries the recipient's name and phone on purpose as the visible test of the safety net - they reach every sink as `***`, while the tracking number and the city stay readable for support.
 
 Design rule on top: code logs ids (`TrackingNumber`, `CourierId`, `ScanId`), never people.
 

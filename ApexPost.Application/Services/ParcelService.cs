@@ -34,8 +34,10 @@ public sealed class ParcelService(
         if (await parcels.ExistsAsync(parcel.TrackingNumber, cancellationToken))
             throw new ParcelConflictException($"A shipment with tracking number '{parcel.TrackingNumber}' already exists.");
 
-        await parcels.AddAsync(Clean(parcel), clock.UtcNow, cancellationToken);
+        var clean = Clean(parcel);
+        await parcels.AddAsync(clean, clock.UtcNow, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        _logger.ShipmentCreated(clean.TrackingNumber, clean.RecipientName, clean.RecipientPhone, clean.RecipientCity);
 
         return await GetAsync(parcel.TrackingNumber, cancellationToken);
     }
