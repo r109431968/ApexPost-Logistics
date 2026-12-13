@@ -194,8 +194,9 @@ Send 'status PickedUp'                          '200' 'PATCH' "/api/v2/shipments
 Send 'courier007 uploads 3 scans (span + metrics)' '200' 'POST' "/api/v2/shipments/$tracking/scans" -token $courier7 -json (Scans 'courier-007' 3)
 Send 'courier007 uploads 5 scans'               '200' 'POST'  "/api/v2/shipments/$tracking/scans" -token $courier7 -json (Scans 'courier-007' 5)
 Send 'courier008 reads the scan history'        '200' 'GET'   "/api/v2/shipments/$tracking/scans" -token $courier8
-Send 'status InTransit'                         '200' 'PATCH' "/api/v2/shipments/$tracking/status" -token $admin -json '{"status":"InTransit"}'
-Send '409: status skips steps'                  '409' 'PATCH' "/api/v2/shipments/$tracking/status" -token $admin -json '{"status":"Delivered"}'
+# The InTransit scans above already moved the shipment from PickedUp to InTransit (ParcelTransitions.StatusAfterScan).
+Send '409: status skips steps (InTransit -> Delivered)' '409' 'PATCH' "/api/v2/shipments/$tracking/status" -token $admin -json '{"status":"Delivered"}'
+Send 'status OutForDelivery'                    '200' 'PATCH' "/api/v2/shipments/$tracking/status" -token $admin -json '{"status":"OutForDelivery"}'
 Send '404: unknown shipment'                    '404' 'GET'   '/api/v2/shipments/APX-99999999' -token $admin
 Send '400: invalid shipment'                    '400' 'POST'  '/api/v2/shipments' -token $admin -json '{"trackingNumber":"BAD-1","weightKg":99,"recipientName":"","recipientPhone":"abc","recipientAddress":"x","recipientCity":"y"}'
 Send '403: courier may not create'              '403' 'POST'  '/api/v2/shipments' -token $courier7 -json $parcel
