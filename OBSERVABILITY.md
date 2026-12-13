@@ -23,7 +23,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\week6-run.ps1        # -Stop 
 | `a5-02-log-file.png` | `ApexPost.Api/logs/apexpost-api-<date>.json` (compact JSON, one event per line); event 4003 with `RecipientName` / `RecipientPhone` as `***` |
 | `a5-03-dashboard-logs.png` | Aspire dashboard, Structured logs of `apexpost-api` |
 | `a5-04-trace-by-id.png` | the trace of the request sent with `traceparent: 00-0af7651916cd43dd8448eb211c80319c-...` |
-| `a5-05-trace-admin-api-sql.png` | one trace across Admin -> API -> SQL (section 4) |
+| `a5-05-trace-admin-api-sql.png` | one trace across Admin -> API -> SQL: Blazor route span, `ApexPost.Admin.GetShipment`, HTTP GET, API request, SQL (section 5) |
 | `a5-06-trace-upload-span.png` | the custom `ApexPost.UploadScans` span and its tags |
 | `a5-07-metrics.png` | `apexpost.scans.uploaded` / `apexpost.scans.per_batch` |
 | `a5-08-correlation-id.png` | `X-Correlation-Id` response header = trace id |
@@ -109,17 +109,39 @@ has no OpenTelemetry package):
 
 ## 5. One request traced across components (viva)
 
-Example: an admin changes a status in the Admin panel.
+Example from the dashboard (`docs/week6/a5-05-trace-admin-api-sql.png`): an admin opens the details page of a shipment.
+Trace `009019964a400517bcc9c055d343c1db`, 2 resources, depth 5, 10 spans, 34 ms:
 
-1. **Admin panel** - the click runs `AdminApi.ChangeStatusAsync`; it starts span `ApexPost.Admin.ChangeStatus` (trace id T).
+```text
+apexpost-admin  Route /shipments/{TrackingNumber} -> ...ShipmentDetails          Blazor's own span (.NET 10)
+apexpost-admin    ApexPost.Admin.GetShipment                                       custom span (AdminApi)
+apexpost-admin      HTTP GET 200                                                   HttpClient, sends traceparent
+apexpost-api          GET api/v{version:apiVersion}/shipments/{trackingNumber}     ASP.NET Core request span
+apexpost-api            SELECT [p].[TrackingNumber] ...                            SqlClient span (localdb)
+apexpost-admin    ApexPost.Admin.ListScans
+apexpost-admin      HTTP GET 200
+apexpost-api          GET api/v{version:apiVersion}/shipments/{trackingNumber}/scans
+apexpost-api            SELECT [Parcels], SELECT [ParcelScans]
+```
+
+1. **Admin panel** - in .NET 10, Blazor starts its own span for every navigation (`Route ...`) and event (`Event onclick -> ...`)
+   of the circuit; it is the root of the trace (trace id T). The page's `OnParametersSetAsync` calls `AdminApi`, which starts the
+   custom span `ApexPost.Admin.GetShipment` as its child. A click works the same way, for example `Event onclick -> ...` ->
+   `ApexPost.Admin.ChangeStatus` -> `PATCH .../status`.
 2. The `HttpClient` call gets a child span and the request carries the **W3C `traceparent`** header:
-   `traceparent: 00-<T: 32 hex>-<span id of the HTTP client span: 16 hex>-01`.
-3. **API** - ASP.NET Core reads `traceparent`, so its request span `PATCH api/v{version}/shipments/{trackingNumber}/status`
-   continues trace T. `TraceCorrelationMiddleware` sets `CorrelationId` = T, every Serilog line of the request carries `TraceId` = T.
-4. **SQL** - EF Core's commands become `sql` client spans under the request span.
-5. In the dashboard, **Traces** shows one trace T: `apexpost-admin` -> `apexpost-api` -> SQL. **Structured logs**, filtered by
-   that trace, shows the Admin and API lines; the JSON log file has `"@tr": "T"`. If the API answers with an error, the problem
-   details' `traceId` (shown by the Admin panel's alert) contains T as well.
+   `traceparent: 00-<T: 32 hex>-<span id of the HTTP GET span: 16 hex>-01`.
+3. **API** - ASP.NET Core reads `traceparent`, so its request span continues trace T. `TraceCorrelationMiddleware` sets
+   `CorrelationId` = T, and every Serilog line of the request carries `TraceId` = T.
+4. **SQL** - EF Core's commands become SQL client spans under the request span.
+5. **Logs** - **Structured logs**, filtered by that trace, shows the Admin and API lines; the JSON log file has `"@tr": "T"`. If
+   the API answers with an error, the problem details' `traceId` (shown by the Admin panel's alert) contains T as well.
+
+How to find such a trace in the Aspire dashboard (13.x): the filter of the **Traces** list matches only the name of the trace's
+root span, not the names of the spans inside it, and not the trace id. So search for the page (`ShipmentDetails`) or the event,
+not for `GetShipment`, and pick a row whose **Spans** column lists both `apexpost-admin` and `apexpost-api`. Another way: in
+**Structured logs** of `apexpost-api`, filter by the tracking number and click the **Trace** link of the request line. A known
+trace id is opened directly with `http://localhost:18888/traces/detail/<trace id>`. Blazor also creates many small one-span
+traces (renders and events of the circuit), so choose the resource `apexpost-admin` first.
 
 For a scan upload (courier client -> API -> SQL) the same chain contains the custom `ApexPost.UploadScans` span between the request
 span and the SQL spans. The `traceparent` header can be seen in Burp's Proxy history (A3).
