@@ -95,4 +95,13 @@ expires (15 minutes). This is an accepted risk, kept small by the short lifetime
 
 `dotnet test ApexPost.Admin.Tests`: open-redirect protection, token reading (including garbage input), session end and safety margin,
 principal without the token, error translation for 400/401/403/404/409/429/502 and non-JSON bodies, server field name mapping,
-form-to-request mapping. The API behaviour behind the screens is covered by the existing API integration tests.
+form-to-request mapping, success messages across a navigation (`FlashMessagesTests`). The API behaviour behind the screens is
+covered by the existing API integration tests.
+
+**Found by the end-to-end run.** The first Playwright run (`scripts/admin-screenshots.ps1`, 2026-12-13) passed 18 of 21 steps;
+b-09 (created), b-10 (saved) and b-13 (deleted) waited in vain for their success message. The action itself had worked (the URL
+had moved to the new page), but `FlashMessageList` marked a message as "shown" after its first render - on the page the action
+was still on - so the navigation right after removed it. Fix: a message now knows whether it has reached its page
+(`FlashMessages.Success` for actions that navigate, `SuccessHere` for the status change, which stays on the page) and only
+navigations decide when it goes, not render timing. `FlashMessagesTests` (4 tests) keep it fixed; the screenshots were taken
+again after the fix. Unit tests of the parts could not see this: it only showed up when the whole panel ran in a browser.

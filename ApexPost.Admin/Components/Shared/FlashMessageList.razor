@@ -17,15 +17,9 @@
         Navigation.LocationChanged += OnLocationChanged;
     }
 
-    protected override void OnAfterRender(bool firstRender)
-    {
-        foreach (var message in Flash.Current)
-            message.Shown = true;
-    }
-
     private void OnChanged() => _ = InvokeAsync(StateHasChanged);
 
-    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => Flash.RemoveShown();
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => Flash.Navigated();
 
     public void Dispose()
     {

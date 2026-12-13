@@ -159,7 +159,7 @@ else if (_shipment is not null)
         _error = null;
         _shipment = updated;
         _newStatus = updated.Status;
-        Flash.Success($"Status changed to {updated.Status}.");
+        Flash.SuccessHere($"Status changed to {updated.Status}.");   // stays on this page
     }
 
     private async Task DeleteAsync()
