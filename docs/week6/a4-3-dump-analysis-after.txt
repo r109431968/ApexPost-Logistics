@@ -1,0 +1,86 @@
+﻿dotnet-dump analysis, 2026-12-15 00:34
+Process ApexPost.Api, pid 19348, working set 235 MB; code 9cfe74c
+The dump file itself was written to %TEMP% and is NOT part of the repository.
+
+=== dumpheap -stat (largest types last; the last 30 lines) ===
+7ffeae952488    927    140,904 System.Reflection.Emit.DynamicILGenerator
+7ffeaf57d050  3,536    141,440 System.Collections.Generic.KeyValuePair<System.Int32, System.ValueTuple<System.Nullable<Microsoft.EntityFrameworkCore.WarningBehavior>, System.Nullable<Microsoft.Extensions.Logging.LogLevel>>>
+7ffeaee027b0  5,895    141,480 Serilog.Events.ScalarValue
+7ffeae850848  1,415    143,904 System.Collections.Generic.Dictionary<System.String, System.Object>+Entry[]
+7ffeae8cbe18  1,617    155,232 System.RuntimeMethodInfoStub
+7ffeaff8dd60    497    159,040 System.Collections.Concurrent.ConcurrentDictionary<System.String, Microsoft.EntityFrameworkCore.Infrastructure.Annotation>+VolatileNode[]
+7ffeaf57db78  2,870    160,720 System.Collections.Immutable.ImmutableSortedDictionary<System.Int32, System.ValueTuple<System.Nullable<Microsoft.EntityFrameworkCore.WarningBehavior>, System.Nullable<Microsoft.Extensions.Logging.LogLevel>>>+Node
+7ffeae89e3a8    996    167,328 System.RuntimeType+RuntimeTypeCache
+7ffeae8c9390  5,113    189,640 System.RuntimeType[]
+7ffeb0c01d38    483    227,976 Microsoft.EntityFrameworkCore.Query.Internal.ExpressionTreeFuncletizer+State[]
+0162d6a39b60  4,917    229,160 Free
+7ffeb03d9e48    432    287,760 System.Collections.Generic.Dictionary<System.Reflection.MethodInfo, System.String>+Entry[]
+7ffeae8d3630  3,729    298,320 System.Signature
+7ffeb100bae0    784    298,944 System.Collections.Generic.Dictionary<System.String, Serilog.Events.LogEventPropertyValue>+Entry[]
+7ffeae6ba180  7,528    301,120 System.RuntimeType
+7ffeb0839190  1,925    308,000 Microsoft.Data.SqlClient._SqlMetaData
+7ffeae782308  3,078    387,376 System.Object[]
+7ffeaf065e60  2,052    410,400 System.Diagnostics.Activity
+7ffeae8bb3a8  5,701    501,688 System.Reflection.RuntimeParameterInfo
+7ffeb11ee638 15,416    616,640 System.Diagnostics.DiagNode<System.Collections.Generic.KeyValuePair<System.String, System.Object>>
+7ffeae8c7390 13,380    633,344 System.Type[]
+7ffeae8b9c20  6,280    653,120 System.Reflection.RuntimeMethodInfo
+7ffeaf7b5000    563  1,068,672 System.Collections.Generic.Dictionary<Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceCacheKey, System.Object>+Entry[]
+7ffeae8c22a8 12,142  1,118,352 System.Reflection.MethodInfo[]
+7ffeae7ab188 11,607  1,220,844 System.Int32[]
+7ffeb0e69aa8     54  1,750,464 System.Collections.Concurrent.ConcurrentDictionary<OpenTelemetry.Metrics.Tags, System.Int32>+VolatileNode[]
+7ffeae7add88 30,965  2,016,602 System.String
+7ffeb0e48040     54  7,785,072 OpenTelemetry.Metrics.MetricPoint[]
+7ffeae8b35f8  8,122 32,580,764 System.Byte[]
+Total 347,159 objects, 65,278,013 bytes
+
+=== dumpheap -type ApexPost.Api.DebugDemo.LookupSnapshot -stat ===
+Loading core dump: C:\Users\ADMINI~1\AppData\Local\Temp\apexpost-api-19348.dmp ...
+Statistics:
+          MT Count TotalSize Class Name
+7ffeb25a7ab8     1        40 System.Collections.Generic.Queue<ApexPost.Api.DebugDemo.LookupSnapshot>
+7ffeb25a7d48     1       824 ApexPost.Api.DebugDemo.LookupSnapshot[]
+7ffeaf40c5e0   869    41,712 ApexPost.Api.DebugDemo.LookupSnapshot
+Total 871 objects, 42,576 bytes
+
+=== gcroot 0162e0c15900 (why this snapshot is still alive) ===
+Loading core dump: C:\Users\ADMINI~1\AppData\Local\Temp\apexpost-api-19348.dmp ...
+Caching GC roots, this may take a while.
+Subsequent runs of this command will be faster.
+
+Thread 3c44:
+    3559ebf3c0 7fff047f4085 System.Threading.PortableThreadPool+GateThread.GateThreadStart() [/_/src/runtime/src/libraries/System.Private.CoreLib/src/System/Threading/PortableThreadPool.GateThread.cs @ 70]
+        rbp-f0: 0000003559ebf400
+          -> 0162d8802020     System.Object[] 
+          -> 0162e22e5060     System.Collections.Generic.Queue<ApexPost.Api.DebugDemo.LookupSnapshot> (static variable: System.Action<T1, T2, T3, T4, T5, T6>.__HandledExceptionCallback)
+          -> 0162e22e5088     ApexPost.Api.DebugDemo.LookupSnapshot[] 
+          -> 0162e0c15900     ApexPost.Api.DebugDemo.LookupSnapshot 
+
+Found 1 unique roots.
+
+=== clrthreads ===
+UnstartedThread:  0
+BackgroundThread: 14
+PendingThread:    0
+DeadThread:       3
+Hosted Runtime:   no
+                                                                                                            Lock  
+ DBG   ID     OSID ThreadOBJ           State GC Mode     GC Alloc Context                  Domain           Count Apt Exception
+   3    1     56d4 00000162D6A3A390    21220 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 MTA (Finalizer) 
+   0    2     2a98 00000162D69D4D90  202a020 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 Ukn 
+   8    4     62fc 000001A36DB29570  102b220 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 MTA (Threadpool Worker) 
+XXXX    5        0 000001A36D652340  1039820 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 Ukn (Threadpool Worker) 
+   9    6     3c44 000001A36DBE6D00  302b220 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 MTA (Threadpool Worker) 
+  10    9      fb8 000001A36DC67B80  202b220 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 MTA 
+  15   10     6394 000001A36DBB4DC0  202b220 Preemptive  00000162E241AEE8:00000162E241C1D0 00000162D6A2AF60 -00001 MTA 
+  11   12     6938 000001A36DD49630    20220 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 Ukn 
+  12   13     5934 000001A36DD49C90  102b220 Preemptive  00000162E2419400:00000162E241A1B0 00000162D6A2AF60 -00001 MTA (Threadpool Worker) 
+  13   14     52c4 000001A36DD48CA0  202b220 Preemptive  00000162E240DC40:00000162E240E0F0 00000162D6A2AF60 -00001 MTA 
+  14   15     21c0 000001A36DD49FC0  202b220 Preemptive  00000162E24007F0:00000162E2402030 00000162D6A2AF60 -00001 MTA 
+  17   16     5b6c 000001A36DD49300  102b220 Preemptive  00000162E241C518:00000162E241E1F0 00000162D6A2AF60 -00001 MTA (Threadpool Worker) 
+  18   17     5878 000001A3708E74D0  302b220 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 MTA (Threadpool Worker) 
+  19   18     32c0 000001A3708E71A0    21220 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 Ukn 
+XXXX   20        0 000001A3708E6810  1039820 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 Ukn (Threadpool Worker) 
+XXXX    8        0 000001A3708E54F0  1039820 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 Ukn (Threadpool Worker) 
+  20    7     4408 000001A3708E5B50  102b220 Preemptive  00000162E2415000:00000162E2416170 00000162D6A2AF60 -00001 MTA (Threadpool Worker) 
+  21    3     5768 000001A3708E61B0    2b220 Preemptive  0000000000000000:0000000000000000 00000162D6A2AF60 -00001 MTA 
