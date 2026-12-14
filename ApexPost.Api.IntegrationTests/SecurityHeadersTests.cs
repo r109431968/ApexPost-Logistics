@@ -120,6 +120,29 @@ public class SecurityHeadersTests(ApiFactory factory) : IClassFixture<ApiFactory
     }
 
     [Fact]
+    public async Task SwaggerPage_LoadsCdnFilesOnlyWithIntegrityHashes()
+    {
+        // Arrange
+        using var client = NewClient(factory);
+
+        // Act
+        var html = await client.GetStringAsync("/swagger");
+
+        // Assert (SEC-16, SonarQube Web:S5725): every file the page loads from another site carries a Subresource Integrity hash,
+        // so the browser refuses a changed CDN file instead of running it in the page.
+        var externalTags = html.Split('<')
+            .Where(tag => (tag.StartsWith("script", StringComparison.Ordinal) || tag.StartsWith("link", StringComparison.Ordinal))
+                && tag.Contains("https://", StringComparison.Ordinal))
+            .ToList();
+        Assert.Equal(2, externalTags.Count);
+        Assert.All(externalTags, tag =>
+        {
+            Assert.Contains("integrity=\"sha384-", tag, StringComparison.Ordinal);
+            Assert.Contains("crossorigin=\"anonymous\"", tag, StringComparison.Ordinal);
+        });
+    }
+
+    [Fact]
     public async Task OutsideDevelopment_HstsIsSent()
     {
         // Arrange: HSTS is only sent outside Development, and never for "localhost" (ASP.NET Core excludes it), so another host name is used.

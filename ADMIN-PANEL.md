@@ -26,6 +26,7 @@ Sign in with `admin` (everything) or `courier007` (read-only, may change a statu
 
 | Decision | Choice | Why |
 |---|---|---|
+| Which API resources the panel covers | **Shipments**: full CRUD (list with filter and paging, details, create, edit, status change, delete). **Scans**: read view on the details page. **Token**: the sign-in. Not in the panel: the scan upload and the partner endpoint | These are all the endpoints of the v2 API. The API has no update or delete for scans; scans are created only by the courier app's offline batch upload (`POST .../scans`, a courier's own batch, safe to repeat), so an admin form for it would fake courier data. `GET /api/v2/partner/shipments/{id}` is for partner systems with an API key (a JWT is not accepted there) and shows less than the details page. |
 | Render mode | **Interactive Server, no prerendering**, set once on `Routes` | The JWT stays on the server, inside the circuit. It is never written into the page, so script in the browser (an XSS) cannot steal it, and the API needs no CORS because the browser never calls it. Without prerendering there is no first pass that does not know the user. |
 | Where the token lives | `AdminSession` (scoped = one per circuit) + an **encrypted** copy in the tab's `sessionStorage` (`ProtectedSessionStorage`, ASP.NET Core Data Protection) | F5 does not sign the user out, but the browser only ever holds ciphertext, and closing the tab forgets it. No cookie is issued, so there is no CSRF surface. |
 | How the token reaches the API | A new `HttpClient` per call from `IHttpClientFactory`, with the circuit's token in `Authorization` | A `DelegatingHandler` cannot be used: handlers live in their own DI scope and cannot see the circuit's session. The factory still pools the real handlers. |
@@ -56,12 +57,13 @@ ApexPost.Admin/
     ShipmentFormModel.cs          create/edit form and mapping of server field names
     LocalReturnUrl.cs             open-redirect-safe return URL
     FlashMessages.cs              "Shipment created" messages across a navigation
+    AdminSecurityHeaders.cs       CSP without "unsafe-*", nosniff, no framing (SEC-18)
   Components/
     App.razor, Routes.razor, _Imports.razor
     Layout/   MainLayout (protected), LoginLayout, NavMenu (user, role, end of session, sign out)
     Pages/    Login, Home (dashboard), NotFound, Shipments/{List, Details, Create, Edit}
     Shared/   ApiErrorAlert, ShipmentForm, ConfirmDialog, StatusBadge, AdminOnlyMark, RedirectToLogin, FlashMessageList
-ApexPost.Admin.Tests/             return URL, token reading, session expiry, error translation, field mapping
+ApexPost.Admin.Tests/             return URL, token reading, session expiry, error translation, field mapping, headers
 ```
 
 ## 4. Screens and the API calls behind them
@@ -95,7 +97,8 @@ expires (15 minutes). This is an accepted risk, kept small by the short lifetime
 
 `dotnet test ApexPost.Admin.Tests`: open-redirect protection, token reading (including garbage input), session end and safety margin,
 principal without the token, error translation for 400/401/403/404/409/429/502 and non-JSON bodies, server field name mapping,
-form-to-request mapping, success messages across a navigation (`FlashMessagesTests`). The API behaviour behind the screens is
+form-to-request mapping, success messages across a navigation (`FlashMessagesTests`), the protection headers and the strict
+Content Security Policy (`AdminSecurityHeadersTests`, SEC-18). The API behaviour behind the screens is
 covered by the existing API integration tests.
 
 **Found by the end-to-end run.** The first Playwright run (`scripts/admin-screenshots.ps1`, 2026-12-13) passed 18 of 21 steps;
