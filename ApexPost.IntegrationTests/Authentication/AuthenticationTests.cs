@@ -66,6 +66,25 @@ public class AuthenticationTests : IClassFixture<ApexFactory>
     }
 
     [Fact]
+    public async Task Every_cookie_of_the_login_page_and_the_login_is_secure_httponly_and_samesite_strict()
+    {
+        // Week 6, Burp B-15: the TempData cookie used to come without Secure and with SameSite=Lax.
+        var client = _factory.CreateBrowser();
+
+        var page = await client.GetAsync("/Account/Login");
+        var login = await client.LoginAsync(ApexFactory.ClerkEmail, ApexFactory.DemoPassword);
+
+        var cookies = page.Headers.GetValues("Set-Cookie").Concat(login.Headers.GetValues("Set-Cookie")).ToList();
+        Assert.Contains(cookies, cookie => cookie.StartsWith(".ApexPost.TempData=", StringComparison.Ordinal));
+        Assert.All(cookies, cookie =>
+        {
+            Assert.Contains("; secure", cookie, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("; httponly", cookie, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("; samesite=strict", cookie, StringComparison.OrdinalIgnoreCase);
+        });
+    }
+
+    [Fact]
     public async Task A_form_post_without_an_antiforgery_token_is_rejected()
     {
         var client = _factory.CreateBrowser();

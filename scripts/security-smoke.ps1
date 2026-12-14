@@ -213,7 +213,11 @@ if ($web.Status -eq 0) {
     $wnosniff = Get-Header $web 'X-Content-Type-Options'
     $wframe = Get-Header $web 'X-Frame-Options'
     $cookies = Get-Header $web 'Set-Cookie'
-    $cookieOk = ($cookies -eq '') -or ($cookies -like '*secure*' -and $cookies -like '*httponly*' -and $cookies -like '*samesite*')
+    # Every cookie on its own must carry all three flags (checking the joined text let a TempData cookie without Secure pass).
+    $cookieOk = $true
+    foreach ($cookie in ($cookies -split ' \| ' | Where-Object { $_ })) {
+        if ($cookie -notlike '*; secure*' -or $cookie -notlike '*; httponly*' -or $cookie -notlike '*; samesite=strict*') { $cookieOk = $false }
+    }
     Add-Result 'B-15' 'Web /Account/Login headers and cookies' 'CSP, nosniff, DENY; cookies Secure, HttpOnly, SameSite' "HTTP $($web.Status); CSP set: $($wcsp -ne ''); nosniff: '$wnosniff'; X-Frame-Options: '$wframe'; Set-Cookie: $cookies" (PassIf ($wcsp -ne '' -and $wnosniff -eq 'nosniff' -and $wframe -ne '' -and $cookieOk))
 }
 

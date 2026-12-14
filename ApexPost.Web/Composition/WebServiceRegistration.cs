@@ -34,6 +34,15 @@ public static class WebServiceRegistration
             options.Filters.Add<PerformanceFilter>(-900);
             options.Filters.Add<ValidationFilter>(-500);
             options.Filters.Add<DomainExceptionFilter>();
+        })
+        // Week 6 (Burp B-15): the TempData cookie (flash messages) came with the framework defaults, without Secure and with
+        // SameSite=Lax. Same hardening as the auth and antiforgery cookies.
+        .AddCookieTempDataProvider(options =>
+        {
+            options.Cookie.Name = ".ApexPost.TempData";
+            options.Cookie.HttpOnly = true;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+            options.Cookie.SameSite = SameSiteMode.Strict;
         });
 
         services.AddAntiforgery(options =>
