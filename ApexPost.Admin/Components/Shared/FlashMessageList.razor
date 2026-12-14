@@ -1,0 +1,29 @@
+@implements IDisposable
+@inject FlashMessages Flash
+@inject NavigationManager Navigation
+
+@foreach (var message in Flash.Current)
+{
+    <div class="alert @message.Css alert-dismissible" role="status">
+        @message.Text
+        <button type="button" class="btn-close" aria-label="Close" @onclick="() => Flash.Dismiss(message)"></button>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        Flash.Changed += OnChanged;
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => Flash.Navigated();
+
+    public void Dispose()
+    {
+        Flash.Changed -= OnChanged;
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+}

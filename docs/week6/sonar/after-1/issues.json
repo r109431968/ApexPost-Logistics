@@ -1,0 +1,2283 @@
+﻿[
+    {
+        "key":  "5f2d0898-62c7-4c5d-9eb4-0c6dd402c81c",
+        "rule":  "external_roslyn:CA1861",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Admin.Tests/ApiErrorTranslatorTests.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  30,
+        "hash":  "9e3835522c88fa59a0db78aa3b2d1456",
+        "textRange":  {
+                          "startLine":  30,
+                          "endLine":  30,
+                          "startOffset":  21,
+                          "endOffset":  63
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Prefer \u0027static readonly\u0027 fields over constant array arguments if the called method is called repeatedly and is not mutating the passed array",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "noreply@anthropic.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-12-12T14:57:22+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "TEST",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "9850eeeb-983b-4a9d-8bea-5ba44609a30f",
+        "rule":  "csharpsquid:S7039",
+        "severity":  "MAJOR",
+        "component":  "ApexPost-Logistics:ApexPost.Admin/Program.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  41,
+        "hash":  "c8fce9edd5ff725d3952cae84d655816",
+        "textRange":  {
+                          "startLine":  41,
+                          "endLine":  41,
+                          "startOffset":  4,
+                          "endOffset":  33
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Content Security Policies should be restrictive to mitigate the risk of content injection attacks.",
+        "effort":  "5min",
+        "debt":  "5min",
+        "author":  "noreply@anthropic.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-12-12T14:57:22+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "VULNERABILITY",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "COMPLETE",
+        "cleanCodeAttributeCategory":  "INTENTIONAL",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "SECURITY",
+                            "severity":  "MEDIUM"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "37fc5ada-a110-4405-b7be-5027affae064",
+        "rule":  "external_roslyn:CA1859",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Observability/Masking/SensitiveData.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  89,
+        "hash":  "24ddeee5f072cabaeed781e18f2758c6",
+        "textRange":  {
+                          "startLine":  89,
+                          "endLine":  89,
+                          "startOffset":  41,
+                          "endOffset":  54
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Change return type of method \u0027MaskStructure\u0027 from \u0027Serilog.Events.LogEventPropertyValue\u0027 to \u0027Serilog.Events.StructureValue\u0027 for improved performance",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "noreply@anthropic.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-12-12T14:44:46+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "2e6a85f5-74ff-473f-95f4-d9ff8e04a2b4",
+        "rule":  "external_roslyn:CA1859",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Observability/Masking/SensitiveData.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  103,
+        "hash":  "06673189fde42d21597f3973a3ca310b",
+        "textRange":  {
+                          "startLine":  103,
+                          "endLine":  103,
+                          "startOffset":  41,
+                          "endOffset":  53
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Change return type of method \u0027MaskSequence\u0027 from \u0027Serilog.Events.LogEventPropertyValue\u0027 to \u0027Serilog.Events.SequenceValue\u0027 for improved performance",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "noreply@anthropic.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-12-12T14:44:46+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "cf2d235d-3f3a-41c2-b23e-050bef073565",
+        "rule":  "external_roslyn:CA1859",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Observability/Masking/SensitiveData.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  117,
+        "hash":  "bc8d76e23bbae651987b6cd88037b2ba",
+        "textRange":  {
+                          "startLine":  117,
+                          "endLine":  117,
+                          "startOffset":  41,
+                          "endOffset":  55
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Change return type of method \u0027MaskDictionary\u0027 from \u0027Serilog.Events.LogEventPropertyValue\u0027 to \u0027Serilog.Events.DictionaryValue\u0027 for improved performance",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "noreply@anthropic.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-12-12T14:44:46+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "f01efe5c-42bf-4e71-89fb-293ccee68585",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  19,
+        "hash":  "11dad62b93f76090215b85d49555e1e8",
+        "textRange":  {
+                          "startLine":  19,
+                          "endLine":  19,
+                          "startOffset":  50,
+                          "endOffset":  66
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+                                                "textRange":  {
+                                                                  "startLine":  24,
+                                                                  "endLine":  24,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  15
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+                                                "textRange":  {
+                                                                  "startLine":  26,
+                                                                  "endLine":  26,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+                                                "textRange":  {
+                                                                  "startLine":  35,
+                                                                  "endLine":  35,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+                                                "textRange":  {
+                                                                  "startLine":  39,
+                                                                  "endLine":  39,
+                                                                  "startOffset":  20,
+                                                                  "endOffset":  21
+                                                              },
+                                                "msg":  "+4 (incl 3 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+                                                "textRange":  {
+                                                                  "startLine":  45,
+                                                                  "endLine":  45,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+                                                "textRange":  {
+                                                                  "startLine":  50,
+                                                                  "endLine":  50,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  16
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+                                                "textRange":  {
+                                                                  "startLine":  50,
+                                                                  "endLine":  50,
+                                                                  "startOffset":  39,
+                                                                  "endOffset":  41
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Core/Sync/ApiScanBatchUploader.cs",
+                                                "textRange":  {
+                                                                  "startLine":  55,
+                                                                  "endLine":  55,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  16
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this method to reduce its Cognitive Complexity from 14 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-11-09T22:36:22+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "f4cf9db5-bd28-45a2-9a05-079a50e42a6b",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  93,
+        "hash":  "9d50867c930ca04bbcd4c9549e426e1a",
+        "textRange":  {
+                          "startLine":  93,
+                          "endLine":  93,
+                          "startOffset":  38,
+                          "endOffset":  46
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  102,
+                                                                  "endLine":  102,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  15
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  113,
+                                                                  "endLine":  113,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  17
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  117,
+                                                                  "endLine":  117,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  17
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  127,
+                                                                  "endLine":  127,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  19
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  130,
+                                                                  "endLine":  130,
+                                                                  "startOffset":  16,
+                                                                  "endOffset":  22
+                                                              },
+                                                "msg":  "+3 (incl 2 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  133,
+                                                                  "endLine":  133,
+                                                                  "startOffset":  24,
+                                                                  "endOffset":  26
+                                                              },
+                                                "msg":  "+4 (incl 3 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  140,
+                                                                  "endLine":  140,
+                                                                  "startOffset":  24,
+                                                                  "endOffset":  26
+                                                              },
+                                                "msg":  "+4 (incl 3 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  155,
+                                                                  "endLine":  155,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/BatchSyncService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  161,
+                                                                  "endLine":  161,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this method to reduce its Cognitive Complexity from 22 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-11-09T22:36:22+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "79eed53e-e7bf-46fb-97ae-1bcd757a4785",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/OutboxService.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  27,
+        "hash":  "2b2cb2fe9523364950d09c2bfbe78bab",
+        "textRange":  {
+                          "startLine":  27,
+                          "endLine":  27,
+                          "startOffset":  36,
+                          "endOffset":  55
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/OutboxService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  33,
+                                                                  "endLine":  33,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  15
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/OutboxService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  42,
+                                                                  "endLine":  42,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  17
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/OutboxService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  46,
+                                                                  "endLine":  46,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  17
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/OutboxService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  50,
+                                                                  "endLine":  50,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  17
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/OutboxService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  55,
+                                                                  "endLine":  55,
+                                                                  "startOffset":  35,
+                                                                  "endOffset":  36
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/OutboxService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  56,
+                                                                  "endLine":  56,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/OutboxService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  61,
+                                                                  "endLine":  61,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline/Sync/OutboxService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  65,
+                                                                  "endLine":  65,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  16
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this method to reduce its Cognitive Complexity from 14 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-11-09T22:36:22+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "e61e27a5-89d7-4710-9001-7825161ca49a",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Application/Services/ParcelService.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  90,
+        "hash":  "e569ab7c30904d12e2499e80d96d8b61",
+        "textRange":  {
+                          "startLine":  90,
+                          "endLine":  90,
+                          "startOffset":  40,
+                          "endOffset":  56
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Services/ParcelService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  110,
+                                                                  "endLine":  110,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  15
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Services/ParcelService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  112,
+                                                                  "endLine":  112,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Services/ParcelService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  112,
+                                                                  "endLine":  112,
+                                                                  "startOffset":  52,
+                                                                  "endOffset":  54
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Services/ParcelService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  118,
+                                                                  "endLine":  118,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Services/ParcelService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  124,
+                                                                  "endLine":  124,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Services/ParcelService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  132,
+                                                                  "endLine":  132,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Services/ParcelService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  136,
+                                                                  "endLine":  136,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  10
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Services/ParcelService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  140,
+                                                                  "endLine":  140,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this method to reduce its Cognitive Complexity from 13 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-11-09T20:56:15+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "78000dda-9a3c-4217-ad0c-ddc4a1f04bd2",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Application/Reports/ReportService.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  140,
+        "hash":  "a547876e9c32601dc98bf57e11ec1bd9",
+        "textRange":  {
+                          "startLine":  140,
+                          "endLine":  140,
+                          "startOffset":  64,
+                          "endOffset":  75
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Reports/ReportService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  146,
+                                                                  "endLine":  146,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  15
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Reports/ReportService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  148,
+                                                                  "endLine":  148,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Reports/ReportService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  148,
+                                                                  "endLine":  148,
+                                                                  "startOffset":  63,
+                                                                  "endOffset":  65
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Reports/ReportService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  154,
+                                                                  "endLine":  154,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Reports/ReportService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  157,
+                                                                  "endLine":  157,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  19
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Application/Reports/ReportService.cs",
+                                                "textRange":  {
+                                                                  "startLine":  159,
+                                                                  "endLine":  159,
+                                                                  "startOffset":  16,
+                                                                  "endOffset":  18
+                                                              },
+                                                "msg":  "+3 (incl 2 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this method to reduce its Cognitive Complexity from 11 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-11-03T07:34:54+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "eac8ae74-4b30-4215-9f18-30fd351217e0",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+        "project":  "ApexPost-Logistics",
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  20,
+                                                                  "endLine":  20,
+                                                                  "startOffset":  0,
+                                                                  "endOffset":  5
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  34,
+                                                                  "endLine":  34,
+                                                                  "startOffset":  4,
+                                                                  "endOffset":  6
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  34,
+                                                                  "endLine":  34,
+                                                                  "startOffset":  23,
+                                                                  "endOffset":  25
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  41,
+                                                                  "endLine":  41,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  66,
+                                                                  "endLine":  66,
+                                                                  "startOffset":  4,
+                                                                  "endOffset":  9
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  66,
+                                                                  "endLine":  66,
+                                                                  "startOffset":  55,
+                                                                  "endOffset":  57
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  79,
+                                                                  "endLine":  79,
+                                                                  "startOffset":  4,
+                                                                  "endOffset":  6
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  79,
+                                                                  "endLine":  79,
+                                                                  "startOffset":  79,
+                                                                  "endOffset":  81
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  98,
+                                                                  "endLine":  98,
+                                                                  "startOffset":  4,
+                                                                  "endOffset":  11
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  112,
+                                                                  "endLine":  112,
+                                                                  "startOffset":  4,
+                                                                  "endOffset":  11
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  128,
+                                                                  "endLine":  128,
+                                                                  "startOffset":  44,
+                                                                  "endOffset":  45
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Courier.Offline.Harness/Program.cs",
+                                                "textRange":  {
+                                                                  "startLine":  136,
+                                                                  "endLine":  136,
+                                                                  "startOffset":  4,
+                                                                  "endOffset":  11
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this top-level file to reduce its Cognitive Complexity from 20 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-11-03T06:55:58+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "cd95bd76-e743-4605-a752-d493e17ff3db",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  273,
+        "hash":  "809bb25aff07324a08c431ce318e4840",
+        "textRange":  {
+                          "startLine":  273,
+                          "endLine":  273,
+                          "startOffset":  37,
+                          "endOffset":  54
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+                                                "textRange":  {
+                                                                  "startLine":  287,
+                                                                  "endLine":  287,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  11
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+                                                "textRange":  {
+                                                                  "startLine":  291,
+                                                                  "endLine":  291,
+                                                                  "startOffset":  71,
+                                                                  "endOffset":  73
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+                                                "textRange":  {
+                                                                  "startLine":  294,
+                                                                  "endLine":  294,
+                                                                  "startOffset":  65,
+                                                                  "endOffset":  67
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+                                                "textRange":  {
+                                                                  "startLine":  303,
+                                                                  "endLine":  303,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  18
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+                                                "textRange":  {
+                                                                  "startLine":  323,
+                                                                  "endLine":  323,
+                                                                  "startOffset":  20,
+                                                                  "endOffset":  26
+                                                              },
+                                                "msg":  "+3 (incl 2 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+                                                "textRange":  {
+                                                                  "startLine":  352,
+                                                                  "endLine":  352,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+                                                "textRange":  {
+                                                                  "startLine":  356,
+                                                                  "endLine":  356,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  16
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+                                                "textRange":  {
+                                                                  "startLine":  361,
+                                                                  "endLine":  361,
+                                                                  "startOffset":  16,
+                                                                  "endOffset":  18
+                                                              },
+                                                "msg":  "+3 (incl 2 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Infrastructure/Seeding/DemoDataSeeder.cs",
+                                                "textRange":  {
+                                                                  "startLine":  366,
+                                                                  "endLine":  366,
+                                                                  "startOffset":  16,
+                                                                  "endOffset":  20
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this method to reduce its Cognitive Complexity from 15 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "e87192f5-f4bb-4881-a5de-3a9a8ae5f6e3",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  111,
+        "hash":  "41ff928e9848a1118f79df2e6989216f",
+        "textRange":  {
+                          "startLine":  111,
+                          "endLine":  111,
+                          "startOffset":  16,
+                          "endOffset":  33
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+                                                "textRange":  {
+                                                                  "startLine":  113,
+                                                                  "endLine":  113,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  10
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+                                                "textRange":  {
+                                                                  "startLine":  118,
+                                                                  "endLine":  118,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+                                                "textRange":  {
+                                                                  "startLine":  120,
+                                                                  "endLine":  120,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  10
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+                                                "textRange":  {
+                                                                  "startLine":  131,
+                                                                  "endLine":  131,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  10
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+                                                "textRange":  {
+                                                                  "startLine":  131,
+                                                                  "endLine":  131,
+                                                                  "startOffset":  33,
+                                                                  "endOffset":  35
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+                                                "textRange":  {
+                                                                  "startLine":  142,
+                                                                  "endLine":  142,
+                                                                  "startOffset":  59,
+                                                                  "endOffset":  60
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+                                                "textRange":  {
+                                                                  "startLine":  146,
+                                                                  "endLine":  146,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  10
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+                                                "textRange":  {
+                                                                  "startLine":  149,
+                                                                  "endLine":  149,
+                                                                  "startOffset":  49,
+                                                                  "endOffset":  51
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Filters/ActionFilters.cs",
+                                                "textRange":  {
+                                                                  "startLine":  151,
+                                                                  "endLine":  151,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this method to reduce its Cognitive Complexity from 11 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "a2e08b3c-24bb-4157-b7af-6368bd2ebff1",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  10,
+        "hash":  "b66bd0f94815a77268bf464af4be69e4",
+        "textRange":  {
+                          "startLine":  10,
+                          "endLine":  10,
+                          "startOffset":  22,
+                          "endOffset":  33
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  16,
+                                                                  "endLine":  16,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  13
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  20,
+                                                                  "endLine":  20,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  23,
+                                                                  "endLine":  23,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  13
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  27,
+                                                                  "endLine":  27,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  29,
+                                                                  "endLine":  29,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  16
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  32,
+                                                                  "endLine":  32,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  39,
+                                                                  "endLine":  39,
+                                                                  "startOffset":  63,
+                                                                  "endOffset":  64
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/ExceptionHandlingMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  39,
+                                                                  "endLine":  39,
+                                                                  "startOffset":  53,
+                                                                  "endOffset":  55
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this method to reduce its Cognitive Complexity from 12 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "e4a71ae4-2ca1-4a83-bcad-07da49a3e03b",
+        "rule":  "csharpsquid:S3776",
+        "severity":  "CRITICAL",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  55,
+        "hash":  "6cb73f89f2624b36daebfa3eb2e5dfbc",
+        "textRange":  {
+                          "startLine":  55,
+                          "endLine":  55,
+                          "startOffset":  24,
+                          "endOffset":  33
+                      },
+        "flows":  [
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  57,
+                                                                  "endLine":  57,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  10
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  60,
+                                                                  "endLine":  60,
+                                                                  "startOffset":  8,
+                                                                  "endOffset":  15
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  62,
+                                                                  "endLine":  62,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  67,
+                                                                  "endLine":  67,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  14
+                                                              },
+                                                "msg":  "+2 (incl 1 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  69,
+                                                                  "endLine":  69,
+                                                                  "startOffset":  16,
+                                                                  "endOffset":  18
+                                                              },
+                                                "msg":  "+3 (incl 2 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  69,
+                                                                  "endLine":  69,
+                                                                  "startOffset":  62,
+                                                                  "endOffset":  64
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  72,
+                                                                  "endLine":  72,
+                                                                  "startOffset":  12,
+                                                                  "endOffset":  16
+                                                              },
+                                                "msg":  "+1",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  74,
+                                                                  "endLine":  74,
+                                                                  "startOffset":  16,
+                                                                  "endOffset":  18
+                                                              },
+                                                "msg":  "+3 (incl 2 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "locations":  [
+                                            {
+                                                "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/IpRestrictionMiddleware.cs",
+                                                "textRange":  {
+                                                                  "startLine":  76,
+                                                                  "endLine":  76,
+                                                                  "startOffset":  16,
+                                                                  "endOffset":  18
+                                                              },
+                                                "msg":  "+3 (incl 2 for nesting)",
+                                                "msgFormattings":  [
+
+                                                                   ]
+                                            }
+                                        ]
+                      }
+                  ],
+        "status":  "OPEN",
+        "message":  "Refactor this method to reduce its Cognitive Complexity from 17 to the 10 allowed.",
+        "effort":  "6min",
+        "debt":  "6min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+                     "brain-overload"
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "FOCUSED",
+        "cleanCodeAttributeCategory":  "ADAPTABLE",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "HIGH"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    },
+    {
+        "key":  "5c860b5f-3cbc-46b3-b8e8-8ff404fdca74",
+        "rule":  "external_roslyn:CA1873",
+        "severity":  "INFO",
+        "component":  "ApexPost-Logistics:ApexPost.Web/Middleware/RequestLoggingMiddleware.cs",
+        "project":  "ApexPost-Logistics",
+        "line":  31,
+        "hash":  "feacaf98d6de39332091b40d26fe5271",
+        "textRange":  {
+                          "startLine":  31,
+                          "endLine":  31,
+                          "startOffset":  16,
+                          "endOffset":  62
+                      },
+        "flows":  [
+
+                  ],
+        "status":  "OPEN",
+        "message":  "Evaluation of this argument may be expensive and unnecessary if logging is disabled (method invocation)",
+        "effort":  "0min",
+        "debt":  "0min",
+        "author":  "rahultiwari13021998@gmail.com",
+        "tags":  [
+
+                 ],
+        "creationDate":  "2026-10-26T13:47:16+0000",
+        "updateDate":  "2026-12-12T18:27:32+0000",
+        "type":  "CODE_SMELL",
+        "externalRuleEngine":  "roslyn",
+        "scope":  "MAIN",
+        "quickFixAvailable":  false,
+        "messageFormattings":  [
+
+                               ],
+        "codeVariants":  [
+
+                         ],
+        "cleanCodeAttribute":  "CONVENTIONAL",
+        "cleanCodeAttributeCategory":  "CONSISTENT",
+        "impacts":  [
+                        {
+                            "softwareQuality":  "MAINTAINABILITY",
+                            "severity":  "INFO"
+                        }
+                    ],
+        "issueStatus":  "OPEN",
+        "prioritizedRule":  false,
+        "fromSonarQubeUpdate":  false,
+        "internalTags":  [
+
+                         ],
+        "linkedTicketStatus":  "NOT_LINKED"
+    }
+]

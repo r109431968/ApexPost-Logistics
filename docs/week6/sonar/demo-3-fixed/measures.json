@@ -1,0 +1,170 @@
+﻿{
+    "component":  {
+                      "key":  "ApexPost-VulnDemo",
+                      "name":  "ApexPost-VulnDemo",
+                      "qualifier":  "TRK",
+                      "measures":  [
+                                       {
+                                           "metric":  "complexity",
+                                           "value":  "2622"
+                                       },
+                                       {
+                                           "metric":  "duplicated_lines_density",
+                                           "value":  "0.7",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "duplicated_lines",
+                                           "value":  "114",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "software_quality_security_issues",
+                                           "value":  "13",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "software_quality_maintainability_remediation_effort",
+                                           "value":  "60",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "software_quality_high_issues",
+                                           "value":  "12",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "sqale_index",
+                                           "value":  "60",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "sqale_rating",
+                                           "value":  "1.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "blocker_violations",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "bugs",
+                                           "value":  "2",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "lines_to_cover",
+                                           "value":  "4298"
+                                       },
+                                       {
+                                           "metric":  "major_violations",
+                                           "value":  "3",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "software_quality_reliability_issues",
+                                           "value":  "14",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "branch_coverage",
+                                           "value":  "64.0",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "ncloc",
+                                           "value":  "12461"
+                                       },
+                                       {
+                                           "metric":  "software_quality_blocker_issues",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "line_coverage",
+                                           "value":  "71.3",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "coverage",
+                                           "value":  "69.7",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "reliability_rating",
+                                           "value":  "3.0",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "code_smells",
+                                           "value":  "12",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "security_rating",
+                                           "value":  "3.0",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "violations",
+                                           "value":  "15",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "sqale_debt_ratio",
+                                           "value":  "0.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "software_quality_maintainability_debt_ratio",
+                                           "value":  "0.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "security_hotspots",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "security_review_rating",
+                                           "value":  "1.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "critical_violations",
+                                           "value":  "12",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "alert_status",
+                                           "value":  "OK"
+                                       },
+                                       {
+                                           "metric":  "uncovered_lines",
+                                           "value":  "1235",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "cognitive_complexity",
+                                           "value":  "806",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "duplicated_blocks",
+                                           "value":  "4",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "software_quality_maintainability_issues",
+                                           "value":  "12",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "vulnerabilities",
+                                           "value":  "1",
+                                           "bestValue":  false
+                                       }
+                                   ]
+                  }
+}

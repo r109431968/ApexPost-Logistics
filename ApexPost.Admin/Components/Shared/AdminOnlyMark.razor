@@ -1,0 +1,8 @@
+@inject AdminSession Session
+
+@* Couriers may open the panel read-only. Admin-only actions stay visible but are marked, and the API answers 403 if a courier
+   tries one, which the page then shows (the API, not the panel, is what enforces the role). *@
+@if (!Session.IsAdmin)
+{
+    <span class="badge text-bg-light border ms-1" title="Only an Admin may do this; the API will answer 403 for your role">Admin only</span>
+}

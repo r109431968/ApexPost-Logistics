@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Project 'ApexPost.Observability' has the following package references
+   [net10.0]: 
+   Top-level Package                                   Requested   Resolved
+   > OpenTelemetry.Exporter.OpenTelemetryProtocol      1.*         1.21.0  
+   > OpenTelemetry.Extensions.Hosting                  1.*         1.21.0  
+   > OpenTelemetry.Instrumentation.AspNetCore          1.*         1.21.0  
+   > OpenTelemetry.Instrumentation.Http                1.*         1.21.0  
+   > OpenTelemetry.Instrumentation.SqlClient           1.*-*       1.21.0  
+   > Serilog.AspNetCore                                9.*         9.0.0   
+   > Serilog.Sinks.OpenTelemetry                       4.*         4.3.1   
+

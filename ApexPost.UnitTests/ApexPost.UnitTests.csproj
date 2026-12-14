@@ -8,12 +8,17 @@
 		<PackageReference Include="Moq" Version="4.20.72" />
 		<PackageReference Include="xunit" Version="2.9.3" />
 		<PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+		<PackageReference Include="coverlet.collector" Version="6.0.4">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\ApexPost.Domain\ApexPost.Domain.csproj" />
 		<ProjectReference Include="..\ApexPost.Application\ApexPost.Application.csproj" />
 		<ProjectReference Include="..\ApexPost.Infrastructure\ApexPost.Infrastructure.csproj" />
 		<ProjectReference Include="..\ApexPost.Api\ApexPost.Api.csproj" />
+		<ProjectReference Include="..\ApexPost.Observability\ApexPost.Observability.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 		<Using Include="Xunit" />

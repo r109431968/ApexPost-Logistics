@@ -1,0 +1,42 @@
+@page "/shipments/new"
+@inject AdminApi Api
+@inject FlashMessages Flash
+@inject NavigationManager Navigation
+
+<PageTitle>New shipment - ApexPost Admin</PageTitle>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="shipments">Shipments</a></li>
+        <li class="breadcrumb-item active" aria-current="page">New</li>
+    </ol>
+</nav>
+
+<h1 class="h3 mb-3">New shipment<AdminOnlyMark /></h1>
+
+<ApiErrorAlert Error="_error" ShowFieldErrors="false" />
+
+<ShipmentForm Model="_model" IsNew="true" Busy="_busy" SubmitText="Create shipment" CancelHref="shipments"
+              ServerError="_error" OnSubmit="CreateAsync" />
+
+@code {
+    private readonly ShipmentFormModel _model = new();
+    private ApiError? _error;
+    private bool _busy;
+
+    private async Task CreateAsync(ShipmentFormModel model)
+    {
+        _busy = true;
+        var result = await Api.CreateShipmentAsync(model.ToCreateRequest(), CancellationToken.None);
+        _busy = false;
+
+        if (result.Value is not { } created)
+        {
+            _error = result.Error;   // 400 -> next to the fields, 409 -> tracking number already used, 403 -> not an Admin
+            return;
+        }
+
+        Flash.Success($"Shipment {created.TrackingNumber} was created.");
+        Navigation.NavigateTo($"shipments/{created.TrackingNumber}");
+    }
+}

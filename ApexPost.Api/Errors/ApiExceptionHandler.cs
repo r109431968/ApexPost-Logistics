@@ -33,9 +33,9 @@ public sealed class ApiExceptionHandler(
         };
 
         if (status == StatusCodes.Status500InternalServerError)
-            logger.LogError(exception, "Unhandled exception on {Method} {Path}", httpContext.Request.Method, httpContext.Request.Path);
+            logger.UnhandledException(exception, httpContext.Request.Method, httpContext.Request.Path.Value);
         else
-            logger.LogInformation("Handled {Status} on {Method} {Path}: {Message}", status, httpContext.Request.Method, httpContext.Request.Path, exception.Message);
+            logger.HandledException(status, httpContext.Request.Method, httpContext.Request.Path.Value, exception.Message);
 
         httpContext.Response.StatusCode = status;
 

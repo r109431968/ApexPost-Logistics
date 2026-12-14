@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Week 6 (A1): test coverage for SonarQube.
+  coverlet writes TestResults\<run id>\coverage.opencover.xml for every test project; SonarQube merges them.
+  Used by scripts\sonar-scan.ps1, which runs dotnet test with this file and the "XPlat Code Coverage" collector
+  (the exact command is in the script; an XML comment cannot contain a double dash).
+  Generated code (NSwag client, compiler-generated members) is not counted. EF migrations are excluded in the SonarQube settings.
+-->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>opencover</Format>
+          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
+          <SkipAutoProps>true</SkipAutoProps>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

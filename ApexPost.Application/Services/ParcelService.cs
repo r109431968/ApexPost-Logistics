@@ -1,16 +1,24 @@
+using System.Diagnostics;
 using ApexPost.Application.Abstractions;
+using ApexPost.Application.Diagnostics;
 using ApexPost.Application.Exceptions;
 using ApexPost.Application.Parcels;
 using ApexPost.Domain.Parcels;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace ApexPost.Application.Services;
 
 /// <summary>
 /// All parcel business rules live here, so the controllers stay thin and every version of the API behaves the same.
 /// One use case = one SaveChanges.
+/// The logger is optional so the unit tests can build the service without one; the API always injects it.
 /// </summary>
-public sealed class ParcelService(IParcelRepository parcels, IUnitOfWork unitOfWork, IClock clock) : IParcelService
+public sealed class ParcelService(
+    IParcelRepository parcels, IUnitOfWork unitOfWork, IClock clock, ILogger<ParcelService>? logger = null) : IParcelService
 {
+    private readonly ILogger _logger = logger ?? NullLogger<ParcelService>.Instance;
+
     // A phone clock can be a few minutes ahead of the server. Anything further in the future is rejected.
     private static readonly TimeSpan ClockSkew = TimeSpan.FromMinutes(5);
 
@@ -26,8 +34,10 @@ public sealed class ParcelService(IParcelRepository parcels, IUnitOfWork unitOfW
         if (await parcels.ExistsAsync(parcel.TrackingNumber, cancellationToken))
             throw new ParcelConflictException($"A shipment with tracking number '{parcel.TrackingNumber}' already exists.");
 
-        await parcels.AddAsync(Clean(parcel), clock.UtcNow, cancellationToken);
+        var clean = Clean(parcel);
+        await parcels.AddAsync(clean, clock.UtcNow, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        _logger.ShipmentCreated(clean.TrackingNumber, clean.RecipientName, clean.RecipientPhone, clean.RecipientCity);
 
         return await GetAsync(parcel.TrackingNumber, cancellationToken);
     }
@@ -82,6 +92,12 @@ public sealed class ParcelService(IParcelRepository parcels, IUnitOfWork unitOfW
     public async Task<ScanUploadResult> UploadScansAsync(
         string trackingNumber, string courierId, IReadOnlyList<ScanInput> scans, CancellationToken cancellationToken)
     {
+        // Custom span (Week 6, A5): one span for the whole use case, child of the HTTP request span, parent of the SQL spans.
+        using var activity = ApexPostTelemetry.ActivitySource.StartActivity("ApexPost.UploadScans");
+        activity?.SetTag("apexpost.tracking_number", trackingNumber);
+        activity?.SetTag("apexpost.courier_id", courierId);
+        activity?.SetTag("apexpost.scans.received", scans.Count);
+
         var parcel = await GetAsync(trackingNumber, cancellationToken);
         var now = clock.UtcNow;
 
@@ -93,6 +109,7 @@ public sealed class ParcelService(IParcelRepository parcels, IUnitOfWork unitOfW
         var duplicates = 0;
         var status = parcel.Status;
 
+        // Week 6 (A1, Sonar S3776): complexity 13 -> 7. The rejection rules and the saving moved into two small methods below.
         foreach (var scan in scans.OrderBy(scan => scan.ScannedAtUtc))
         {
             if (alreadyStored.Contains(scan.ScanId) || !seenInThisBatch.Add(scan.ScanId))
@@ -101,15 +118,9 @@ public sealed class ParcelService(IParcelRepository parcels, IUnitOfWork unitOfW
                 continue;
             }
 
-            if (scan.ScannedAtUtc > now + ClockSkew)
+            if (RejectionReason(scan, status, now) is { } reason)
             {
-                rejected.Add(new ScanRejection(scan.ScanId, "The scan time is in the future."));
-                continue;
-            }
-
-            if (ParcelTransitions.IsFinal(status))
-            {
-                rejected.Add(new ScanRejection(scan.ScanId, $"The shipment is already {status}, so no more scans are accepted."));
+                rejected.Add(new ScanRejection(scan.ScanId, reason));
                 continue;
             }
 
@@ -119,17 +130,57 @@ public sealed class ParcelService(IParcelRepository parcels, IUnitOfWork unitOfW
                 status = next;
         }
 
-        if (accepted.Count > 0)
-        {
-            await parcels.AddScansAsync(trackingNumber, courierId, accepted, now, cancellationToken);
+        await SaveAcceptedAsync(trackingNumber, courierId, accepted, parcel.Status, status, now, cancellationToken);
 
-            if (status != parcel.Status)
-                await parcels.SetStatusAsync(trackingNumber, parcel.Status, status, now, cancellationToken);
+        var result = new ScanUploadResult(accepted.Count, duplicates, rejected);
+        RecordUpload(activity, trackingNumber, courierId, scans.Count, result);
+        return result;
+    }
 
-            await unitOfWork.SaveChangesAsync(cancellationToken);
-        }
+    /// <summary>Why a scan that is not a duplicate is refused, or null when it is accepted.</summary>
+    private static string? RejectionReason(ScanInput scan, ParcelStatus status, DateTimeOffset now)
+    {
+        if (scan.ScannedAtUtc > now + ClockSkew)
+            return "The scan time is in the future.";
 
-        return new ScanUploadResult(accepted.Count, duplicates, rejected);
+        if (ParcelTransitions.IsFinal(status))
+            return $"The shipment is already {status}, so no more scans are accepted.";
+
+        return null;
+    }
+
+    /// <summary>One SaveChanges for the accepted scans and, when they moved the shipment on, its new status.</summary>
+    private async Task SaveAcceptedAsync(
+        string trackingNumber, string courierId, List<ScanInput> accepted, ParcelStatus before, ParcelStatus after,
+        DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        if (accepted.Count == 0)
+            return;
+
+        await parcels.AddScansAsync(trackingNumber, courierId, accepted, now, cancellationToken);
+
+        if (after != before)
+            await parcels.SetStatusAsync(trackingNumber, before, after, now, cancellationToken);
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>Span tags, the two custom metrics and one structured log line for a finished upload batch.</summary>
+    private void RecordUpload(Activity? activity, string trackingNumber, string courierId, int received, ScanUploadResult result)
+    {
+        activity?.SetTag("apexpost.scans.accepted", result.Accepted);
+        activity?.SetTag("apexpost.scans.duplicates", result.DuplicatesSkipped);
+        activity?.SetTag("apexpost.scans.rejected", result.Rejected.Count);
+
+        ApexPostTelemetry.ScansUploaded.Add(result.Accepted, new KeyValuePair<string, object?>("outcome", "accepted"));
+        ApexPostTelemetry.ScansUploaded.Add(result.DuplicatesSkipped, new KeyValuePair<string, object?>("outcome", "duplicate"));
+        ApexPostTelemetry.ScansUploaded.Add(result.Rejected.Count, new KeyValuePair<string, object?>("outcome", "rejected"));
+        ApexPostTelemetry.ScansPerBatch.Record(result.Accepted);
+
+        if (result.Rejected.Count > 0)
+            _logger.ScanBatchWithRejections(trackingNumber, courierId, received, result.Accepted, result.DuplicatesSkipped, result.Rejected.Count);
+        else
+            _logger.ScanBatchStored(trackingNumber, courierId, received, result.Accepted, result.DuplicatesSkipped, result.Rejected.Count);
     }
 
     private static NewParcel Clean(NewParcel parcel) => parcel with

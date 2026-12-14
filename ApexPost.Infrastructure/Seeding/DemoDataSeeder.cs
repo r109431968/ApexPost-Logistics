@@ -4,6 +4,7 @@ using ApexPost.Domain.Entities;
 using ApexPost.Domain.Enums;
 using ApexPost.Domain.Rules;
 using ApexPost.Domain.ValueObjects;
+using ApexPost.Infrastructure.Logging;
 using Microsoft.Extensions.Logging;
 
 namespace ApexPost.Infrastructure.Seeding;
@@ -163,9 +164,7 @@ public sealed class DemoDataSeeder(
         // One commit for everything. A seed that fails half way leaves nothing behind, so the next start runs it again.
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        logger.LogInformation(
-            "Seeded {Branches} branches, {Staff} staff, {Products} products, {Zones} zones, {Stock} stock rows and {Transactions} transactions.",
-            branchList.Count, staffList.Count, productList.Count, zoneList.Count, stock.Count, transactionList.Count);
+        logger.DemoDataSeeded(branchList.Count, staffList.Count, productList.Count, zoneList.Count, stock.Count, transactionList.Count);
 
         return true;
     }
@@ -251,7 +250,7 @@ public sealed class DemoDataSeeder(
         .ToList();
 
     private static Dictionary<string, StockItem> BuildStock(
-        IReadOnlyList<Branch> branchList, IReadOnlyList<Product> productList)
+        IReadOnlyList<Branch> branchList, List<Product> productList)
     {
         var result = new Dictionary<string, StockItem>(StringComparer.Ordinal);
         var branchNumber = 0;
@@ -301,80 +300,106 @@ public sealed class DemoDataSeeder(
 
             var transaction = CounterTransaction.Open(branch, counter, clerk, when);
 
-            switch (i)
-            {
-                case 7:
-                    AddRetail(transaction, branch, random, productList, stock, 1);
-                    AddMoneyOrder(transaction, 1200m, i);
-                    Verify(transaction, i, VerificationResult.Passed, when);
-                    break;
-                case 22:
-                    AddMoneyOrder(transaction, 1500m, i);
-                    Verify(transaction, i, VerificationResult.Passed, when);
-                    break;
-                case 31:
-                    AddMoneyOrder(transaction, 650m, i);
-                    Verify(transaction, i, VerificationResult.Passed, when);
-                    break;
-                case FailedVerificationIndex:
-                    AddMoneyOrder(transaction, 800m, i);
-                    Verify(transaction, i, VerificationResult.Failed, when);
-                    break;
-                default:
-                    switch (i % 6)
-                    {
-                        case 0:
-                            AddRetail(transaction, branch, random, productList, stock, 2 + i % 3);
-                            break;
-                        case 1:
-                            AddShipping(transaction, random, zoneList, ShipmentType.Parcel, level);
-                            break;
-                        case 2:
-                            AddRetail(transaction, branch, random, productList, stock, 2);
-                            AddShipping(transaction, random, zoneList, ShipmentType.Parcel, ServiceLevel.Express);
-                            break;
-                        case 3:
-                            AddMoneyOrder(transaction, 120m + i % 5 * 40m, i);
-                            break;
-                        case 4:
-                            AddRetail(transaction, branch, random, productList, stock, 1);
-                            AddMoneyOrder(transaction, 350m + i % 4 * 25m, i);
-                            Verify(transaction, i, VerificationResult.Passed, when);
-                            break;
-                        default:
-                            AddRetail(transaction, branch, random, productList, stock, 1);
-                            AddShipping(transaction, random, zoneList, ShipmentType.Letter, ServiceLevel.Registered);
-                            break;
-                    }
-
-                    break;
-            }
-
-            if (i == FailedVerificationIndex)
-            {
-                transaction.Void(manager, "Customer could not complete identity verification");
-            }
-            else if (i != OpenBasketIndex)
-            {
-                transaction.Pay((PaymentMethod)(1 + i % 3), threshold, tax.AsRule());
-                TakeStock(transaction, stock);
-
-                if (i % 11 == 4)
-                {
-                    transaction.Void(manager, VoidReasons[i % VoidReasons.Length]);
-                    Restock(transaction, stock);
-                }
-                else if (i % 13 == 6)
-                {
-                    transaction.Refund(manager, RefundReasons[i % RefundReasons.Length]);
-                    Restock(transaction, stock);
-                }
-            }
+            AddLines(transaction, i, when, level, new DemoContext(branch, random, productList, zoneList, stock));
+            Settle(transaction, i, manager, threshold, stock);
 
             result.Add(transaction);
         }
 
         return result;
+    }
+
+    // Week 6 (A1, Sonar S3776): BuildTransactions had a cognitive complexity of 15 (limit 10). The loop now only picks the
+    // branch, clerk and counter; WHAT is sold and HOW it ends are the two methods below. The demo data is exactly the same.
+
+    /// <summary>The lines of demo transaction number <paramref name="i"/>: four fixed money-order cases, otherwise a mix by i % 6.</summary>
+    private void AddLines(CounterTransaction transaction, int i, DateTimeOffset when, ServiceLevel level, DemoContext demo)
+    {
+        var (branch, random, productList, _, stock) = demo;
+        switch (i)
+        {
+            case 7:
+                AddRetail(transaction, branch, random, productList, stock, 1);
+                AddMoneyOrder(transaction, 1200m, i);
+                Verify(transaction, i, VerificationResult.Passed, when);
+                break;
+            case 22:
+                AddMoneyOrder(transaction, 1500m, i);
+                Verify(transaction, i, VerificationResult.Passed, when);
+                break;
+            case 31:
+                AddMoneyOrder(transaction, 650m, i);
+                Verify(transaction, i, VerificationResult.Passed, when);
+                break;
+            case FailedVerificationIndex:
+                AddMoneyOrder(transaction, 800m, i);
+                Verify(transaction, i, VerificationResult.Failed, when);
+                break;
+            default:
+                AddTypicalLines(transaction, i, when, level, demo);
+                break;
+        }
+    }
+
+    private void AddTypicalLines(CounterTransaction transaction, int i, DateTimeOffset when, ServiceLevel level, DemoContext demo)
+    {
+        var (branch, random, productList, zoneList, stock) = demo;
+        switch (i % 6)
+        {
+            case 0:
+                AddRetail(transaction, branch, random, productList, stock, 2 + i % 3);
+                break;
+            case 1:
+                AddShipping(transaction, random, zoneList, ShipmentType.Parcel, level);
+                break;
+            case 2:
+                AddRetail(transaction, branch, random, productList, stock, 2);
+                AddShipping(transaction, random, zoneList, ShipmentType.Parcel, ServiceLevel.Express);
+                break;
+            case 3:
+                AddMoneyOrder(transaction, 120m + i % 5 * 40m, i);
+                break;
+            case 4:
+                AddRetail(transaction, branch, random, productList, stock, 1);
+                AddMoneyOrder(transaction, 350m + i % 4 * 25m, i);
+                Verify(transaction, i, VerificationResult.Passed, when);
+                break;
+            default:
+                AddRetail(transaction, branch, random, productList, stock, 1);
+                AddShipping(transaction, random, zoneList, ShipmentType.Letter, ServiceLevel.Registered);
+                break;
+        }
+    }
+
+    /// <summary>What every demo line needs: the branch of the transaction, the seeded random source, the catalogues and the stock.</summary>
+    private sealed record DemoContext(
+        Branch Branch, Random Random, IReadOnlyList<Product> Products, IReadOnlyList<ShippingZone> Zones, Dictionary<string, StockItem> Stock);
+
+    /// <summary>How demo transaction number <paramref name="i"/> ends: voided, left open, or paid (and sometimes voided or refunded).</summary>
+    private void Settle(CounterTransaction transaction, int i, Staff manager, Money threshold, Dictionary<string, StockItem> stock)
+    {
+        if (i == FailedVerificationIndex)
+        {
+            transaction.Void(manager, "Customer could not complete identity verification");
+            return;
+        }
+
+        if (i == OpenBasketIndex)
+            return;
+
+        transaction.Pay((PaymentMethod)(1 + i % 3), threshold, tax.AsRule());
+        TakeStock(transaction, stock);
+
+        if (i % 11 == 4)
+        {
+            transaction.Void(manager, VoidReasons[i % VoidReasons.Length]);
+            Restock(transaction, stock);
+        }
+        else if (i % 13 == 6)
+        {
+            transaction.Refund(manager, RefundReasons[i % RefundReasons.Length]);
+            Restock(transaction, stock);
+        }
     }
 
     private static DateTimeOffset MomentFor(int i, DateOnly today, DateTimeOffset now)
@@ -460,7 +485,7 @@ public sealed class DemoDataSeeder(
 
     // Replaces a few stock rows with low numbers (one is zero) so the low-stock report has something to show.
     private static void ApplyLowStockDemo(
-        IReadOnlyList<Branch> branchList, IReadOnlyList<Product> productList, Dictionary<string, StockItem> stock)
+        IReadOnlyList<Branch> branchList, List<Product> productList, Dictionary<string, StockItem> stock)
     {
         var activeBranches = branchList.Where(branch => branch.IsActive).ToList();
 

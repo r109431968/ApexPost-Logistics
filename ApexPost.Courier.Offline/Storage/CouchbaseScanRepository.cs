@@ -126,12 +126,9 @@ public sealed class CouchbaseScanRepository : IScanRepository
         query.Parameters = new Parameters().SetString("syncStatus", nameof(SyncStatus.Pending));
 
         using var results = query.Execute();
-        foreach (var row in results)
-        {
-            return row.GetInt("total");
-        }
-
-        return 0;
+        // COUNT() always returns exactly one row (Sonar S1751: a loop that can only run once is really an "if").
+        var row = results.FirstOrDefault();
+        return row?.GetInt("total") ?? 0;
     }
 
     public IReadOnlyDictionary<ScanType, int> CountByScanType(string courierId)
@@ -176,7 +173,7 @@ public sealed class CouchbaseScanRepository : IScanRepository
         return query.Explain();
     }
 
-    private IReadOnlyList<ShipmentScan> RunScanQuery(string sql, Parameters? parameters = null)
+    private List<ShipmentScan> RunScanQuery(string sql, Parameters? parameters = null)
     {
         using var query = Collection.CreateQuery(sql);
         if (parameters is not null)

@@ -1,0 +1,67 @@
+/* ApexPost Admin: small additions on top of Bootstrap 5.3 (wwwroot/lib/bootstrap, MIT licence). */
+body {
+    background-color: #f5f6f8;
+}
+
+h1:focus {
+    outline: none;
+}
+
+.login-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 26rem;
+}
+
+.card a.card,
+a.card {
+    color: inherit;
+}
+
+a.card:hover {
+    border-color: var(--bs-primary);
+}
+
+/* QuickGrid's paginator sits under the table. */
+.paginator {
+    margin-bottom: 1rem;
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid #e50000;
+}
+
+.validation-message {
+    color: #b02a37;
+    font-size: 0.875rem;
+}
+
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}

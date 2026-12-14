@@ -1,0 +1,178 @@
+@page "/shipments/{TrackingNumber}"
+@inject AdminApi Api
+@inject FlashMessages Flash
+@inject NavigationManager Navigation
+
+<PageTitle>@TrackingNumber - ApexPost Admin</PageTitle>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="shipments">Shipments</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@TrackingNumber</li>
+    </ol>
+</nav>
+
+<ApiErrorAlert Error="_error" />
+
+@if (_loading)
+{
+    <p class="text-muted">Loading...</p>
+}
+else if (_shipment is not null)
+{
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <h1 class="h3 mb-0 me-2">@_shipment.TrackingNumber</h1>
+        <StatusBadge Status="_shipment.Status" />
+        <div class="ms-auto d-flex gap-2">
+            <a class="btn btn-outline-primary" href="@($"shipments/{_shipment.TrackingNumber}/edit")">Edit<AdminOnlyMark /></a>
+            <button type="button" class="btn btn-outline-danger" @onclick="() => _confirmDelete = true">Delete<AdminOnlyMark /></button>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Shipment</div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-5">Weight</dt><dd class="col-sm-7">@_shipment.WeightKg.ToString("0.0") kg</dd>
+                        <dt class="col-sm-5">Created (UTC)</dt><dd class="col-sm-7">@_shipment.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")</dd>
+                        <dt class="col-sm-5">Updated (UTC)</dt><dd class="col-sm-7">@_shipment.UpdatedAtUtc.ToString("yyyy-MM-dd HH:mm")</dd>
+                        <dt class="col-sm-5">Latest scan</dt>
+                        <dd class="col-sm-7">
+                            @if (_shipment.LatestScan is { } latest && !string.IsNullOrEmpty(latest.Location))
+                            {
+                                <span>@latest.ScanType at @latest.Location, @latest.ScannedAtUtc.ToString("yyyy-MM-dd HH:mm")</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">none yet</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Recipient</div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Name</dt><dd class="col-sm-8">@_shipment.Recipient?.Name</dd>
+                        <dt class="col-sm-4">Phone</dt><dd class="col-sm-8">@_shipment.Recipient?.Phone</dd>
+                        <dt class="col-sm-4">Address</dt><dd class="col-sm-8">@_shipment.Recipient?.Address</dd>
+                        <dt class="col-sm-4">City</dt><dd class="col-sm-8">@_shipment.Recipient?.City</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-body d-flex flex-wrap align-items-end gap-2">
+            <div>
+                <label class="form-label small mb-1" for="new-status">Change status</label>
+                <select id="new-status" class="form-select" @bind="_newStatus">
+                    @foreach (var status in Enum.GetValues<ParcelStatus>())
+                    {
+                        <option value="@status">@status</option>
+                    }
+                </select>
+            </div>
+            <button type="button" class="btn btn-outline-primary" disabled="@(_busy || _newStatus == _shipment.Status)" @onclick="ChangeStatusAsync">
+                Apply
+            </button>
+            <span class="form-text">The API decides which moves are allowed and answers 409 for an impossible one.</span>
+        </div>
+    </div>
+
+    <h2 class="h5 mt-4 mb-2">Scan history</h2>
+    <ApiErrorAlert Error="_scanError" />
+    @if (_scans is null && _scanError is null)
+    {
+        <p class="text-muted">Loading scans...</p>
+    }
+    else if (_scans is not null && !_scans.Any())
+    {
+        <p class="text-muted">No scans yet.</p>
+    }
+    else if (_scans is not null)
+    {
+        <div class="table-responsive">
+            <QuickGrid Items="_scans" Class="table table-sm table-striped align-middle">
+                <PropertyColumn Title="Scanned (UTC)" Property="@(scan => scan.ScannedAtUtc)" Format="yyyy-MM-dd HH:mm"
+                                Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
+                <PropertyColumn Title="Type" Property="@(scan => scan.ScanType)" Sortable="true" />
+                <PropertyColumn Title="Location" Property="@(scan => scan.Location)" Sortable="true" />
+                <PropertyColumn Title="Courier" Property="@(scan => scan.CourierId)" Sortable="true" />
+                <PropertyColumn Title="Notes" Property="@(scan => scan.Notes)" />
+                <PropertyColumn Title="Signed by" Property="@(scan => scan.RecipientSignatureName)" />
+            </QuickGrid>
+        </div>
+    }
+}
+
+<ConfirmDialog Visible="_confirmDelete" Title="Delete shipment" ConfirmText="Delete"
+               Message="@($"Delete {TrackingNumber}? Only a shipment in status Created can be deleted; the API answers 409 otherwise.")"
+               OnConfirm="DeleteAsync" OnCancel="() => _confirmDelete = false" />
+
+@code {
+    [Parameter] public string TrackingNumber { get; set; } = "";
+
+    private ShipmentResponseV2? _shipment;
+    private IQueryable<ScanResponseV2>? _scans;
+    private ApiError? _error;
+    private ApiError? _scanError;
+    private ParcelStatus _newStatus;
+    private bool _loading = true;
+    private bool _busy;
+    private bool _confirmDelete;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        var result = await Api.GetShipmentAsync(TrackingNumber, CancellationToken.None);
+        _loading = false;
+        _error = result.Error;   // 404 for an unknown tracking number
+        _shipment = result.Value;
+        if (_shipment is null)
+            return;
+
+        _newStatus = _shipment.Status;
+        var scans = await Api.ListScansAsync(TrackingNumber, CancellationToken.None);
+        _scanError = scans.Error;
+        _scans = scans.Value?.ToList().AsQueryable();
+    }
+
+    private async Task ChangeStatusAsync()
+    {
+        _busy = true;
+        var result = await Api.ChangeStatusAsync(TrackingNumber, _newStatus, CancellationToken.None);
+        _busy = false;
+
+        if (result.Value is not { } updated)
+        {
+            _error = result.Error;   // 409 for a move the rules do not allow (for example Delivered -> Created)
+            return;
+        }
+
+        _error = null;
+        _shipment = updated;
+        _newStatus = updated.Status;
+        Flash.SuccessHere($"Status changed to {updated.Status}.");   // stays on this page
+    }
+
+    private async Task DeleteAsync()
+    {
+        _confirmDelete = false;
+        var result = await Api.DeleteShipmentAsync(TrackingNumber, CancellationToken.None);
+        if (result.Error is not null)
+        {
+            _error = result.Error;   // 409 when it is no longer Created, 403 for a courier
+            return;
+        }
+
+        Flash.Success($"Shipment {TrackingNumber} was deleted.");
+        Navigation.NavigateTo("shipments");
+    }
+}

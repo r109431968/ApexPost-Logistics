@@ -1,4 +1,5 @@
 using ApexPost.Courier.Offline.Abstractions;
+using ApexPost.Courier.Offline.Domain;
 
 namespace ApexPost.Courier.Offline.Sync;
 
@@ -27,47 +28,62 @@ public sealed class OutboxService
     public async Task<OutboxResult> ProcessPendingAsync(CancellationToken cancellationToken = default)
     {
         var pending = _repository.ListPending();
+        var recorded = 0;
         var synced = 0;
-        var failed = 0;
 
+        // Week 6 (A1, Sonar S3776): complexity 14 -> 9. The try/catch around one upload moved to TryUploadAsync.
         foreach (var scan in pending)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            bool accepted;
-            try
-            {
-                accepted = await _uploader.UploadAsync(scan, cancellationToken).ConfigureAwait(false);
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (UploadUnavailableException)
+            var attempt = await TryUploadAsync(scan, cancellationToken).ConfigureAwait(false);
+            if (attempt == UploadAttempt.Unavailable)
             {
                 break;   // the network or the server is not there: the scan stays Pending and the next run tries again
             }
-            catch (Exception)
-            {
-                accepted = false;   // one bad upload must not stop the other scans
-            }
 
-            var updated = accepted ? scan.MarkSynced() : scan.MarkFailed();
-            if (!_repository.Update(updated))
+            var accepted = attempt == UploadAttempt.Accepted;
+            if (!_repository.Update(accepted ? scan.MarkSynced() : scan.MarkFailed()))
             {
                 continue;   // the scan was deleted while the upload was running
             }
 
+            recorded++;
             if (accepted)
             {
                 synced++;
             }
-            else
-            {
-                failed++;
-            }
         }
 
-        return new OutboxResult(pending.Count, synced, failed);
+        return new OutboxResult(pending.Count, synced, recorded - synced);
+    }
+
+    private enum UploadAttempt
+    {
+        Accepted,
+        Rejected,
+        Unavailable
+    }
+
+    private async Task<UploadAttempt> TryUploadAsync(ShipmentScan scan, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await _uploader.UploadAsync(scan, cancellationToken).ConfigureAwait(false)
+                ? UploadAttempt.Accepted
+                : UploadAttempt.Rejected;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (UploadUnavailableException)
+        {
+            return UploadAttempt.Unavailable;
+        }
+        catch (Exception)
+        {
+            return UploadAttempt.Rejected;   // one bad upload must not stop the other scans
+        }
     }
 }

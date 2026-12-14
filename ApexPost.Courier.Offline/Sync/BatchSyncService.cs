@@ -1,4 +1,5 @@
 using ApexPost.Courier.Offline.Abstractions;
+using ApexPost.Courier.Offline.Domain;
 
 namespace ApexPost.Courier.Offline.Sync;
 
@@ -90,81 +91,95 @@ public sealed class BatchSyncService
         return result;
     }
 
+    // Week 6 (A1, Sonar S3776): this method had a cognitive complexity of 22 (limit 10). It is now three small steps:
+    // upload one batch safely, apply the answers to the local store, decide whether the run goes on. Same behaviour, same tests.
     private async Task<SyncRunResult> RunAsync(CancellationToken cancellationToken)
     {
         var pending = _repository.ListPending();   // oldest first
-        var attempted = 0;
-        var synced = 0;
-        var batches = 0;
-        var rejections = new List<ScanOutcome>();
+        var tally = new RunTally();
         var stop = SyncStopReason.Finished;
 
         foreach (var batch in pending.Chunk(_batchSize))
         {
             cancellationToken.ThrowIfCancellationRequested();
-            batches++;
-            attempted += batch.Length;
+            tally.Batches++;
+            tally.Attempted += batch.Length;
 
-            IReadOnlyList<ScanOutcome> outcomes;
-            try
+            var outcomes = await UploadSafelyAsync(batch, cancellationToken).ConfigureAwait(false);
+            if (ApplyOutcomes(batch, outcomes, tally) is { } reason)
             {
-                outcomes = await _uploader.UploadBatchAsync(batch, cancellationToken).ConfigureAwait(false);
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                // The uploader should not throw. If it does, nothing is known about these scans, so they stay Pending.
-                outcomes = [.. batch.Select(scan => new ScanOutcome(scan.Id, ScanOutcomeKind.RetryLater, ex.Message))];
-            }
-
-            var byId = outcomes.GroupBy(outcome => outcome.ScanId).ToDictionary(group => group.Key, group => group.First());
-            var sawRetry = false;
-            var sawUnauthorized = false;
-
-            foreach (var scan in batch)
-            {
-                var outcome = byId.GetValueOrDefault(scan.Id) ?? new ScanOutcome(scan.Id, ScanOutcomeKind.RetryLater, "No answer for this scan.");
-                switch (outcome.Kind)
-                {
-                    case ScanOutcomeKind.Synced:
-                        if (_repository.Update(scan.MarkSynced()))
-                        {
-                            synced++;
-                        }
-
-                        break;
-                    case ScanOutcomeKind.Rejected:
-                        if (_repository.Update(scan.MarkFailed()))
-                        {
-                            rejections.Add(outcome);
-                        }
-
-                        break;
-                    case ScanOutcomeKind.Unauthorized:
-                        sawUnauthorized = true;
-                        break;
-                    default:
-                        sawRetry = true;
-                        break;
-                }
-            }
-
-            if (sawUnauthorized)
-            {
-                stop = SyncStopReason.SessionExpired;
-                break;
-            }
-
-            if (sawRetry)
-            {
-                stop = SyncStopReason.Offline;
+                stop = reason;
                 break;
             }
         }
 
-        return new SyncRunResult(attempted, synced, rejections.Count, _repository.CountPending(), batches, stop, rejections);
+        return new SyncRunResult(
+            tally.Attempted, tally.Synced, tally.Rejections.Count, _repository.CountPending(), tally.Batches, stop, tally.Rejections);
+    }
+
+    /// <summary>The uploader should not throw. If it does, nothing is known about these scans, so they stay Pending (RetryLater).</summary>
+    private async Task<IReadOnlyList<ScanOutcome>> UploadSafelyAsync(ShipmentScan[] batch, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await _uploader.UploadBatchAsync(batch, cancellationToken).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            return [.. batch.Select(scan => new ScanOutcome(scan.Id, ScanOutcomeKind.RetryLater, ex.Message))];
+        }
+    }
+
+    /// <summary>
+    /// Stores the server's answer for every scan of one batch. Returns why the run must stop after this batch, or null to go on.
+    /// Unauthorized wins over RetryLater: nothing else can work before the courier signs in again.
+    /// </summary>
+    private SyncStopReason? ApplyOutcomes(ShipmentScan[] batch, IReadOnlyList<ScanOutcome> outcomes, RunTally tally)
+    {
+        var byId = outcomes.GroupBy(outcome => outcome.ScanId).ToDictionary(group => group.Key, group => group.First());
+        var sawRetry = false;
+        var sawUnauthorized = false;
+
+        foreach (var scan in batch)
+        {
+            var outcome = byId.GetValueOrDefault(scan.Id) ?? new ScanOutcome(scan.Id, ScanOutcomeKind.RetryLater, "No answer for this scan.");
+            Record(scan, outcome, tally);
+            sawUnauthorized |= outcome.Kind == ScanOutcomeKind.Unauthorized;
+            sawRetry |= outcome.Kind is not (ScanOutcomeKind.Synced or ScanOutcomeKind.Rejected or ScanOutcomeKind.Unauthorized);
+        }
+
+        if (sawUnauthorized)
+            return SyncStopReason.SessionExpired;
+
+        return sawRetry ? SyncStopReason.Offline : null;
+    }
+
+    /// <summary>Synced and Rejected change the local scan; Unauthorized and RetryLater leave it Pending.</summary>
+    private void Record(ShipmentScan scan, ScanOutcome outcome, RunTally tally)
+    {
+        switch (outcome.Kind)
+        {
+            case ScanOutcomeKind.Synced when _repository.Update(scan.MarkSynced()):
+                tally.Synced++;
+                break;
+            case ScanOutcomeKind.Rejected when _repository.Update(scan.MarkFailed()):
+                tally.Rejections.Add(outcome);
+                break;
+            default:
+                break;   // Unauthorized, RetryLater, or the scan was deleted meanwhile: nothing to store
+        }
+    }
+
+    /// <summary>The counters of one sync run.</summary>
+    private sealed class RunTally
+    {
+        public int Attempted { get; set; }
+        public int Synced { get; set; }
+        public int Batches { get; set; }
+        public List<ScanOutcome> Rejections { get; } = [];
     }
 }

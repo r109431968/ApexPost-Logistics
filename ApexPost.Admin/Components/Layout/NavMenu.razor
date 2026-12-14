@@ -1,0 +1,30 @@
+@inject AdminAuthenticationStateProvider Authentication
+@inject AdminSession Session
+@inject NavigationManager Navigation
+
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+    <a class="navbar-brand fw-semibold" href="">ApexPost Admin</a>
+    <AuthorizeView>
+        <Authorized>
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><NavLink class="nav-link" href="" Match="NavLinkMatch.All">Dashboard</NavLink></li>
+                <li class="nav-item"><NavLink class="nav-link" href="shipments">Shipments</NavLink></li>
+            </ul>
+            <span class="navbar-text small me-3">
+                @context.User.Identity?.Name
+                <span class="badge @(Session.IsAdmin ? "text-bg-primary" : "text-bg-secondary") ms-1">@Session.Role</span>
+                <span class="ms-2 d-none d-md-inline">session ends @Session.ExpiresAtUtc.ToLocalTime().ToString("HH:mm")</span>
+            </span>
+            <button type="button" class="btn btn-outline-light btn-sm" @onclick="SignOutAsync">Sign out</button>
+        </Authorized>
+    </AuthorizeView>
+</nav>
+
+@code {
+    private async Task SignOutAsync()
+    {
+        // The API has no server-side session to end: the token simply stops being used and expires within 15 minutes.
+        await Authentication.SignOutAsync(SignOutReason.SignedOut);
+        Navigation.NavigateTo(LocalReturnUrl.LoginUrl("", "signedout"), replace: true);
+    }
+}

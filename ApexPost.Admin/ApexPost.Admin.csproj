@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!--
+    Week 6 Part B: the ApexPost Admin panel. Blazor Web App, Interactive Server, no prerendering.
+    Front end only: it talks to ApexPost.Api through the Week 4 typed client and never touches the database (see ADMIN-PANEL.md).
+  -->
+  <ItemGroup>
+    <!--
+      10.0.16, not 10.0.14: QuickGrid 10.0.14 brings Microsoft.Extensions.Validation 10.0.14, which has GHSA-rqwp-67g9-2w53
+      (High, DoS during validation; fixed in 10.0.16). The NuGet audit stopped the build of ApexPost.Admin.Tests on it
+      (SECURITY-FINDINGS.md SEC-01c).
+    -->
+    <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ApexPost.Client\ApexPost.Client.csproj" />
+    <ProjectReference Include="..\ApexPost.Observability\ApexPost.Observability.csproj" />
+  </ItemGroup>
+</Project>

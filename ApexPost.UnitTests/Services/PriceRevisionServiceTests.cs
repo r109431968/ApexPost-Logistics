@@ -10,6 +10,8 @@ namespace ApexPost.UnitTests.Services;
 
 public class PriceRevisionServiceTests
 {
+    private static readonly string[] StationerySkus = ["STA-0001", "STA-0002"];
+
     /// <summary>Records every price the service asks the database to write, in order.</summary>
     private sealed class RecordingWriter : IProductPriceWriter
     {
@@ -66,7 +68,7 @@ public class PriceRevisionServiceTests
 
         await service.ReviseCategoryAsync(ProductCategory.Stationery, -10m, default);
 
-        Assert.Equal(new[] { "STA-0001", "STA-0002" }, writer.Calls.Select(c => c.Sku.Value).ToArray());
+        Assert.Equal(StationerySkus, writer.Calls.Select(c => c.Sku.Value).ToArray());
     }
 
     [Fact]

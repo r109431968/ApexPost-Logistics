@@ -30,6 +30,10 @@ public sealed class ConnectionStatus : INotifyPropertyChanged
 
     public bool IsCircuitOpen => _circuitOpen;
 
+    // CA1822 suggests "static", but OfflineBanner.xaml binds {Binding BannerText} to this INSTANCE (XAML bindings cannot reach
+    // static members). Suppressed on purpose, see QUALITY-REPORT.md section 5.
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1822:Mark members as static",
+        Justification = "XAML binding target: must be an instance property.")]
     public string BannerText => BannerMessage;
 
     /// <summary>The last problem in words, for the Sync Status screen.</summary>

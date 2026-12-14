@@ -1,8 +1,13 @@
+using ApexPost.Observability;
 using ApexPost.Web.Composition;
 using ApexPost.Web.Middleware;
 
 // Program.cs is only the composition root and the pipeline. No business logic lives here.
 var builder = WebApplication.CreateBuilder(args);
+
+// Week 6 (A5): Serilog with masking + OpenTelemetry, same conventions as the API. The Week 2 correlation and request logging
+// middleware below stay: they already write structured lines, which now go through Serilog.
+builder.AddApexPostObservability("apexpost-web");
 
 // Catch lifetime mistakes (a scoped service captured by a singleton) when the app starts, not at 3 a.m.
 builder.Host.UseDefaultServiceProvider(options =>
@@ -47,7 +52,6 @@ app.UseAuthorization();                             // 16. may they do this? (po
 app.MapHealthChecks("/health").AllowAnonymous();
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.Run();
+await app.RunAsync();
 
-// Lets the integration tests start the real app with WebApplicationFactory<Program>.
-public partial class Program;
+// No "public partial class Program;" any more: since .NET 10 the generated Program class is public (analyzer ASP0027).

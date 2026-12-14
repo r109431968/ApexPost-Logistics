@@ -1,0 +1,21 @@
+@inherits LayoutComponentBase
+
+@* Every page with this layout is protected: without a valid session the user is sent to /login (and back afterwards).
+   The real security boundary is the API, which checks the token and the role on every call. *@
+<div class="admin-shell">
+    <NavMenu />
+    <main class="admin-main container-xl">
+        <AuthorizeView>
+            <Authorized>
+                <FlashMessageList />
+                @Body
+            </Authorized>
+            <NotAuthorized>
+                <RedirectToLogin />
+            </NotAuthorized>
+            <Authorizing>
+                <p class="text-muted">Checking your session...</p>
+            </Authorizing>
+        </AuthorizeView>
+    </main>
+</div>

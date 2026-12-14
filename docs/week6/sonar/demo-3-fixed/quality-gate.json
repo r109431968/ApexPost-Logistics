@@ -1,0 +1,49 @@
+﻿{
+    "projectStatus":  {
+                          "status":  "OK",
+                          "conditions":  [
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_coverage",
+                                                 "comparator":  "LT",
+                                                 "errorThreshold":  "70",
+                                                 "actualValue":  "25.0"
+                                             },
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_duplicated_lines_density",
+                                                 "comparator":  "GT",
+                                                 "errorThreshold":  "3",
+                                                 "actualValue":  "0.0"
+                                             },
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_software_quality_blocker_issues",
+                                                 "comparator":  "GT",
+                                                 "errorThreshold":  "0",
+                                                 "actualValue":  "0"
+                                             },
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_software_quality_high_issues",
+                                                 "comparator":  "GT",
+                                                 "errorThreshold":  "0",
+                                                 "actualValue":  "0"
+                                             },
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_software_quality_maintainability_rating",
+                                                 "comparator":  "GT",
+                                                 "errorThreshold":  "1",
+                                                 "actualValue":  "1"
+                                             }
+                                         ],
+                          "ignoredConditions":  true,
+                          "period":  {
+                                         "mode":  "PREVIOUS_VERSION",
+                                         "date":  "2026-12-13T16:17:54+0000",
+                                         "parameter":  "demo-2-vulnerable"
+                                     },
+                          "caycStatus":  "non-compliant"
+                      }
+}

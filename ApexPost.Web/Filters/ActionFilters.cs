@@ -108,16 +108,13 @@ public sealed class AuditActionFilter(
 /// </summary>
 public sealed class ValidationFilter : IActionFilter
 {
+    // Week 6 (A1, Sonar S3776): complexity 11 -> 3. Each of the three answers is its own small method; the order is the same.
     public void OnActionExecuting(ActionExecutingContext context)
     {
         if (context.ModelState.IsValid)
             return;
 
-        var request = context.HttpContext.Request;
-        var wantsJson = request.Path.StartsWithSegments("/integration")
-            || request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
-
-        if (wantsJson)
+        if (WantsJson(context.HttpContext.Request))
         {
             context.Result = new BadRequestObjectResult(new ValidationProblemDetails(context.ModelState)
             {
@@ -127,35 +124,48 @@ public sealed class ValidationFilter : IActionFilter
             return;
         }
 
+        // The helpers return their concrete result types (CA1859), so the answer is collected in one IActionResult first.
+        IActionResult? formAnswer = RedirectWithMessage(context);
+        formAnswer ??= RedisplayForm(context);
+        context.Result = formAnswer ?? new BadRequestObjectResult(new ValidationProblemDetails(context.ModelState));
+    }
+
+    private static bool WantsJson(HttpRequest request) =>
+        request.Path.StartsWithSegments("/integration")
+        || request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Forms marked [OnInvalidModel]: the messages go to TempData and the browser is sent to the named action.</summary>
+    private static RedirectToActionResult? RedirectWithMessage(ActionExecutingContext context)
+    {
         var redirect = context.ActionDescriptor.EndpointMetadata.OfType<OnInvalidModelAttribute>().FirstOrDefault();
-        if (redirect is not null && context.Controller is Controller redirecting)
-        {
-            var messages = context.ModelState.Values
-                .SelectMany(entry => entry.Errors)
-                .Select(error => error.ErrorMessage)
-                .Where(message => !string.IsNullOrWhiteSpace(message));
+        if (redirect is null || context.Controller is not Controller redirecting)
+            return null;
 
-            redirecting.TempData["Error"] = string.Join(" ", messages);
-            context.Result = new RedirectToActionResult(
-                redirect.Action,
-                redirect.Controller,
-                context.RouteData.Values.ContainsKey("id") ? new { id = context.RouteData.Values["id"] } : null);
-            return;
-        }
+        var messages = context.ModelState.Values
+            .SelectMany(entry => entry.Errors)
+            .Select(error => error.ErrorMessage)
+            .Where(message => !string.IsNullOrWhiteSpace(message));
 
-        if (context.Controller is Controller controller)
-        {
-            var model = context.ActionArguments.Values.FirstOrDefault(
-                argument => argument is not null && !argument.GetType().IsPrimitive && argument is not string);
+        redirecting.TempData["Error"] = string.Join(" ", messages);
+        return new RedirectToActionResult(
+            redirect.Action,
+            redirect.Controller,
+            context.RouteData.Values.ContainsKey("id") ? new { id = context.RouteData.Values["id"] } : null);
+    }
 
-            if (model is not null)
-                controller.ViewData.Model = model;
+    /// <summary>Every other MVC form: the same view again, with the posted model and its validation messages.</summary>
+    private static ViewResult? RedisplayForm(ActionExecutingContext context)
+    {
+        if (context.Controller is not Controller controller)
+            return null;
 
-            context.Result = new ViewResult { ViewData = controller.ViewData, TempData = controller.TempData };
-            return;
-        }
+        var model = context.ActionArguments.Values.FirstOrDefault(
+            argument => argument is not null && !argument.GetType().IsPrimitive && argument is not string);
 
-        context.Result = new BadRequestObjectResult(new ValidationProblemDetails(context.ModelState));
+        if (model is not null)
+            controller.ViewData.Model = model;
+
+        return new ViewResult { ViewData = controller.ViewData, TempData = controller.TempData };
     }
 
     public void OnActionExecuted(ActionExecutedContext context)
@@ -196,7 +206,7 @@ public sealed class DomainExceptionFilter(ILogger<DomainExceptionFilter> logger)
         if (!ProblemMapping.TryMap(context.Exception, out var status, out var title, out var message))
             return;
 
-        logger.LogInformation("Business error {Status}: {Message}", status, message);
+        logger.BusinessError(status, message);
 
         var request = context.HttpContext.Request;
         // A client that asks for JSON (or calls /integration) always gets Problem Details with the real status (400, 404, 409...).

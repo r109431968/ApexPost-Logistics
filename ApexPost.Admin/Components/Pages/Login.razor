@@ -1,0 +1,102 @@
+@page "/login"
+@layout LoginLayout
+@inject AdminApi Api
+@inject AdminAuthenticationStateProvider Authentication
+@inject TimeProvider Time
+@inject NavigationManager Navigation
+
+<PageTitle>Sign in - ApexPost Admin</PageTitle>
+
+<div class="card shadow-sm login-card">
+    <div class="card-body p-4">
+        <h1 class="h4 mb-1">ApexPost Admin</h1>
+        <p class="text-muted mb-4">Sign in with your ApexPost API account.</p>
+
+        @if (Reason == "expired")
+        {
+            <div class="alert alert-warning" role="status">Your session has expired. Please sign in again.</div>
+        }
+        else if (Reason == "signedout")
+        {
+            <div class="alert alert-info" role="status">You have signed out.</div>
+        }
+
+        <ApiErrorAlert Error="_error" Heading="@(_error?.Status == 401 ? "Sign-in failed" : null)" />
+
+        <EditForm Model="_model" OnValidSubmit="SignInAsync">
+            <DataAnnotationsValidator />
+            <div class="mb-3">
+                <label for="username" class="form-label">User name</label>
+                <InputText id="username" class="form-control" @bind-Value="_model.UserName" autocomplete="username" />
+                <ValidationMessage For="() => _model.UserName" />
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <InputText id="password" type="password" class="form-control" @bind-Value="_model.Password" autocomplete="current-password" />
+                <ValidationMessage For="() => _model.Password" />
+            </div>
+            <button type="submit" class="btn btn-primary w-100" disabled="@_busy">@(_busy ? "Signing in..." : "Sign in")</button>
+        </EditForm>
+
+        <p class="text-muted small mt-4 mb-0">
+            Fictional accounts: <code>admin</code> (everything) and <code>courier007</code> (read-only, may change a status).
+            The password is the demo password from <code>scripts/set-dev-secrets.ps1</code>.
+        </p>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public string? ReturnUrl { get; set; }
+    [SupplyParameterFromQuery] public string? Reason { get; set; }
+
+    private readonly LoginModel _model = new();
+    private ApiError? _error;
+    private bool _busy;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Already signed in (for example the user pressed F5 on /login): go straight on.
+        var state = await Authentication.GetAuthenticationStateAsync();
+        if (state.User.Identity?.IsAuthenticated == true)
+            Navigation.NavigateTo(LocalReturnUrl.Sanitize(ReturnUrl), replace: true);
+    }
+
+    private async Task SignInAsync()
+    {
+        _busy = true;
+        _error = null;
+        try
+        {
+            var result = await Api.SignInAsync(_model.UserName.Trim(), _model.Password, CancellationToken.None);
+            if (result.Value is not { } token)
+            {
+                _error = result.Error;
+                return;
+            }
+
+            var session = AdminSession.FromToken(token.AccessToken, token.ExpiresInSeconds, Time.GetUtcNow());
+            if (session is null)
+            {
+                _error = ApiError.Unreachable("The API returned a token this panel cannot read.");
+                return;
+            }
+
+            await Authentication.SignInAsync(session);
+            Navigation.NavigateTo(LocalReturnUrl.Sanitize(ReturnUrl), replace: true);
+        }
+        finally
+        {
+            _model.Password = "";   // never keep the password in memory longer than the sign-in
+            _busy = false;
+        }
+    }
+
+    private sealed class LoginModel
+    {
+        [Required(ErrorMessage = "Enter your user name.")]
+        public string UserName { get; set; } = "";
+
+        [Required(ErrorMessage = "Enter your password.")]
+        public string Password { get; set; } = "";
+    }
+}

@@ -34,6 +34,15 @@ public static class WebServiceRegistration
             options.Filters.Add<PerformanceFilter>(-900);
             options.Filters.Add<ValidationFilter>(-500);
             options.Filters.Add<DomainExceptionFilter>();
+        })
+        // Week 6 (Burp B-15): the TempData cookie (flash messages) came with the framework defaults, without Secure and with
+        // SameSite=Lax. Same hardening as the auth and antiforgery cookies.
+        .AddCookieTempDataProvider(options =>
+        {
+            options.Cookie.Name = ".ApexPost.TempData";
+            options.Cookie.HttpOnly = true;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+            options.Cookie.SameSite = SameSiteMode.Strict;
         });
 
         services.AddAntiforgery(options =>
@@ -59,23 +68,20 @@ public static class WebServiceRegistration
             });
 
         services.AddSingleton<IAuthorizationHandler, SameBranchHandler>();
-        services.AddAuthorization(options =>
-        {
-            options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build();
-
-            options.AddPolicy(AuthPolicies.BranchManagerOnly, policy =>
-                policy.RequireRole(nameof(StaffRole.BranchManager)));
-            options.AddPolicy(AuthPolicies.CanTransact, policy =>
-                policy.RequireRole(nameof(StaffRole.CounterClerk), nameof(StaffRole.BranchManager)));
-            options.AddPolicy(AuthPolicies.CanViewReports, policy =>
-                policy.RequireRole(nameof(StaffRole.BranchManager), nameof(StaffRole.Auditor), nameof(StaffRole.Administrator)));
-            options.AddPolicy(AuthPolicies.AdministratorOnly, policy =>
-                policy.RequireRole(nameof(StaffRole.Administrator)));
-            options.AddPolicy(AuthPolicies.AuditViewers, policy =>
-                policy.RequireRole(nameof(StaffRole.Auditor), nameof(StaffRole.Administrator)));
-            options.AddPolicy(AuthPolicies.SameBranchOnly, policy =>
+        services.AddAuthorizationBuilder()
+            .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
+            .AddPolicy(AuthPolicies.BranchManagerOnly, policy =>
+                policy.RequireRole(nameof(StaffRole.BranchManager)))
+            .AddPolicy(AuthPolicies.CanTransact, policy =>
+                policy.RequireRole(nameof(StaffRole.CounterClerk), nameof(StaffRole.BranchManager)))
+            .AddPolicy(AuthPolicies.CanViewReports, policy =>
+                policy.RequireRole(nameof(StaffRole.BranchManager), nameof(StaffRole.Auditor), nameof(StaffRole.Administrator)))
+            .AddPolicy(AuthPolicies.AdministratorOnly, policy =>
+                policy.RequireRole(nameof(StaffRole.Administrator)))
+            .AddPolicy(AuthPolicies.AuditViewers, policy =>
+                policy.RequireRole(nameof(StaffRole.Auditor), nameof(StaffRole.Administrator)))
+            .AddPolicy(AuthPolicies.SameBranchOnly, policy =>
                 policy.RequireAuthenticatedUser().AddRequirements(new SameBranchRequirement()));
-        });
 
         services.AddRateLimiter(options =>
         {

@@ -10,3 +10,16 @@ ApexPost.Web/data/
 secrets.json
 publish/
 *.zip
+# Week 6: scanner output, memory dumps, local log files and .env files never go into the repository.
+.sonarqube/
+.scannerwork/
+*.dmp
+logs/
+*.log
+.env
+.env.*
+
+# Week 6: Playwright screenshot helper (npm install creates these)
+scripts/admin-screenshots/node_modules/
+scripts/admin-screenshots/package-lock.json
+scripts/admin-screenshots/failed/

@@ -141,28 +141,29 @@ public class ReportService(
         BranchCode branch, DateOnly day, CancellationToken cancellationToken)
     {
         var todays = await transactionRepo.ListAsync(TransactionSpecs.CreatedOnDay(branch, day), cancellationToken);
-        var alerts = new List<DashboardAlert>();
+        return todays.SelectMany(AlertsFor).ToList();
+    }
 
-        foreach (var transaction in todays)
+    // Week 6 (A1, Sonar S3776): complexity 11 -> 4. The alerts of ONE transaction, in the same order as before
+    // (a void/refund first, then its high-value money orders).
+    private IEnumerable<DashboardAlert> AlertsFor(CounterTransaction transaction)
+    {
+        if (transaction.Status is TransactionStatus.Voided or TransactionStatus.Refunded)
         {
-            if (transaction.Status is TransactionStatus.Voided or TransactionStatus.Refunded)
-            {
-                alerts.Add(new DashboardAlert(
-                    "VoidOrRefund", $"{transaction.Status}: {transaction.ReversalReason}", transaction.Id));
-            }
-
-            if (transaction.Status != TransactionStatus.Paid)
-                continue;
-
-            foreach (var order in transaction.Lines.OfType<MoneyOrderLineItem>())
-            {
-                if (order.Amount.Amount >= moneyOrderSettings.HighValueAlertThreshold)
-                    alerts.Add(new DashboardAlert(
-                        "HighValueMoneyOrder", $"Money order of {order.Amount}", transaction.Id));
-            }
+            yield return new DashboardAlert(
+                "VoidOrRefund", $"{transaction.Status}: {transaction.ReversalReason}", transaction.Id);
         }
 
-        return alerts;
+        if (transaction.Status != TransactionStatus.Paid)
+            yield break;
+
+        var highValueOrders = transaction.Lines.OfType<MoneyOrderLineItem>()
+            .Where(order => order.Amount.Amount >= moneyOrderSettings.HighValueAlertThreshold);
+        foreach (var order in highValueOrders)
+        {
+            yield return new DashboardAlert(
+                "HighValueMoneyOrder", $"Money order of {order.Amount}", transaction.Id);
+        }
     }
 
     private static BranchMoneyOrderSummary BuildSummary(
