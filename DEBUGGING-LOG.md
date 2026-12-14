@@ -26,20 +26,25 @@ appeared only when a shipment had scans of **another** courier.
 claim. If that is right, a breakpoint that stops only when *the scan's courier differs from the caller's courier* will hit on the
 Week 5 code and never on the fixed code.
 
-**Tools.** Visual Studio 2022 debugger: a breakpoint on a lambda, a **conditional expression**, then the same breakpoint as a
-**tracepoint** (an Output-window message that does not stop the program).
+**Tools.** Visual Studio debugger: a breakpoint on a lambda, a **conditional expression**, then the same breakpoint as a
+**tracepoint** (an Output-window message that does not stop the program). The calls were sent from PowerShell with
+`Invoke-RestMethod` as courier008, so they are easy to repeat. Run on the lab VM on 2026-12-14 (17:40-22:28).
 
-**Steps.**
+**Steps (as run).**
 
 1. `git checkout week6-baseline`, open `ApexPost.slnx`, start-up project `ApexPost.Api`, profile `https`.
-2. `ApexPost.Api/Controllers/V2/ScansV2Controller.cs`, action `List` (last line of the file):
+2. `ApexPost.Api/Controllers/V2/ScansV2Controller.cs`, action `List` (line 61):
    `Ok((await parcels.ScansAsync(trackingNumber, cancellationToken)).Select(scan => scan.ToResponseV2()).ToList());`
-   Put the cursor on `scan.ToResponseV2()` **inside** the lambda and press F9: only the lambda is highlighted, so the breakpoint
-   is checked once per scan.
-3. Right-click the breakpoint > **Conditions** > Conditional Expression, *Is true*:
-   `User.IsInRole("Courier") && scan.CourierId != User.FindFirst("courierId").Value`
-   (the role check comes first, so an admin's call - no `courierId` claim - never evaluates `.Value` on null).
-4. F5, then call the list as courier008 in a PowerShell window:
+   Cursor inside `ToResponseV2`, F9: only `scan.ToResponseV2()` is highlighted (location *Line 61, Character 89*), so the
+   breakpoint is checked once per scan. With the cursor at the start of the line, F9 put it on the whole statement
+   (*Character 9*), where `scan` does not exist.
+3. Right-click the breakpoint > **Conditions** > Conditional Expression, *Is true*: `scan.CourierId != "courier-008"`, and the call
+   is made **as courier008**: the program stops only when a scan of **another** courier is about to be returned.
+   *First try, which did not work:* `User.IsInRole("Courier") && scan.CourierId != User.FindFirst("courierId").Value`. The
+   breakpoint is in the lambda's frame (the Call Stack shows `ScansV2Controller.List.AnonymousMethod__3_0`). The lambda captures
+   nothing, so the compiler makes it a method of a cached helper class, not of the controller, and the controller's `User` is not
+   in scope there. A condition can only use what the stopped frame can see.
+4. F5, then as courier008 in PowerShell:
 
    ```powershell
    $pw = ((dotnet user-secrets list --project ApexPost.Api) | Select-String 'Auth:DemoPassword = (.+)').Matches[0].Groups[1].Value
@@ -49,17 +54,25 @@ Week 5 code and never on the fixed code.
        Format-Table scanId, courierId, location
    ```
 
-   The debugger stops. Locals/Watch: `scan.CourierId` = `courier-007`, `User.Identity.Name` = `courier008`.
-   Screenshot **`a4-1-conditional-breakpoint.png`** (the Conditions box and the Locals window).
-5. Turn it into a **tracepoint**: Conditions stay, tick **Actions** > "Show a message in the Output window":
-   `IDOR? scan {scan.ScanId} of {scan.CourierId} returned to {User.Identity.Name}` and keep **Continue code execution** ticked.
-   Call the list again: no stop, one Output line per foreign scan. Screenshot **`a4-1-tracepoint-output.png`**.
-6. `git checkout week6-security-admin`, same tracepoint (the line is now
-   `.Where(scan => User.MayReadScansOf(scan.CourierId)).Select(...)`, put it on `scan.ToResponseV2()` again), same call:
-   **no** Output line, the response holds only courier008's own scans. Screenshot **`a4-1-after-no-hit.png`**.
+   The debugger stops on the first scan. Locals: `scan.CourierId = "courier-007"`, `Location = "Northvale depot"`,
+   `Notes = "Picked up at the counter"`; the Breakpoints window shows the condition.
+   Screenshots **`a4-1-conditional-breakpoint.png`**, **`a4-1-breakpoint-condition.png`**.
+5. Turned into a **tracepoint**: the condition stays, **Actions** > "Show a message in the Output Window":
+   `IDOR? scan {scan.ScanId} of {scan.CourierId} returned to courier008`, **Continue code execution** ticked.
+   *Mistake on the way:* the message was first pasted into the **condition** box. On the next call Visual Studio stopped with
+   "The condition for a breakpoint failed to execute ... error CS1003: Syntax error, ':' expected": a condition that cannot be
+   evaluated is reported and stops the program, it is never skipped silently. Moved to the Actions box, it worked.
+6. `git checkout week6-security-admin`, all breakpoints deleted, the same tracepoint on the fixed code (line 64,
+   `.Select(scan => scan.ToResponseV2())`, which now comes after `.Where(scan => User.MayReadScansOf(scan.CourierId))`),
+   the same call as courier008. Screenshots **`a4-1-after-no-hit.png`**, **`a4-1-after-courier008-empty.png`**.
 
-**Evidence.** Before: **(to fill: number of tracepoint lines / foreign scans returned)**; after: 0. The PowerShell table of each
-call is in the screenshots.
+**Evidence.**
+
+| | Old code (`week6-baseline`) | Fixed code (`week6-security-admin`) |
+|---|---|---|
+| Courier008's call returns | **5 scans, all of courier-007** (`a4-1-courier008-sees-007.png`) | **nothing** (`a4-1-after-courier008-empty.png`) |
+| Conditional breakpoint | stopped on the first scan, `CourierId = "courier-007"` | - |
+| Tracepoint lines in Output | one per foreign scan, the program never stopped: 3 for the rest of the stopped call + 5 for the next call (`a4-1-tracepoint-output.png`) | **0**: searching the Output for `IDOR` gives "The following specified text was not found" (`a4-1-after-no-hit.png`) |
 
 **Root cause.** Authorization on the scan list was by **role only** (`[Authorize(Roles = CourierOrAdmin)]`). The upload had an
 ownership rule (`MayUploadFor`: a courier uploads only under their own `courierId`), but reading had none, so any courier could read

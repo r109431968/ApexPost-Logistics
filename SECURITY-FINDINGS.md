@@ -1,6 +1,6 @@
 # SECURITY-FINDINGS.md - SAST, remediation and Burp testing (Week 6, A2 + A3)
 
-> Results of the runs on the lab VM (13-14 Dec 2026). One screenshot is still to be retaken: B-07 on the old code (section 4, note 1).
+> Results of the runs on the lab VM (13-14 Dec 2026).
 > Baseline code = branch `week6-baseline` (commit `ad85572`, Week 5 code + coverage tooling only). Fixes = branch `week6-security-admin`.
 
 ## 1. Tools used
@@ -115,7 +115,7 @@ Repeater; Decoder reads and changes the JWT payload; Proxy > HTTP history shows 
 | B-04 | Auth: expired JWT | the courier008 token from 12:09, sent again at 12:28 (lifetime 15 min) | 401 "The token expired" | - | **401** `error="invalid_token", error_description="The token expired at '12/14/2026 06:54:05'"` (UTC) | PASS | `a3-04-expired-token.png` |
 | B-05 | Partner key missing | `GET /api/v2/partner/shipments/APX-10000001` without `X-Api-Key` | 401 | 401 | 401 | PASS | smoke reports |
 | B-06 | Partner key wrong | same with a wrong `X-Api-Key` | 401 | 401 | 401 | PASS | smoke reports |
-| B-07 | **IDOR**: another courier's scans | courier008 token, `GET /api/v2/shipments/APX-10000004/scans` (scans recorded by courier007) | only courier008's own scans | **FAIL: 200 with 3 scans of courier-007** | **200 `[]`** for courier008; courier007 gets its 4 own scans; admin gets all 4 | **Fixed (SEC-05, `1ab8b8a`)** | `a3-07-idor-after.png`, smoke reports; Burp screenshot of the old code: see note 1 |
+| B-07 | **IDOR**: another courier's scans | courier008 token, `GET /api/v2/shipments/APX-10000004/scans` (scans recorded by courier007) | only courier008's own scans | **FAIL: 200 with 3 scans of courier-007** | **200 `[]`** for courier008; courier007 gets its 4 own scans; admin gets all 4 | **Fixed (SEC-05, `1ab8b8a`)** | `a3-07-idor-after.png`, smoke reports; old code: `a4-1-courier008-sees-007.png` and the debugger screenshots of DEBUGGING-LOG.md investigation 1 (note 1) |
 | B-08 | IDOR: upload for another courier | courier007 token, body `"courierId":"courier-008"` | 403 | 403 | 403 | PASS | smoke reports |
 | B-09 | Role escalation | courier007 token, `DELETE /api/v2/shipments/APX-10000001` (and `POST /api/v2/shipments`) | 403 | 403 / 403 | **403** problem+json (token valid, role not allowed) | PASS | `a3-09-role-escalation.png` |
 | B-10 | SQL injection (filter) | courier007 token, `GET /api/v2/shipments?city=%27%20OR%201%3D1--`; `city=x'; WAITFOR DELAY '0:0:5'--` | 200, 0 items, no delay | 200, 0 items, 0.02 s | **200** `{"items":[],"page":1,"pageSize":20,"totalCount":0}`; WAITFOR answered in 0.03 s (EF Core parameter) | PASS | `a3-10-sqli-filter.png` |
@@ -129,10 +129,12 @@ Repeater; Decoder reads and changes the JWT payload; Proxy > HTTP history shows 
 
 Notes:
 
-1. **B-07 Burp screenshot of the old code.** The first `a3-07-idor-before.png` was taken with the **admin** token (decoding its
-   payload gives `"role":"Admin"`), and an admin may read every scan, so it proved nothing and was removed. The IDOR on the old code is
-   shown by the smoke test (`before`: courier008 sees 3 scans of courier-007) and is retaken in Burp with the courier008 token while
-   `week6-baseline` runs for DEBUGGING-LOG.md investigation 1. Lesson: in an authorization test, check **whose** token you send.
+1. **B-07 on the old code.** The first `a3-07-idor-before.png` was taken with the **admin** token (decoding its payload gives
+   `"role":"Admin"`), and an admin may read every scan, so it proved nothing and was removed. The IDOR on the old code is shown by
+   the smoke test (`before`: courier008 sees 3 scans of courier-007) and, on 2026-12-14, by the same request sent as courier008
+   from PowerShell while `week6-baseline` ran under the debugger: **5 scans, all of courier-007** (`a4-1-courier008-sees-007.png`;
+   two more had been uploaded since the smoke run), caught by a conditional breakpoint and a tracepoint (DEBUGGING-LOG.md,
+   investigation 1). Lesson: in an authorization test, check **whose** token you send.
 2. **HSTS.** ASP.NET Core never sends `Strict-Transport-Security` to `localhost` and the apps send it only outside Development,
    so Burp on the lab VM cannot show it. `SecurityHeadersTests.OutsideDevelopment_HstsIsSent` runs the API as Production on another
    host name and checks `max-age=31536000; includeSubDomains`.
