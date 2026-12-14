@@ -1,6 +1,6 @@
 # SECURITY-FINDINGS.md - SAST, remediation and Burp testing (Week 6, A2 + A3)
 
-> Draft. Rows marked **(to fill)** need the numbers or screenshots from your own runs (Sonar baseline/after, Burp).
+> Results of the runs on the lab VM (13-14 Dec 2026). One screenshot is still to be retaken: B-07 on the old code (section 4, note 1).
 > Baseline code = branch `week6-baseline` (commit `ad85572`, Week 5 code + coverage tooling only). Fixes = branch `week6-security-admin`.
 
 ## 1. Tools used
@@ -98,31 +98,49 @@ Notes from the runs:
 
 ## 4. Burp testing (A3)
 
-Setup: Burp Suite Community, Proxy listener 127.0.0.1:8080, Burp CA trusted in the browser; API at `https://localhost:7241`,
-Web at `https://localhost:7141`, Admin at `https://localhost:7341`. **Only these local applications were tested.**
-Tokens are taken from `POST /api/v2/auth/token` (admin / courier007 / courier008) in Repeater. Decoder is used to read and
-change the JWT payload.
+Run on the lab VM on 2026-12-14 with Burp Suite Community 2026.11.3 (temporary project, Proxy listener 127.0.0.1:8080, Burp's own
+browser for the Web app). API at `https://localhost:7241`, Web at `https://localhost:7141`, Admin at `https://localhost:7341`.
+**Only these local applications were tested.** Tokens come from `POST /api/v2/auth/token` (admin / courier007 / courier008) in
+Repeater; Decoder reads and changes the JWT payload; Proxy > HTTP history shows the Web sign-in and its cookies.
 
-| # | Area | Request (Repeater) | Expected | Actual | Result |
-|---|---|---|---|---|---|
-| B-01 | Auth: missing JWT | `GET /api/v2/shipments/APX-10000001` without `Authorization` | 401 problem+json, `WWW-Authenticate: Bearer` | (to fill) | |
-| B-02 | Auth: tampered JWT | Decoder: base64url-decode the payload, change `"role":"Courier"` to `"Admin"`, encode, send with the old signature | 401 (`invalid_token`, signature) | (to fill) | |
-| B-03 | Auth: `alg:none` | header `{"alg":"none"}`, empty signature | 401 | (to fill) | |
-| B-04 | Auth: expired JWT | a token older than 15 minutes (or API restarted with a new key) | 401 `error="invalid_token", error_description="The token expired..."` | (to fill) | |
-| B-05 | Partner key missing | `GET /api/v2/partner/shipments/APX-10000001` without `X-Api-Key` | 401 | (to fill) | |
-| B-06 | Partner key wrong | same with `X-Api-Key: wrong` | 401 | (to fill) | |
-| B-07 | IDOR: other courier's scans | courier008 token, `GET /api/v2/shipments/APX-10000004/scans` after courier007 uploaded a scan | only courier008's scans | **Before (week6-baseline): courier007's scans were returned. After `1ab8b8a`: none.** (screenshots) | Fixed (SEC-05) |
-| B-08 | IDOR: upload for another courier | courier007 token, body `"courierId":"courier-008"` | 403 | (to fill) | |
-| B-09 | Role escalation | courier007 token, `DELETE /api/v2/shipments/APX-10000001`, `POST /api/v2/shipments` | 403 | (to fill) | |
-| B-10 | SQL injection (filter) | `GET /api/v2/shipments?city=' OR 1=1--` and `?city=x'; WAITFOR DELAY '0:0:5'--` | 200 with 0 items, no delay (parameterised) | (to fill) | |
-| B-11 | SQL injection (body) | `POST /api/v2/shipments` with `"recipientName":"x'); DROP TABLE Parcels;--"` | 201 stored as text, or 400 by validation; table intact | (to fill) | |
-| B-12 | XSS (body -> UI) | create a shipment with `"recipientName":"<script>alert(1)</script>"`, open it in the Admin panel | shown as text, no script runs | (to fill) | |
-| B-13 | XSS (error message) | `GET /api/v2/shipments/<script>` | 404 problem+json, payload not reflected unencoded | (to fill) | |
-| B-14 | Headers: API | any API response | CSP `default-src 'none'`, nosniff, DENY, `no-store`; HSTS outside Development | **Before: none. After `0803c71`: all.** (screenshots) | Fixed (SEC-04) |
-| B-15 | Headers + cookies: Web | `GET https://localhost:7141/` and sign-in response | CSP, nosniff, DENY; auth cookie `Secure; HttpOnly; SameSite=Strict` | (to fill) | |
-| B-16 | Rate limit | 11 sign-ins in a minute (Intruder is slow in Community; Repeater x11 is enough) | 429 after 10 | (to fill) | |
-| B-17 | Trace header | any API request with `traceparent: 00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01` added in Repeater | API log line and `X-Correlation-Id` response header show `0af7651916cd43dd8448eb211c80319c`; the trace appears in the dashboard | (to fill) | |
+**Before** = `week6-baseline` (`ad85572`, the code before Week 6). **After** = `week6-security-admin`. Every case was also sent by
+`scripts/security-smoke.ps1` (plain HTTP, same requests): `docs/week6/a3-security-smoke-before.md` (10:53, **11 PASS, 3 FAIL**) and
+`a3-security-smoke-after.md` (14:4x, **15 PASS, 0 FAIL**; B-04 and B-12 are checked by hand).
 
-Screenshots: `docs/week6/a3-<#>-<short-name>.png` (Proxy history, Repeater request/response, Decoder for B-02/B-03).
+| # | Area | Request | Expected | Before | After (Burp + script) | Result | Evidence |
+|---|---|---|---|---|---|---|---|
+| B-01 | Auth: missing JWT | `GET /api/v2/shipments/APX-10000001` without `Authorization` | 401, `WWW-Authenticate: Bearer` | 401 | 401, `WWW-Authenticate: Bearer` (seen in Burp too while a header was mistyped: a request without a usable `Bearer` token gets no `error=`) | PASS | smoke reports |
+| B-02 | Auth: tampered JWT | courier008 token; Decoder: payload `{"sub":"courier008","role":"Courier","courierId":"courier-008",...}` -> `"role":"Admin"`, Base64, sent with the old header and signature | 401 `invalid_token` | 401 | **401** `Bearer error="invalid_token", error_description="The signature key was not found"`: changing one claim breaks the signature | PASS | `a3-02-decoder.png`, `a3-02-tampered-jwt.png` |
+| B-03 | Auth: `alg:none` | header `{"alg":"none"}`, no signature | 401 | 401 | 401 `invalid_token` "The signature is invalid" | PASS | smoke reports |
+| B-04 | Auth: expired JWT | the courier008 token from 12:09, sent again at 12:28 (lifetime 15 min) | 401 "The token expired" | - | **401** `error="invalid_token", error_description="The token expired at '12/14/2026 06:54:05'"` (UTC) | PASS | `a3-04-expired-token.png` |
+| B-05 | Partner key missing | `GET /api/v2/partner/shipments/APX-10000001` without `X-Api-Key` | 401 | 401 | 401 | PASS | smoke reports |
+| B-06 | Partner key wrong | same with a wrong `X-Api-Key` | 401 | 401 | 401 | PASS | smoke reports |
+| B-07 | **IDOR**: another courier's scans | courier008 token, `GET /api/v2/shipments/APX-10000004/scans` (scans recorded by courier007) | only courier008's own scans | **FAIL: 200 with 3 scans of courier-007** | **200 `[]`** for courier008; courier007 gets its 4 own scans; admin gets all 4 | **Fixed (SEC-05, `1ab8b8a`)** | `a3-07-idor-after.png`, smoke reports; Burp screenshot of the old code: see note 1 |
+| B-08 | IDOR: upload for another courier | courier007 token, body `"courierId":"courier-008"` | 403 | 403 | 403 | PASS | smoke reports |
+| B-09 | Role escalation | courier007 token, `DELETE /api/v2/shipments/APX-10000001` (and `POST /api/v2/shipments`) | 403 | 403 / 403 | **403** problem+json (token valid, role not allowed) | PASS | `a3-09-role-escalation.png` |
+| B-10 | SQL injection (filter) | courier007 token, `GET /api/v2/shipments?city=%27%20OR%201%3D1--`; `city=x'; WAITFOR DELAY '0:0:5'--` | 200, 0 items, no delay | 200, 0 items, 0.02 s | **200** `{"items":[],"page":1,"pageSize":20,"totalCount":0}`; WAITFOR answered in 0.03 s (EF Core parameter) | PASS | `a3-10-sqli-filter.png` |
+| B-11 | SQL injection (body) | `POST /api/v2/shipments`, `"recipientName":"x'); DROP TABLE Parcels;--"` | 201 stored as text; table intact | 201, stored as typed | 201, stored as typed, list still 200 | PASS | smoke reports |
+| B-12 | Stored XSS (API -> Admin UI) | shipment with `"recipientName":"<script>alert(1)</script>"` (`APX-54557434`), opened in the Admin panel | shown as text, no script | - | the name is shown as text, no alert (Razor encodes output) | PASS | `a3-12-xss-admin.png` |
+| B-13 | XSS (error message) | `GET /api/v2/shipments/<script>` | 404 problem+json, payload not reflected | 404, not reflected | 404 problem+json, not reflected | PASS | smoke reports |
+| B-14 | **Headers: API** | any API response | CSP, nosniff, DENY, no-store; HSTS outside Development | **FAIL: no security header at all** | `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Cache-Control: no-store`, `Referrer-Policy: no-referrer` | **Fixed (SEC-04, `0803c71`)** | `a3-07-idor-after.png` (response headers), smoke reports; HSTS: note 2 |
+| B-15 | **Headers + cookies: Web** | Proxy history of the Web sign-in (`GET` and `POST /Account/Login`) | CSP, nosniff, DENY; every cookie `Secure; HttpOnly; SameSite=Strict` | (Web not started) | Headers OK (CSP `default-src 'self' ...`, nosniff, DENY, `Referrer-Policy`, `Permissions-Policy`); `.ApexPost.Auth` and `.ApexPost.Antiforgery` hardened. **Found:** the TempData cookie `.AspNetCore.Mvc.CookieTempDataProvider` had only `samesite=lax; httponly`, **no `Secure`**. Re-test after the fix: `.ApexPost.TempData=...; secure; samesite=strict; httponly` | **Fixed (SEC-19, `15baf26`)** | `a3-15-web-cookies-before.png`, `a3-15-web-cookies-after.png`, smoke report (after) |
+| B-16 | Rate limit | wrong sign-ins in a row (after 3 good ones) | 429 after 10 sign-ins a minute | 429 at attempt 8 | 429 at attempt 8 (4 in the first after run, which came right after `week6-run.ps1`'s sign-ins) | PASS | smoke reports |
+| B-17 | Trace header | `traceparent: 00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01` | `X-Correlation-Id` = the trace id | no `X-Correlation-Id` (the header came with Week 6's A5 work; not a vulnerability) | `X-Correlation-Id: 0af7651916cd43dd8448eb211c80319c` | PASS | smoke reports, OBSERVABILITY.md |
 
-**Automatic re-test.** `scripts/security-smoke.ps1` sends the same 17 cases as plain HTTP requests and writes the table to `docs/week6/a3-security-smoke-<label>.md`: `-Label before` on `week6-baseline` (the IDOR B-07 and the headers B-14 fail there) and `-Label after` on `week6-security-admin` (all pass; B-12 stays a manual look at the Admin panel). Burp shows each attack being built by hand; the script proves the fixes hold every time it runs.
+Notes:
+
+1. **B-07 Burp screenshot of the old code.** The first `a3-07-idor-before.png` was taken with the **admin** token (decoding its
+   payload gives `"role":"Admin"`), and an admin may read every scan, so it proved nothing and was removed. The IDOR on the old code is
+   shown by the smoke test (`before`: courier008 sees 3 scans of courier-007) and is retaken in Burp with the courier008 token while
+   `week6-baseline` runs for DEBUGGING-LOG.md investigation 1. Lesson: in an authorization test, check **whose** token you send.
+2. **HSTS.** ASP.NET Core never sends `Strict-Transport-Security` to `localhost` and the apps send it only outside Development,
+   so Burp on the lab VM cannot show it. `SecurityHeadersTests.OutsideDevelopment_HstsIsSent` runs the API as Production on another
+   host name and checks `max-age=31536000; includeSubDomains`.
+3. **B-15 and the script.** The first `after` run (11:57) passed B-15 although the TempData cookie had no `Secure`: the script checked
+   the joined `Set-Cookie` text, and the antiforgery cookie's `secure` was enough. Burp's Proxy history showed the gap; the script now
+   checks every cookie on its own, and `AuthenticationTests.Every_cookie_of_the_login_page_and_the_login_is_secure_httponly_and_samesite_strict`
+   covers it in the test suite (450 tests green).
+4. **Retry-After.** The 429 answer carries no `Retry-After` header. Not a vulnerability (the limit works); noted as a possible
+   improvement so that clients know when to try again.
+
+Burp tools used: **Repeater** (B-02, B-04, B-07, B-09, B-10), **Decoder** (B-02), **Proxy > HTTP history** with Burp's browser (B-15).
