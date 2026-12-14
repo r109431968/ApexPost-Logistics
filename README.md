@@ -274,16 +274,16 @@ and still log to the console and to `logs/*.json`.
 
 ### Tests (Week 6)
 
-Same command as Week 5 (`dotnet test ApexPost.slnx`). **Last full run on the lab VM after the Week 6 refactor: 434 passed, 0 failed,
-0 skipped.**
+Same command as Week 5 (`dotnet test ApexPost.slnx`). **Last full run on the lab VM (14 Dec 2026, after the last code change):
+450 passed, 0 failed, 0 skipped.**
 
 |Project|Passed|New in Week 6|
 |-|-|-|
-|`ApexPost.UnitTests`|197|masking of sensitive data in logs (Serilog enricher and destructuring policy)|
-|`ApexPost.IntegrationTests`|73|-|
+|`ApexPost.UnitTests`|208|masking of sensitive data in logs (Serilog enricher and destructuring policy), user role in the request log|
+|`ApexPost.IntegrationTests`|74|every cookie of the Web sign-in is Secure, HttpOnly, SameSite=Strict (Burp B-15)|
 |`ApexPost.Courier.Offline.Tests`|48|-|
 |`ApexPost.Courier.Core.Tests`|47|-|
-|`ApexPost.Admin.Tests`|41|new project: token expiry, safe return URLs, API error translation, form model|
+|`ApexPost.Admin.Tests`|45|new project: token expiry, safe return URLs, API error translation, form model, flash messages|
 |`ApexPost.Specs` (BDD)|15|-|
 |`ApexPost.Api.IntegrationTests`|13|security headers (6), IDOR on scans (3)|
 
@@ -316,5 +316,6 @@ script, Playwright screenshots, security re-test, vulnerability probe, debugging
 the Week 6 documents. Every change was reviewed, built and tested on the lab VM. I ran all scans, the Burp tests, the debugging
 sessions and the measurements myself. Most screenshots were taken by hand; the Admin panel screens (`b-*.png`) were taken by the
 Playwright script and the automatic security re-test (`a3-security-smoke-*.md`) was produced by a script, both run by me.
-Commits written with AI help say so in their message ("AI-assisted").
+Claude also wrote the measured results into the documents from the output and screenshots of my runs, and cropped six
+screenshots to remove other windows in the background. Commits written with AI help say so in their message ("AI-assisted").
 
