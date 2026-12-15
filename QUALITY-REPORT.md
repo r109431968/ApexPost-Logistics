@@ -63,6 +63,15 @@ package pins, **117 new lines to cover** (`final`, screenshot `a1-10-after-gate.
 | Lines of code / total cognitive complexity | 12 711 / 679 | 11 074 / 858 | 11 140 / 792 | 11 140 / 792 |
 | Vulnerable packages (`dotnet list package --vulnerable --include-transitive`) | **2 High + 1 Moderate** advisories in 7 of 17 projects | none | none (20 of 20 projects) | **none** (20 of 20 projects) |
 
+**Screenshots of the baseline.** The project pages of SonarQube show only the latest analysis, and no screenshot was taken on
+12 Dec. The **Activity** page keeps the measures of every analysis, so the before state is shown from there (taken 15 Dec 2026,
+mouse on the analysis `Version: baseline` of 12 Dec 21:24): `a1-01-baseline-activity-issues.jpeg` (**47** issues),
+`a1-02-baseline-activity-coverage.jpeg` (3 299 lines to cover, 2 625 covered = 79.6 % line coverage) and
+`a1-03-baseline-activity-duplications.jpeg` (12 711 lines of code, 2 452 duplicated = 15.6 %). The graphs also show the fall to 0
+issues by `final`. The first point of the graphs (18:05, 62 issues, no version) is an earlier run before the baseline settings and
+is not used. All other baseline numbers come from the Web API and are in `docs/week6/sonar/baseline/summary.md`; the after state is
+in the screenshots listed in section 6.
+
 **How to read three of these numbers (asked in the viva):**
 
 * **Duplications 15.6 % -> 0.7 %** is mostly *not* a code change. The baseline analysed two Swagger exports that existed only on the
