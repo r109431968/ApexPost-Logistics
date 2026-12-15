@@ -36,15 +36,8 @@ var app = builder.Build();
 app.UseMiddleware<TraceCorrelationMiddleware>();
 app.Use(async (context, next) =>
 {
-    // Browser protections. Blazor Server needs no inline script, no inline style and no eval, so nothing "unsafe-*" is allowed
-    // (Sonar S7039). Styles come only from our own files (Bootstrap, app.css, the scoped-CSS bundle).
-    var headers = context.Response.Headers;
-    headers.ContentSecurityPolicy =
-        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; " +
-        "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
-    headers.XContentTypeOptions = "nosniff";
-    headers.XFrameOptions = "DENY";
-    headers["Referrer-Policy"] = "no-referrer";
+    // Browser protections: CSP without anything "unsafe-*", nosniff, no framing (see AdminSecurityHeaders, SEC-18).
+    AdminSecurityHeaders.Apply(context.Response.Headers);
     await next(context);
 });
 app.UseApexPostRequestLogging();
