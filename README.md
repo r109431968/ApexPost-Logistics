@@ -274,8 +274,8 @@ and still log to the console and to `logs/*.json`.
 
 ### Tests (Week 6)
 
-Same command as Week 5 (`dotnet test ApexPost.slnx`). **Last full run on the lab VM (14 Dec 2026, after the last code change):
-450 passed, 0 failed, 0 skipped.**
+Same command as Week 5 (`dotnet test ApexPost.slnx`). **Last full run on the lab VM (15 Dec 2026, after the last code change):
+453 passed, 0 failed, 0 skipped.**
 
 |Project|Passed|New in Week 6|
 |-|-|-|
@@ -283,9 +283,9 @@ Same command as Week 5 (`dotnet test ApexPost.slnx`). **Last full run on the lab
 |`ApexPost.IntegrationTests`|74|every cookie of the Web sign-in is Secure, HttpOnly, SameSite=Strict (Burp B-15)|
 |`ApexPost.Courier.Offline.Tests`|48|-|
 |`ApexPost.Courier.Core.Tests`|47|-|
-|`ApexPost.Admin.Tests`|45|new project: token expiry, safe return URLs, API error translation, form model, flash messages|
+|`ApexPost.Admin.Tests`|47|new project: token expiry, safe return URLs, API error translation, form model, flash messages, protection headers (SEC-18)|
 |`ApexPost.Specs` (BDD)|15|-|
-|`ApexPost.Api.IntegrationTests`|13|security headers (6), IDOR on scans (3)|
+|`ApexPost.Api.IntegrationTests`|14|security headers (6), Swagger SRI (SEC-16), IDOR on scans (3)|
 
 The Week 5 mutation proof still passes on the refactored code (6 of 6 mutations caught):
 

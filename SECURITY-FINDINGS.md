@@ -142,7 +142,7 @@ Notes:
 3. **B-15 and the script.** The first `after` run (11:57) passed B-15 although the TempData cookie had no `Secure`: the script checked
    the joined `Set-Cookie` text, and the antiforgery cookie's `secure` was enough. Burp's Proxy history showed the gap; the script now
    checks every cookie on its own, and `AuthenticationTests.Every_cookie_of_the_login_page_and_the_login_is_secure_httponly_and_samesite_strict`
-   covers it in the test suite (450 tests green).
+   covers it in the test suite (453 tests green on 15 Dec 2026).
 4. **Retry-After.** The 429 answer carries no `Retry-After` header. Not a vulnerability (the limit works); noted as a possible
    improvement so that clients know when to try again.
 
