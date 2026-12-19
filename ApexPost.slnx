@@ -12,6 +12,7 @@
   <Project Path="ApexPost.Web/ApexPost.Web.csproj" />
   <Project Path="ApexPost.Api/ApexPost.Api.csproj" />
   <Project Path="ApexPost.Admin/ApexPost.Admin.csproj" />
+  <Project Path="ApexPost.Branch/ApexPost.Branch.csproj" />
   <Project Path="ApexPost.Client/ApexPost.Client.csproj" />
   <Project Path="ApexPost.Client.Demo/ApexPost.Client.Demo.csproj" />
   <Project Path="ApexPost.Specs/ApexPost.Specs.csproj" />

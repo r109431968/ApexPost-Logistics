@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="456" viewBox="0 0 456 456">
+  <!-- A parcel with orange tape: the ApexPost mark. Kept inside the middle 60 % so round icons do not cut it. -->
+  <polygon points="148,176 180,140 276,140 308,176" fill="#DCE6F2"/>
+  <rect x="148" y="176" width="160" height="132" rx="10" fill="#FFFFFF"/>
+  <rect x="214" y="176" width="28" height="132" fill="#F28C28"/>
+  <polygon points="214,176 222,140 234,140 242,176" fill="#F28C28"/>
+</svg>
