@@ -1,0 +1,24 @@
+using Microsoft.Maui.Controls.Xaml;
+
+// XAML compilation (XamlC) for every page and view in this assembly: the XAML is checked at build time and turned into IL,
+// so a typo in an element or property name is a build error, and pages load faster (no XML parsing at runtime).
+[assembly: XamlCompilation(XamlCompilationOptions.Compile)]
+
+namespace ApexPost.Branch;
+
+public static class MauiProgram
+{
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            });
+
+        return builder.Build();
+    }
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Sign-in. Layout: a Grid with a top bar row and the form row; the form itself is a VerticalStackLayout (fields stacked one
+  under the other), limited to 440 px so it does not stretch across a desktop window.
+  The real sign-in logic comes with the ViewModel in a later step; for now the page shows the themed form.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexPost.Branch.Views.SignInPage"
+             Title="Sign in">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="End" Padding="16,12" Spacing="8">
+            <Button x:Name="ThemeButton"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="Light theme"
+                    Clicked="OnThemeClicked" />
+        </HorizontalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24,8,24,32"
+                                 Spacing="16"
+                                 MaximumWidthRequest="440">
+
+                <Image Source="apexpost_logo.png"
+                       WidthRequest="{OnIdiom Phone=88, Default=104}"
+                       HeightRequest="{OnIdiom Phone=88, Default=104}"
+                       HorizontalOptions="Center"
+                       SemanticProperties.Description="ApexPost logo" />
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="ApexPost Branch" Style="{StaticResource TitleLabel}" HorizontalOptions="Center" />
+                    <Label Text="Sign in with your ApexPost account" Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label Text="User name" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="UserNameEntry"
+                                   Placeholder="for example admin"
+                                   Keyboard="Plain"
+                                   IsSpellCheckEnabled="False"
+                                   IsTextPredictionEnabled="False"
+                                   ReturnType="Next"
+                                   SemanticProperties.Description="User name" />
+                        </Border>
+
+                        <Label Text="Password" Style="{StaticResource FieldLabel}" Margin="0,6,0,0" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="PasswordEntry"
+                                   Placeholder="Password"
+                                   IsPassword="True"
+                                   ReturnType="Go"
+                                   SemanticProperties.Description="Password" />
+                        </Border>
+
+                        <Button Text="Sign in" Margin="0,12,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
