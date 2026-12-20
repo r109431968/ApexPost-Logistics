@@ -148,6 +148,24 @@
         <Setter Property="CornerRadius" Value="29" />
     </Style>
 
+    <!-- The buttons of the floating bottom bar; the active one gets NavBarActiveColor from FloatingBottomBar. -->
+    <Style x:Key="NavBarButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{DynamicResource NavBarTextColor}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="Padding" Value="8" />
+    </Style>
+
+    <!-- The two halves of the Overview / Scan history switch. -->
+    <Style x:Key="SegmentButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimaryColor}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="MinimumHeightRequest" Value="38" />
+    </Style>
+
     <!-- ===================================================================== Inputs -->
 
     <!-- Entries sit inside an InputBorder, so they are transparent themselves. The native underline / border is removed by a

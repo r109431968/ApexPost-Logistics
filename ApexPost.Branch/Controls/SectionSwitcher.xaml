@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  The fixed "Overview / Scan history" header of the details page (StudentHub Stage 2, like TopNavigationView). It only raises
+  an event; the page swaps the ContentView in its content host. No navigation stack is involved.
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexPost.Branch.Controls.SectionSwitcher">
+
+    <Border BackgroundColor="{DynamicResource SurfaceColor}"
+            Stroke="{DynamicResource BorderColor}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 22"
+            Padding="4">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+            <Button x:Name="OverviewButton"
+                    Grid.Column="0"
+                    Text="Overview"
+                    Style="{StaticResource SegmentButton}"
+                    Clicked="OnOverviewClicked" />
+            <Button x:Name="ScanHistoryButton"
+                    Grid.Column="1"
+                    Text="Scan history"
+                    Style="{StaticResource SegmentButton}"
+                    Clicked="OnScanHistoryClicked" />
+        </Grid>
+    </Border>
+
+</ContentView>
