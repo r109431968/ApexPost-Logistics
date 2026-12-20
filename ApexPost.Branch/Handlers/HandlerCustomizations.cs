@@ -1,3 +1,4 @@
+using ApexPost.Branch.Services;
 using Microsoft.Maui.Handlers;
 #if ANDROID
 using Android.Content.Res;
@@ -22,7 +23,15 @@ public static class HandlerCustomizations
 #if ANDROID
             handler.PlatformView.BackgroundTintList = ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
 #elif WINDOWS
-            RemoveTextBoxChrome(handler.PlatformView);
+            // A cosmetic change must never stop the app: if WinUI refuses it, the field keeps its normal look.
+            try
+            {
+                RemoveTextBoxChrome(handler.PlatformView);
+            }
+            catch (Exception exception)
+            {
+                ErrorLog.Write("EntryHandler customisation", exception);
+            }
 #endif
         });
 
@@ -34,7 +43,14 @@ public static class HandlerCustomizations
 #if ANDROID
             handler.PlatformView.BackgroundTintList = ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
 #elif WINDOWS
-            handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
+            try
+            {
+                handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
+            }
+            catch (Exception exception)
+            {
+                ErrorLog.Write("PickerHandler customisation", exception);
+            }
 #endif
         });
     }
