@@ -46,7 +46,7 @@ public partial class SectionSwitcher : ContentView
         SectionSelected?.Invoke(this, section);
     }
 
-    // Purely visual: the selected button is filled, the other one is transparent.
+    // Purely visual: the selected button gets the SegmentButtonSelected style, the other one the plain SegmentButton style.
     private void ShowSelection()
     {
         Paint(OverviewButton, SelectedSection == DetailsSection.Overview);
@@ -55,15 +55,8 @@ public partial class SectionSwitcher : ContentView
 
     private static void Paint(Button button, bool selected)
     {
-        if (selected)
-        {
-            button.SetDynamicResource(VisualElement.BackgroundColorProperty, "PrimaryColor");
-            button.SetDynamicResource(Button.TextColorProperty, "OnPrimaryColor");
-        }
-        else
-        {
-            button.BackgroundColor = Colors.Transparent;
-            button.SetDynamicResource(Button.TextColorProperty, "TextPrimaryColor");
-        }
+        if (AppStyles.Find(selected ? "SegmentButtonSelected" : "SegmentButton") is { } style)
+            button.Style = style;
+        SemanticProperties.SetDescription(button, selected ? $"{button.Text}, selected" : button.Text);
     }
 }

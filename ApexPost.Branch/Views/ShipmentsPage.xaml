@@ -108,6 +108,11 @@
                             <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
                         </CollectionView.ItemsLayout>
 
+                        <!-- Empty space under the last card, so it can scroll above the floating + button. -->
+                        <CollectionView.Footer>
+                            <BoxView HeightRequest="76" Color="Transparent" />
+                        </CollectionView.Footer>
+
                         <CollectionView.EmptyView>
                             <VerticalStackLayout Padding="24,40" Spacing="6" HorizontalOptions="Center">
                                 <Label Text="No shipments found" Style="{StaticResource SectionLabel}" HorizontalOptions="Center" />

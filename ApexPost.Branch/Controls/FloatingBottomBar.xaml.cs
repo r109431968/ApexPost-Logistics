@@ -52,7 +52,8 @@ public partial class FloatingBottomBar : ContentView
         }
     }
 
-    // Purely visual: the active page's button gets the highlight colour of the current theme.
+    // Purely visual: the active page's button gets the NavBarButtonActive style (highlight colour of the current theme).
+    // Switching the style, not setting a colour in code, keeps the theme's DynamicResource in charge of the colour.
     private void UpdateSelectedButton()
     {
         Highlight(DashboardButton, Routes.Dashboard);
@@ -63,10 +64,8 @@ public partial class FloatingBottomBar : ContentView
     private void Highlight(Button button, string route)
     {
         var isActive = string.Equals(route, ActiveRoute, StringComparison.Ordinal);
-        if (isActive)
-            button.SetDynamicResource(VisualElement.BackgroundColorProperty, "NavBarActiveColor");
-        else
-            button.BackgroundColor = Colors.Transparent;
+        if (AppStyles.Find(isActive ? "NavBarButtonActive" : "NavBarButton") is { } style)
+            button.Style = style;
 
         SemanticProperties.SetDescription(button, isActive ? $"{button.Text}, current page" : button.Text);
     }

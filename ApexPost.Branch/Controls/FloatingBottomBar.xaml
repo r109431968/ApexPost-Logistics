@@ -8,7 +8,8 @@
              x:Class="ApexPost.Branch.Controls.FloatingBottomBar">
 
     <Border BackgroundColor="{DynamicResource NavBarColor}"
-            StrokeThickness="0"
+            Stroke="{DynamicResource BorderColor}"
+            StrokeThickness="1"
             StrokeShape="RoundRectangle 24"
             Padding="6"
             Margin="{OnIdiom Phone=12, Default=16}"
