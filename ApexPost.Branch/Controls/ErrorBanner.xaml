@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  The error banner of every screen. It binds to the page's ViewModel (ViewModelBase): ErrorMessage, HasError, CanRetry and
+  RetryCommand. "Try again" only shows after "Can't reach the server".
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexPost.Branch.Controls.ErrorBanner"
+             IsVisible="{Binding HasError}">
+
+    <Border Style="{StaticResource ErrorBannerBorder}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Label Grid.Column="0"
+                   Text="{Binding ErrorMessage}"
+                   TextColor="{DynamicResource DangerColor}"
+                   FontFamily="OpenSansSemibold"
+                   VerticalOptions="Center"
+                   LineBreakMode="WordWrap"
+                   SemanticProperties.HeadingLevel="Level2" />
+            <Button Grid.Column="1"
+                    Text="Try again"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding RetryCommand}"
+                    IsVisible="{Binding CanRetry}"
+                    VerticalOptions="Center" />
+        </Grid>
+    </Border>
+
+</ContentView>

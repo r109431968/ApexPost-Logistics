@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Sign-in (the window root until the user is signed in).
+  Layout: a Grid (top bar row + form row); the form is a VerticalStackLayout because the fields simply stack one under the
+  other, limited to 440 px so it does not stretch across a desktop window. Everything is bound to SignInViewModel.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             x:Class="ApexPost.Branch.Views.SignInPage"
+             Title="Sign in">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="End" Padding="16,12" Spacing="8">
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{Binding ThemeButtonText}"
+                    Command="{Binding ToggleThemeCommand}" />
+        </HorizontalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24,8,24,32"
+                                 Spacing="16"
+                                 MaximumWidthRequest="440">
+
+                <Image Source="apexpost_logo.png"
+                       WidthRequest="{OnIdiom Phone=88, Default=104}"
+                       HeightRequest="{OnIdiom Phone=88, Default=104}"
+                       HorizontalOptions="Center"
+                       SemanticProperties.Description="ApexPost logo" />
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="ApexPost Branch"
+                           Style="{StaticResource TitleLabel}"
+                           HorizontalOptions="Center"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Sign in with your ApexPost account" Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- "Session expired. Please sign in again." after a 401 from the API -->
+                <Border Style="{StaticResource CardBorder}" Padding="12,10" IsVisible="{Binding HasNotice}">
+                    <Label Text="{Binding Notice}" TextColor="{DynamicResource AccentColor}" FontFamily="OpenSansSemibold" />
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label Text="User name" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="UserNameEntry"
+                                   Text="{Binding UserName, Mode=TwoWay}"
+                                   Placeholder="for example admin"
+                                   Keyboard="Plain"
+                                   IsSpellCheckEnabled="False"
+                                   IsTextPredictionEnabled="False"
+                                   ReturnType="Next"
+                                   Completed="OnUserNameCompleted"
+                                   SemanticProperties.Description="User name" />
+                        </Border>
+
+                        <Label Text="Password" Style="{StaticResource FieldLabel}" Margin="0,6,0,0" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="PasswordEntry"
+                                   Text="{Binding Password, Mode=TwoWay}"
+                                   Placeholder="Password"
+                                   IsPassword="True"
+                                   ReturnType="Go"
+                                   ReturnCommand="{Binding SignInCommand}"
+                                   SemanticProperties.Description="Password" />
+                        </Border>
+
+                        <!-- Disabled until both fields are filled (CanExecute), and while the request runs. -->
+                        <Button Text="Sign in" Margin="0,12,0,0" Command="{Binding SignInCommand}" />
+
+                        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="28" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <controls:ErrorBanner />
+
+                <Label Text="{Binding DataSource, StringFormat='Data: {0}'}"
+                       Style="{StaticResource CaptionLabel}"
+                       HorizontalOptions="Center" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

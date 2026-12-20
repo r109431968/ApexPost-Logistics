@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Colours that are the same in both themes: the ApexPost brand and the shipment status colours.
+  They are used with {StaticResource}. Colours that change with the theme live in Resources/Themes and are always used with
+  {DynamicResource}, so a theme switch at runtime repaints every screen.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Brand -->
+    <Color x:Key="BrandNavy">#17365D</Color>
+    <Color x:Key="BrandBlue">#1F4E8C</Color>
+    <Color x:Key="BrandOrange">#F28C28</Color>
+    <Color x:Key="BrandWhite">#FFFFFF</Color>
+
+    <!-- Shipment status badges (the same in light and dark, white text on each) -->
+    <Color x:Key="StatusCreatedColor">#64748B</Color>
+    <Color x:Key="StatusPickedUpColor">#2F80ED</Color>
+    <Color x:Key="StatusInTransitColor">#D97706</Color>
+    <Color x:Key="StatusOutForDeliveryColor">#8B5CF6</Color>
+    <Color x:Key="StatusDeliveredColor">#16A34A</Color>
+    <Color x:Key="StatusFailedColor">#DC2626</Color>
+
+</ResourceDictionary>

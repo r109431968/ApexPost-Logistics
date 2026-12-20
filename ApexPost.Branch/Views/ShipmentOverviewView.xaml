@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  "Overview" section of the details page. The fields are a label/value table, so a Grid (Auto label column, * value column)
+  keeps every value aligned. A ScrollView holds it because the content can be longer than a phone screen (no CollectionView
+  inside, so no nested scrolling).
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexPost.Branch.Views.ShipmentOverviewView">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="14" Padding="0,0,0,24">
+
+            <Border Style="{StaticResource CardBorder}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20" RowSpacing="10"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+                    <Label Grid.Row="0" Grid.Column="0" Text="Tracking number" Style="{StaticResource FieldLabel}" />
+                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding Shipment.TrackingNumber}" Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="1" Grid.Column="0" Text="Status" Style="{StaticResource FieldLabel}" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding Shipment.Status, Converter={StaticResource EnumToText}}" Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="2" Grid.Column="0" Text="Weight" Style="{StaticResource FieldLabel}" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding Shipment.WeightKg, StringFormat='{0:0.00} kg'}" Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="3" Grid.Column="0" Text="Recipient" Style="{StaticResource FieldLabel}" />
+                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding Shipment.RecipientName}" Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="4" Grid.Column="0" Text="Phone" Style="{StaticResource FieldLabel}" />
+                    <Label Grid.Row="4" Grid.Column="1" Text="{Binding Shipment.RecipientPhone}" Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="5" Grid.Column="0" Text="Address" Style="{StaticResource FieldLabel}" />
+                    <Label Grid.Row="5" Grid.Column="1" Text="{Binding Shipment.RecipientAddress}" Style="{StaticResource ValueLabel}" LineBreakMode="WordWrap" />
+
+                    <Label Grid.Row="6" Grid.Column="0" Text="City" Style="{StaticResource FieldLabel}" />
+                    <Label Grid.Row="6" Grid.Column="1" Text="{Binding Shipment.RecipientCity}" Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="7" Grid.Column="0" Text="Created" Style="{StaticResource FieldLabel}" />
+                    <Label Grid.Row="7" Grid.Column="1"
+                           Text="{Binding Shipment.CreatedAtUtc, Converter={StaticResource UtcToLocal}, StringFormat='{0:dd MMM yyyy, HH:mm}'}"
+                           Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="8" Grid.Column="0" Text="Last updated" Style="{StaticResource FieldLabel}" />
+                    <Label Grid.Row="8" Grid.Column="1"
+                           Text="{Binding Shipment.UpdatedAtUtc, Converter={StaticResource UtcToLocal}, StringFormat='{0:dd MMM yyyy, HH:mm}'}"
+                           Style="{StaticResource ValueLabel}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Latest scan" Style="{StaticResource SectionLabel}" />
+                    <Label Text="No scan yet." Style="{StaticResource SubtitleLabel}"
+                           IsVisible="{Binding Shipment.HasLatestScan, Converter={StaticResource Not}}" />
+                    <VerticalStackLayout Spacing="2" IsVisible="{Binding Shipment.HasLatestScan}">
+                        <Label Text="{Binding Shipment.LatestScan.ScanType, Converter={StaticResource EnumToText}}" Style="{StaticResource ValueLabel}" />
+                        <Label Text="{Binding Shipment.LatestScan.Location}" />
+                        <Label Text="{Binding Shipment.LatestScan.ScannedAtUtc, Converter={StaticResource UtcToLocal}, StringFormat='{0:dd MMM yyyy, HH:mm}'}"
+                               Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Button row -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Edit" Command="{Binding EditCommand}" SemanticProperties.Hint="Edit the details or change the status" />
+                <Button Text="Delete" Style="{StaticResource DangerButton}" Command="{Binding DeleteCommand}" SemanticProperties.Hint="Asks for confirmation first" />
+            </HorizontalStackLayout>
+            <Label Text="The API decides what is allowed (roles, status changes); a refused change shows its reason above."
+                   Style="{StaticResource CaptionLabel}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>

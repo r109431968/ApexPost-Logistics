@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  The app's main structure after sign-in (StudentHub Stage 3): a Shell with a flyout.
+  * Flyout header: the signed-in user. Flyout footer: Sign out.
+  * FlyoutItem routes come from AppNavigation.Routes ({x:Static}), so Shell.Current.GoToAsync("//shipments") in code always
+    matches. Each ShellContent has its own route (dashboardPage, ...), as in Stage 3.
+  * The flyout is a drawer on a phone and stays open (Locked) on a desktop: {OnIdiom}.
+  * Never wrapped in a NavigationPage: Shell has its own navigation stack (used by the list → details → edit pages).
+  * Colours are DynamicResources, so the Shell follows the theme switch too.
+-->
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:nav="clr-namespace:ApexPost.Branch.AppNavigation"
+       x:Class="ApexPost.Branch.AppShell"
+       Title="ApexPost Branch"
+       FlyoutBehavior="{OnIdiom Phone=Flyout, Default=Locked}"
+       FlyoutWidth="{OnIdiom Phone=280, Default=250}"
+       FlyoutBackgroundColor="{DynamicResource FlyoutBackgroundColor}"
+       Shell.BackgroundColor="{DynamicResource ShellBackgroundColor}"
+       Shell.ForegroundColor="{DynamicResource ShellForegroundColor}"
+       Shell.TitleColor="{DynamicResource ShellForegroundColor}"
+       Shell.TabBarIsVisible="False">
+
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="{DynamicResource FlyoutHeaderColor}" Padding="20,28,20,20" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+            <Image Grid.Row="0" Source="apexpost_logo.png" WidthRequest="48" HeightRequest="48" HorizontalOptions="Start" Margin="0,0,0,8" />
+            <Label Grid.Row="1" Text="ApexPost Branch" TextColor="{StaticResource BrandWhite}" FontFamily="OpenSansSemibold" FontSize="18" />
+            <Label Grid.Row="2" Text="{Binding SignedInAs}" TextColor="#C9D6E6" FontSize="13" />
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- One template for every flyout item, so the text colour follows the theme on Android and Windows. -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid Padding="20,14">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{DynamicResource InputBackgroundColor}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <Label Text="{Binding Title}"
+                       TextColor="{DynamicResource TextPrimaryColor}"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="15"
+                       VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <FlyoutItem Title="Dashboard" Route="{x:Static nav:Routes.Dashboard}">
+        <ShellContent x:Name="DashboardContent" Title="Dashboard" Route="dashboardPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Shipments" Route="{x:Static nav:Routes.Shipments}">
+        <ShellContent x:Name="ShipmentsContent" Title="Shipments" Route="shipmentsPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="New Shipment" Route="{x:Static nav:Routes.NewShipment}">
+        <ShellContent x:Name="NewShipmentContent" Title="New shipment" Route="newShipmentPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Settings" Route="{x:Static nav:Routes.Settings}">
+        <ShellContent x:Name="SettingsContent" Title="Settings" Route="settingsPage" />
+    </FlyoutItem>
+
+    <Shell.FlyoutFooter>
+        <Grid Padding="16,12,16,20">
+            <Button Text="Sign out" Style="{StaticResource SecondaryButton}" Command="{Binding SignOutCommand}" />
+        </Grid>
+    </Shell.FlyoutFooter>
+
+</Shell>

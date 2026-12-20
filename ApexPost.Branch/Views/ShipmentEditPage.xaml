@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Create / edit shipment (one page, two modes: the "New Shipment" flyout page and the pushed edit page).
+  Layout: a ScrollView around the form (a long form on a phone, no CollectionView inside). The fields sit in a Grid for
+  alignment: two columns on a desktop (fields in pairs), one column on a phone; Grid.Row / Grid.Column / Grid.ColumnSpan come
+  from {OnIdiom}. Each field has its own message label for the API's 400 validation messages.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             x:Class="ApexPost.Branch.Views.ShipmentEditPage"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="{OnIdiom Phone=16, Default=28}" Spacing="14" MaximumWidthRequest="760">
+
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding Title}" Style="{StaticResource TitleLabel}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Required fields must be filled before you can save. The API checks every value."
+                           Style="{StaticResource SubtitleLabel}" />
+                </VerticalStackLayout>
+
+                <controls:ErrorBanner />
+
+                <Border Style="{StaticResource CardBorder}">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16" RowSpacing="0"
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                        <!-- RowSpacing is 0 and each field has bottom padding instead: on a desktop rows 4-6 stay empty,
+                             and empty rows would still add RowSpacing (white space under City). -->
+
+                        <!-- Tracking number: typed when creating, read-only when editing (the API does not change it) -->
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
+                            <Label Text="Tracking number" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry Text="{Binding TrackingNumber, Mode=TwoWay}"
+                                       IsReadOnly="{Binding IsEdit}"
+                                       Placeholder="APX-12345678"
+                                       Keyboard="Plain"
+                                       ReturnType="Next"
+                                       SemanticProperties.Description="Tracking number" />
+                            </Border>
+                            <Label Text="{Binding TrackingNumberError}" Style="{StaticResource ErrorLabel}"
+                                   IsVisible="{Binding TrackingNumberError, Converter={StaticResource HasText}}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=1, Default=0}"
+                                             Grid.Column="{OnIdiom Phone=0, Default=1}"
+                                             Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
+                            <Label Text="Weight (kg)" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry Text="{Binding WeightText, Mode=TwoWay}"
+                                       Placeholder="for example 2.5"
+                                       Keyboard="Numeric"
+                                       ReturnType="Next"
+                                       SemanticProperties.Description="Weight in kilograms" />
+                            </Border>
+                            <Label Text="{Binding WeightError}" Style="{StaticResource ErrorLabel}"
+                                   IsVisible="{Binding WeightError, Converter={StaticResource HasText}}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=2, Default=1}" Grid.Column="0"
+                                             Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
+                            <Label Text="Recipient name" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry Text="{Binding RecipientName, Mode=TwoWay}"
+                                       Placeholder="Full name"
+                                       Keyboard="Text"
+                                       ReturnType="Next"
+                                       SemanticProperties.Description="Recipient name" />
+                            </Border>
+                            <Label Text="{Binding RecipientNameError}" Style="{StaticResource ErrorLabel}"
+                                   IsVisible="{Binding RecipientNameError, Converter={StaticResource HasText}}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=3, Default=1}"
+                                             Grid.Column="{OnIdiom Phone=0, Default=1}"
+                                             Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
+                            <Label Text="Recipient phone" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry Text="{Binding RecipientPhone, Mode=TwoWay}"
+                                       Placeholder="+44 20 7946 0000"
+                                       Keyboard="Telephone"
+                                       ReturnType="Next"
+                                       SemanticProperties.Description="Recipient phone" />
+                            </Border>
+                            <Label Text="{Binding RecipientPhoneError}" Style="{StaticResource ErrorLabel}"
+                                   IsVisible="{Binding RecipientPhoneError, Converter={StaticResource HasText}}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=4, Default=2}" Grid.Column="0" Grid.ColumnSpan="2" Spacing="4">
+                            <Label Text="Address" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry Text="{Binding RecipientAddress, Mode=TwoWay}"
+                                       Placeholder="Street and number"
+                                       Keyboard="Text"
+                                       ReturnType="Next"
+                                       SemanticProperties.Description="Recipient address" />
+                            </Border>
+                            <Label Text="{Binding RecipientAddressError}" Style="{StaticResource ErrorLabel}"
+                                   IsVisible="{Binding RecipientAddressError, Converter={StaticResource HasText}}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=5, Default=3}" Grid.Column="0"
+                                             Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
+                            <Label Text="City" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry Text="{Binding RecipientCity, Mode=TwoWay}"
+                                       Placeholder="for example Brightport"
+                                       Keyboard="Text"
+                                       ReturnType="Done"
+                                       SemanticProperties.Description="Recipient city" />
+                            </Border>
+                            <Label Text="{Binding RecipientCityError}" Style="{StaticResource ErrorLabel}"
+                                   IsVisible="{Binding RecipientCityError, Converter={StaticResource HasText}}" />
+                        </VerticalStackLayout>
+
+                        <!-- Status: only when editing; sent to the API's separate status endpoint -->
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=6, Default=3}"
+                                             Grid.Column="{OnIdiom Phone=0, Default=1}"
+                                             Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                                             Spacing="4"
+                                             IsVisible="{Binding IsEdit}">
+                            <Label Text="Status" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Picker ItemsSource="{Binding Statuses}"
+                                        SelectedItem="{Binding Status, Mode=TwoWay}"
+                                        ItemDisplayBinding="{Binding ., Converter={StaticResource EnumToText}}"
+                                        Title="{OnPlatform Android='Choose the new status'}"
+                                        SemanticProperties.Description="Status" />
+                                <!-- Title only on Android, where it is the heading of the choice dialog. On Windows the Title
+                                     becomes the ComboBox header, a second "Status" inside the box under the field label. -->
+                            </Border>
+                            <Label Text="{Binding StatusError}" Style="{StaticResource ErrorLabel}"
+                                   IsVisible="{Binding StatusError, Converter={StaticResource HasText}}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Button row: Save follows CanExecute (required fields filled, not busy) -->
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="{Binding SaveText}" Command="{Binding SaveCommand}" />
+                    <Button Text="Cancel" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" />
+                    <Button Text="Delete"
+                            Style="{StaticResource DangerButton}"
+                            Command="{Binding DeleteCommand}"
+                            IsVisible="{Binding IsEdit}"
+                            SemanticProperties.Hint="Asks for confirmation first" />
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- The bottom bar on the "New Shipment" flyout page (nothing highlighted: it is not one of the bar's pages);
+             the pushed edit page has a back button instead. -->
+        <controls:FloatingBottomBar Grid.Row="1" IsVisible="{Binding IsNew}" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Development only. The Android emulator reaches the API on the PC through 10.0.2.2 and does not trust the ASP.NET Core
+  development certificate, so a Debug build talks to the API's plain HTTP port there (see Services/ApiEndpoint.cs).
+  Clear text is allowed for 10.0.2.2 and nothing else. MainApplication.cs points the app at this file in Debug builds only;
+  a Release build keeps Android's default (no clear-text traffic at all).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

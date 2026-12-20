@@ -1,4 +1,4 @@
-# ApexPost Counter Platform (Week 6: security, quality, observability and the admin panel)
+# ApexPost Counter Platform (Weeks 7–8: the ApexPost Branch App, .NET MAUI)
 
 ASP.NET Core MVC application (.NET 10, C# 14) for ApexPost branches: retail sales, parcel and letter shipping,
 money orders and identity verification from one counter. Data lives in **SQL Server** (Entity Framework Core 10) behind the same
@@ -23,6 +23,7 @@ application interfaces that Week 2 used for JSON files, so the business rules di
 |`ApexPost.Observability`|Week 6: shared Serilog (structured logs, masking of secrets and personal data) and OpenTelemetry setup for Api, Web and Admin. See [OBSERVABILITY.md](OBSERVABILITY.md).|
 |`ApexPost.Admin`|Week 6: Blazor admin panel (Interactive Server). Its only backend is ApexPost.Api, through the typed client. See [ADMIN-PANEL.md](ADMIN-PANEL.md).|
 |`ApexPost.Admin.Tests`|Week 6: tests of the admin panel's own logic (return URL, token, session expiry, error translation).|
+|`ApexPost.Branch`|Weeks 7–8: .NET MAUI app for branch staff (Android and Windows) on the live API through the typed client. See [MAUI-DESIGN.md](MAUI-DESIGN.md) and [Weeks 7–8](#weeks-78-apexpost-branch-app-net-maui) below.|
 |`ApexPost.UnitTests`|xUnit tests with in-memory fakes and a spy unit of work (business rules, pricing, tax, price revision, cache, courier).|
 |`ApexPost.IntegrationTests`|`WebApplicationFactory` tests against a **disposable SQL Server test database** (pipeline, security, audit, seeding, transactions, concurrency, N+1, stored procedures).|
 
@@ -319,3 +320,109 @@ Playwright script and the automatic security re-test (`a3-security-smoke-*.md`) 
 Claude also wrote the measured results into the documents from the output and screenshots of my runs, and cropped six
 screenshots to remove other windows in the background. Commits written with AI help say so in their message ("AI-assisted").
 
+## Weeks 7–8: ApexPost Branch App (.NET MAUI)
+
+`ApexPost.Branch` is the app branch staff use on the ApexPost API: sign-in, dashboard, shipment list (search, status filter,
+paging), details with scan history, create, edit, status change and delete. It runs on **Windows** and the **Android emulator**
+and calls the API only through the Week 4 typed client (`ApexPost.Client`). Design, handlers, XAML, layouts, MVVM, navigation map,
+screen → endpoint table, error handling and the API's limitations: **[MAUI-DESIGN.md](MAUI-DESIGN.md)**.
+Screenshots: [docs/week7-8](docs/week7-8).
+
+### What you need
+
+* .NET 10 SDK, SQL Server LocalDB, the development certificate trusted once (`dotnet dev-certs https --trust`) and the API
+  secrets set once (`scripts\set-dev-secrets.ps1`), as for the earlier weeks.
+* The **.NET MAUI workload** (Visual Studio 2026: ".NET Multi-platform App UI development", or `dotnet workload install maui`).
+* For Android: the Android SDK and an **Android emulator** (Visual Studio: Tools → Android → Android Device Manager).
+
+`ApexPost.Branch` is part of `ApexPost.slnx`, as the brief asks, so `dotnet build ApexPost.slnx` and `dotnet test ApexPost.slnx`
+now also build the MAUI project and need the MAUI workload and the Android SDK.
+(The Week 4 courier app `ApexPost.Courier` is still outside the solution.)
+**Last full run on the lab VM (20 Dec 2026, with `ApexPost.Branch` in the solution): `dotnet test ApexPost.slnx`, 453 passed,
+0 failed, 0 skipped.** The brief puts automated tests for the app out of scope, so the count is the same as in Week 6.
+
+### API base addresses (one place: `ApexPost.Branch/Services/ApiEndpoint.cs`)
+
+| App runs on | Base address | Why |
+|---|---|---|
+| Windows | `https://localhost:7241/` | Same PC as the API; the development certificate is trusted. The API's normal `https` launch profile. |
+| Android emulator | `http://10.0.2.2:5241/` | The emulator reaches the PC through `10.0.2.2` and does not trust the development certificate. **Development only**: the API runs with only its http URL, and only a Debug build of the app allows clear-text HTTP, and only to `10.0.2.2` (`Platforms/Android/Resources/xml/network_security_config.xml`). |
+
+The address is chosen with `#if ANDROID` in that one file. Settings and the sign-in page show the address in use.
+
+### 1. Start the API
+
+For the **Windows** app (launch profile `https`, `https://localhost:7241` and `http://localhost:5241`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\week7-8-start-api.ps1
+```
+
+For the **Android emulator** (Development, `http://localhost:5241` only):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\week7-8-start-api.ps1 -Http
+```
+
+Why a separate http mode: the API's `https` profile also listens on `http://localhost:5241`, but `app.UseHttpsRedirection()`
+redirects every http request to https, which the emulator cannot follow. With only the http URL the middleware finds no https
+port and does not redirect. The script sets `ASPNETCORE_ENVIRONMENT=Development`; the API code is not changed.
+Stop the API with **Ctrl+C** before switching modes. `-TokenMinutes 1` gives a one-minute token, to show "Session expired".
+
+### 2. Run the app on Windows
+
+```powershell
+dotnet run --project ApexPost.Branch -f net10.0-windows10.0.19041.0
+```
+
+Or in Visual Studio: set `ApexPost.Branch` as start-up project, choose **Windows Machine**, press F5.
+
+### 3. Run the app on the Android emulator
+
+Start the emulator first (Android Device Manager), start the API with `-Http`, then:
+
+```powershell
+dotnet build ApexPost.Branch -t:Run -f net10.0-android
+```
+
+Or in Visual Studio: choose the emulator in the run list, press F5. Use a **Debug** build (only Debug allows HTTP to `10.0.2.2`).
+
+### Accounts
+
+The API's demo accounts `admin` (Admin: everything) and `courier007` / `courier008` (Courier: read and status change; create, edit
+and delete give 403). Their password is the `Auth:DemoPassword` user secret of `ApexPost.Api`. To copy it to the clipboard without
+showing it on the screen:
+
+```powershell
+((dotnet user-secrets list --project ApexPost.Api | Select-String "^Auth:DemoPassword = ").ToString() -split " = ",2)[1] | Set-Clipboard
+```
+
+The JWT is kept in memory only, for the session. If the API cannot be reached the app says "Can't reach the server" and offers
+**Try again**; the details of unexpected errors go to `%TEMP%\ApexPost.Branch-errors.log` (no tokens or passwords).
+
+### Week 7 in-memory mode
+
+The Week 7 data service is still in the code. To run without the API, change the one line in `ApexPost.Branch/App.xaml.cs` back to
+`_data = new InMemoryShipmentDataService(_session);` (sample data, users `admin` / `courier007` / `courier008`, password `demo`,
+a fake value written in the code, not a secret).
+
+### Screenshots (trainer's rule)
+
+The trainer's rule from 19 Dec 2026 replaces "every screen on both platforms in both themes": **one Android screenshot** (any theme),
+**one Windows screenshot in the light theme**, and **every other page on Windows in the dark theme**, plus the 400, 409, 403 and
+session-expired cases. All were taken against the live API. List: [MAUI-DESIGN.md, section 12](MAUI-DESIGN.md#12-screenshots).
+
+### AI usage (Weeks 7–8)
+
+Claude (Anthropic) was used for the Weeks 7–8 work: it drafted the code of `ApexPost.Branch` (project setup, resources and themes,
+MVVM base classes, ViewModels, XAML screens, Shell navigation, controls, handler customisations, the in-memory and API data services
+and the error mapping), the script `scripts/week7-8-start-api.ps1`, MAUI-DESIGN.md, this README section and the commit messages
+of the branch `week7-8-maui`. The commit messages on this branch do not repeat the "AI-assisted" tag, so this note covers every
+commit of the branch.
+
+What I did and changed: I built and ran every version on the lab VM, tested every flow and error case on the live API (step by step,
+with my own test data) and took all screenshots. My test runs found problems that were then fixed: the Windows app closed at start-up
+(the Entry handler stored a `Thickness` in WinUI resources: COMException 0x800F0902, found with Event Viewer and the app's error log),
+the inner text box showed two colours, the bottom bar did not highlight the current page, there was empty space under the form, and
+the status Picker showed "Status" twice on Windows. I also set the screenshot plan from the trainer's rule. I did not hand-write the
+C# or XAML; I reviewed it and asked for changes where something did not work or did not match the brief.

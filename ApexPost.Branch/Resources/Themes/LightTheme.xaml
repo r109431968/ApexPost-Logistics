@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Light theme. Every key here also exists in DarkTheme.xaml. ThemeService swaps the two dictionaries at runtime, and every
+  {DynamicResource} that uses one of these keys updates at once.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="ApexPost.Branch.Themes.LightTheme">
+
+    <Color x:Key="PageBackgroundColor">#F4F6FA</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    <Color x:Key="InputBackgroundColor">#EEF2F7</Color>
+    <Color x:Key="BorderColor">#D8E0EA</Color>
+
+    <Color x:Key="TextPrimaryColor">#1B2533</Color>
+    <Color x:Key="TextSecondaryColor">#5B6778</Color>
+
+    <Color x:Key="PrimaryColor">#1F4E8C</Color>
+    <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+    <Color x:Key="AccentColor">#E07B12</Color>
+    <Color x:Key="DangerColor">#C0392B</Color>
+    <Color x:Key="SuccessColor">#1E8449</Color>
+
+    <Color x:Key="DisabledColor">#CBD5E1</Color>
+    <Color x:Key="DisabledTextColor">#64748B</Color>
+
+    <Color x:Key="ShellBackgroundColor">#17365D</Color>
+    <Color x:Key="ShellForegroundColor">#FFFFFF</Color>
+    <Color x:Key="FlyoutBackgroundColor">#FFFFFF</Color>
+    <Color x:Key="FlyoutHeaderColor">#17365D</Color>
+
+    <Color x:Key="NavBarColor">#14243A</Color>
+    <Color x:Key="NavBarActiveColor">#315B91</Color>
+    <Color x:Key="NavBarTextColor">#FFFFFF</Color>
+
+    <SolidColorBrush x:Key="ShadowBrush" Color="#40000000" />
+
+</ResourceDictionary>

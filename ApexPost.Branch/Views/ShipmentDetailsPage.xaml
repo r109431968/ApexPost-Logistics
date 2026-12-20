@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Shipment details, pushed from the list with the shipment passed through the constructor (stack navigation, Stage 1).
+  Content switching (Stage 2): the fixed "Overview / Scan history" header raises an event and the page puts the matching
+  ContentView in ContentHost. Both views use this page's ViewModel.
+  Layout: a Grid with header rows (Auto) and the content host (*), so the scan list gets a bounded height.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:behaviors="clr-namespace:ApexPost.Branch.Behaviors"
+             x:Class="ApexPost.Branch.Views.ShipmentDetailsPage"
+             Title="{Binding Title}">
+
+    <ContentPage.Behaviors>
+        <behaviors:AppearingBehavior Command="{Binding LoadCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12" Padding="{OnIdiom Phone=12, Default=24}">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                <Label Text="{Binding Shipment.TrackingNumber}" Style="{StaticResource TitleLabel}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="{Binding Shipment.RecipientName}" Style="{StaticResource SubtitleLabel}" />
+            </VerticalStackLayout>
+            <controls:StatusBadge Grid.Column="1" Status="{Binding Shipment.Status}" VerticalOptions="Center" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="10">
+            <controls:SectionSwitcher x:Name="Switcher"
+                                      SectionSelected="OnSectionSelected"
+                                      WidthRequest="{OnIdiom Phone=-1, Default=380}"
+                                      HorizontalOptions="{OnIdiom Phone=Fill, Default=Start}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="22" HorizontalOptions="Start" />
+            <controls:ErrorBanner />
+        </VerticalStackLayout>
+
+        <!-- The content host: OverviewView or ScanHistoryView -->
+        <ContentView x:Name="ContentHost" Grid.Row="2" />
+    </Grid>
+</ContentPage>

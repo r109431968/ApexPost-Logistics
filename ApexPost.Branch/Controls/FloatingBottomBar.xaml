@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Custom floating bottom bar (StudentHub Stage 4), a ContentView and not a Shell TabBar. Each main page puts it in the last
+  row of its Grid and sets ActiveRoute, which highlights the current page.
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexPost.Branch.Controls.FloatingBottomBar">
+
+    <Border BackgroundColor="{DynamicResource NavBarColor}"
+            Stroke="{DynamicResource BorderColor}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 24"
+            Padding="6"
+            Margin="{OnIdiom Phone=12, Default=16}"
+            HorizontalOptions="{OnIdiom Phone=Fill, Default=Center}"
+            WidthRequest="{OnIdiom Phone=-1, Default=480}">
+        <Border.Shadow>
+            <Shadow Brush="Black" Offset="0,4" Radius="14" Opacity="0.35" />
+        </Border.Shadow>
+
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+            <Button x:Name="DashboardButton"
+                    Grid.Column="0"
+                    Text="Dashboard"
+                    Style="{StaticResource NavBarButton}"
+                    Clicked="OnDashboardClicked"
+                    SemanticProperties.Hint="Opens the dashboard" />
+            <Button x:Name="ShipmentsButton"
+                    Grid.Column="1"
+                    Text="Shipments"
+                    Style="{StaticResource NavBarButton}"
+                    Clicked="OnShipmentsClicked"
+                    SemanticProperties.Hint="Opens the shipment list" />
+            <Button x:Name="SettingsButton"
+                    Grid.Column="2"
+                    Text="Settings"
+                    Style="{StaticResource NavBarButton}"
+                    Clicked="OnSettingsClicked"
+                    SemanticProperties.Hint="Opens the settings" />
+        </Grid>
+    </Border>
+
+</ContentView>
