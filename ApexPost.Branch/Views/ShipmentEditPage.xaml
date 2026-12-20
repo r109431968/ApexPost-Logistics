@@ -25,11 +25,13 @@
                 <controls:ErrorBanner />
 
                 <Border Style="{StaticResource CardBorder}">
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16" RowSpacing="14"
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16" RowSpacing="0"
                           RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                        <!-- RowSpacing is 0 and each field has bottom padding instead: on a desktop rows 4-6 stay empty,
+                             and empty rows would still add RowSpacing (white space under City). -->
 
                         <!-- Tracking number: typed when creating, read-only when editing (the API does not change it) -->
-                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
                             <Label Text="Tracking number" Style="{StaticResource FieldLabel}" />
                             <Border Style="{StaticResource InputBorder}">
                                 <Entry Text="{Binding TrackingNumber, Mode=TwoWay}"
@@ -43,7 +45,7 @@
                                    IsVisible="{Binding TrackingNumberError, Converter={StaticResource HasText}}" />
                         </VerticalStackLayout>
 
-                        <VerticalStackLayout Grid.Row="{OnIdiom Phone=1, Default=0}"
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=1, Default=0}"
                                              Grid.Column="{OnIdiom Phone=0, Default=1}"
                                              Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
                             <Label Text="Weight (kg)" Style="{StaticResource FieldLabel}" />
@@ -58,7 +60,7 @@
                                    IsVisible="{Binding WeightError, Converter={StaticResource HasText}}" />
                         </VerticalStackLayout>
 
-                        <VerticalStackLayout Grid.Row="{OnIdiom Phone=2, Default=1}" Grid.Column="0"
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=2, Default=1}" Grid.Column="0"
                                              Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
                             <Label Text="Recipient name" Style="{StaticResource FieldLabel}" />
                             <Border Style="{StaticResource InputBorder}">
@@ -72,7 +74,7 @@
                                    IsVisible="{Binding RecipientNameError, Converter={StaticResource HasText}}" />
                         </VerticalStackLayout>
 
-                        <VerticalStackLayout Grid.Row="{OnIdiom Phone=3, Default=1}"
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=3, Default=1}"
                                              Grid.Column="{OnIdiom Phone=0, Default=1}"
                                              Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
                             <Label Text="Recipient phone" Style="{StaticResource FieldLabel}" />
@@ -87,7 +89,7 @@
                                    IsVisible="{Binding RecipientPhoneError, Converter={StaticResource HasText}}" />
                         </VerticalStackLayout>
 
-                        <VerticalStackLayout Grid.Row="{OnIdiom Phone=4, Default=2}" Grid.Column="0" Grid.ColumnSpan="2" Spacing="4">
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=4, Default=2}" Grid.Column="0" Grid.ColumnSpan="2" Spacing="4">
                             <Label Text="Address" Style="{StaticResource FieldLabel}" />
                             <Border Style="{StaticResource InputBorder}">
                                 <Entry Text="{Binding RecipientAddress, Mode=TwoWay}"
@@ -100,7 +102,7 @@
                                    IsVisible="{Binding RecipientAddressError, Converter={StaticResource HasText}}" />
                         </VerticalStackLayout>
 
-                        <VerticalStackLayout Grid.Row="{OnIdiom Phone=5, Default=3}" Grid.Column="0"
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=5, Default=3}" Grid.Column="0"
                                              Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}" Spacing="4">
                             <Label Text="City" Style="{StaticResource FieldLabel}" />
                             <Border Style="{StaticResource InputBorder}">
@@ -115,7 +117,7 @@
                         </VerticalStackLayout>
 
                         <!-- Status: only when editing; sent to the API's separate status endpoint -->
-                        <VerticalStackLayout Grid.Row="{OnIdiom Phone=6, Default=3}"
+                        <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=6, Default=3}"
                                              Grid.Column="{OnIdiom Phone=0, Default=1}"
                                              Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
                                              Spacing="4"
