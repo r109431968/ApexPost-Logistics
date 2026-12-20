@@ -449,27 +449,6 @@ the sign-in could finish. The VM has no real GPU, so the emulator draws in softw
 as the API and the other tools. The Android sign-in and the list screenshot (21) will be added after checking the emulator setup
 with the trainer; the steps are in the README ("Run the app on the Android emulator").
 
----|---|---|---|
-| 1 | Sign-in | Windows, dark | `w01-sign-in-dark` |
-| 2 | Dashboard | Windows, dark | `w02-dashboard-dark` |
-| 3 | Shipments list | Windows, dark | `w03-shipments-dark` |
-| 4 | Details: Overview | Windows, dark | `w04-details-overview-dark` |
-| 5 | Details: Scan history | Windows, dark | `w05-details-scan-history-dark` |
-| 6 | New shipment: **400** validation next to the fields | Windows, dark | `w06-new-shipment-400-dark` |
-| 7 | New shipment: **409** duplicate tracking number | Windows, dark | `w07-new-shipment-409-dark` |
-| 8 | Edit shipment | Windows, dark | `w08-edit-shipment-dark` |
-| 9 | Edit: **409** status cannot move from PickedUp to Delivered | Windows, dark | `w09-edit-409-status-dark` |
-| 10 | Delete: **409** only a Created shipment can be deleted | Windows, dark | `w10-delete-409-dark` |
-| 11 | Delete confirmation | Windows, dark | `w11-delete-confirm-dark` |
-| 12 | **403** courier007 cannot create | Windows, dark | `w12-courier-403-dark` |
-| 13 | **404** shipment not found | Windows, dark | `w13-not-found-404-dark` |
-| 14 | **429** too many sign-in attempts | Windows, dark | `w14-too-many-429-dark` |
-| 15 | **Session expired** return to sign-in (401) | Windows, dark | `w15-session-expired-dark` |
-| 16 | Network failure with Try again | Windows, dark | `w16-network-retry-dark` |
-| 17 | Settings | Windows, dark | `w17-settings-dark` |
-| 18 | Dashboard | **Windows, light** | `w18-dashboard-light` |
-| 19 | Shipments list | **Android emulator** | `a01-android-shipments` |
-
 ---
 
 ## 13. Requirement checklist
