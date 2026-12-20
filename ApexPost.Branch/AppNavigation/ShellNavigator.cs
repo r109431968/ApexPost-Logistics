@@ -39,5 +39,5 @@ public sealed class ShellNavigator : INavigator
     public Task BackToListAsync() => CurrentShell.Navigation.PopToRootAsync();
 
     public Task<bool> ConfirmAsync(string title, string message, string accept, string cancel) =>
-        CurrentShell.DisplayAlert(title, message, accept, cancel);
+        CurrentShell.DisplayAlertAsync(title, message, accept, cancel);
 }
