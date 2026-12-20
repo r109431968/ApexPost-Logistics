@@ -120,7 +120,7 @@ Other examples in this app: `Picker` → `PickerHandler` → Android `MauiPicker
   `<OnIdiom>` element (`ShipmentsPage.xaml`), and `Shell.FlyoutHeader`, `Shell.ItemTemplate`, `CollectionView.ItemTemplate`,
   `CollectionView.EmptyView`, `ContentPage.Behaviors` are property elements.
 * **Attached properties**: `Grid.Row`, `Grid.Column`, `Grid.ColumnSpan` (forms, cards, page rows), `AbsoluteLayout.LayoutBounds`
-  and `AbsoluteLayout.LayoutFlags` (floating button), `SemanticProperties.Description`, `Shell.NavBarIsVisible`.
+  and `AbsoluteLayout.LayoutFlags` (floating button), `SemanticProperties.Description` (screen-reader text).
 
 ### 3.2 XAML compilation (XamlC)
 
@@ -186,7 +186,7 @@ Every layout is used where it is the right tool; the reason is also written at t
 | Scan history (section) | **Grid** that gives the second CollectionView all remaining height (it scrolls by itself, no ScrollView around it). |
 | Create / edit shipment | **ScrollView** around a long form; the fields sit in a **Grid** for alignment: two columns on a desktop, one column on a phone (`{OnIdiom}` positions); **HorizontalStackLayout** for Save / Cancel / Delete. |
 | Settings | **ScrollView** with cards in a **VerticalStackLayout**; inside a card a **Grid** puts the Switch next to its text. |
-| Shell flyout header | **VerticalStackLayout** (logo, app name, signed-in user). |
+| Shell flyout header | **Grid** with three Auto rows (logo, app name, signed-in user), on the header colour. |
 | Floating bottom bar | **Grid** with three equal columns inside a rounded Border. |
 
 **Phone and desktop**: the flyout is a drawer on a phone and stays open (Locked) on a desktop; cards and form fields change from
@@ -439,28 +439,7 @@ light and dark" from the brief.
 | 17 | Network failure with **Try again** (API stopped) | Windows, dark | [w17-network-retry-dark.png](docs/week7-8/w17-network-retry-dark.png) |
 | 18 | Settings (theme switch, API address, Sign out) | Windows, dark | [w18-settings-dark.png](docs/week7-8/w18-settings-dark.png) |
 | 19 | Settings after the runtime theme switch | **Windows, light** | [w19-settings-light.png](docs/week7-8/w19-settings-light.png) |
-| 20 | Shipments list | **Android emulator** | [a01-android-shipments.png](docs/week7-8/a01-android-shipments.png) |
-
----|---|---|---|
-| 1 | Sign-in | Windows, dark | `w01-sign-in-dark` |
-| 2 | Dashboard | Windows, dark | `w02-dashboard-dark` |
-| 3 | Shipments list | Windows, dark | `w03-shipments-dark` |
-| 4 | Details: Overview | Windows, dark | `w04-details-overview-dark` |
-| 5 | Details: Scan history | Windows, dark | `w05-details-scan-history-dark` |
-| 6 | New shipment: **400** validation next to the fields | Windows, dark | `w06-new-shipment-400-dark` |
-| 7 | New shipment: **409** duplicate tracking number | Windows, dark | `w07-new-shipment-409-dark` |
-| 8 | Edit shipment | Windows, dark | `w08-edit-shipment-dark` |
-| 9 | Edit: **409** status cannot move from PickedUp to Delivered | Windows, dark | `w09-edit-409-status-dark` |
-| 10 | Delete: **409** only a Created shipment can be deleted | Windows, dark | `w10-delete-409-dark` |
-| 11 | Delete confirmation | Windows, dark | `w11-delete-confirm-dark` |
-| 12 | **403** courier007 cannot create | Windows, dark | `w12-courier-403-dark` |
-| 13 | **404** shipment not found | Windows, dark | `w13-not-found-404-dark` |
-| 14 | **429** too many sign-in attempts | Windows, dark | `w14-too-many-429-dark` |
-| 15 | **Session expired** return to sign-in (401) | Windows, dark | `w15-session-expired-dark` |
-| 16 | Network failure with Try again | Windows, dark | `w16-network-retry-dark` |
-| 17 | Settings | Windows, dark | `w17-settings-dark` |
-| 18 | Dashboard | **Windows, light** | `w18-dashboard-light` |
-| 19 | Shipments list | **Android emulator** | `a01-android-shipments` |
+| 20 | Shipments list | **Android emulator** | `a01-android-shipments.png` |
 
 ---
 

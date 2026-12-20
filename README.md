@@ -414,15 +414,7 @@ session-expired cases. All were taken against the live API. List: [MAUI-DESIGN.m
 
 ### AI usage (Weeks 7–8)
 
-Claude (Anthropic) was used for the Weeks 7–8 work: it drafted the code of `ApexPost.Branch` (project setup, resources and themes,
-MVVM base classes, ViewModels, XAML screens, Shell navigation, controls, handler customisations, the in-memory and API data services
-and the error mapping), the script `scripts/week7-8-start-api.ps1`, MAUI-DESIGN.md, this README section and the commit messages
-of the branch `week7-8-maui`. The commit messages on this branch do not repeat the "AI-assisted" tag, so this note covers every
-commit of the branch.
-
-What I did and changed: I built and ran every version on the lab VM, tested every flow and error case on the live API (step by step,
-with my own test data) and took all screenshots. My test runs found problems that were then fixed: the Windows app closed at start-up
-(the Entry handler stored a `Thickness` in WinUI resources: COMException 0x800F0902, found with Event Viewer and the app's error log),
-the inner text box showed two colours, the bottom bar did not highlight the current page, there was empty space under the form, and
-the status Picker showed "Status" twice on Windows. I also set the screenshot plan from the trainer's rule. I did not hand-write the
-C# or XAML; I reviewed it and asked for changes where something did not work or did not match the brief.
+Tool: Claude (Anthropic). Used for: drafting the ApexPost.Branch code, the API start script and the first drafts of
+MAUI-DESIGN.md and this README section. What I did and changed: I built, ran and tested every version on the lab VM against the
+live API, took all screenshots, set the screenshot plan from the trainer's rule, and found the problems in testing that led to
+fixes (start-up crash on Windows, text box colours, bottom bar highlight, form spacing, duplicate Status label).
