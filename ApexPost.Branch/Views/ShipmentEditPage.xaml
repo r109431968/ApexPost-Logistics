@@ -127,8 +127,10 @@
                                 <Picker ItemsSource="{Binding Statuses}"
                                         SelectedItem="{Binding Status, Mode=TwoWay}"
                                         ItemDisplayBinding="{Binding ., Converter={StaticResource EnumToText}}"
-                                        Title="Status"
+                                        Title="{OnPlatform Android='Choose the new status'}"
                                         SemanticProperties.Description="Status" />
+                                <!-- Title only on Android, where it is the heading of the choice dialog. On Windows the Title
+                                     becomes the ComboBox header, a second "Status" inside the box under the field label. -->
                             </Border>
                             <Label Text="{Binding StatusError}" Style="{StaticResource ErrorLabel}"
                                    IsVisible="{Binding StatusError, Converter={StaticResource HasText}}" />
