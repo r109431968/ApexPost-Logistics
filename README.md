@@ -411,9 +411,6 @@ a fake value written in the code, not a secret).
 The trainer's rule from 19 Dec 2026 replaces "every screen on both platforms in both themes": **one Android screenshot** (any theme),
 **one Windows screenshot in the light theme**, and **every other page on Windows in the dark theme**, plus the 400, 409, 403 and
 session-expired cases. All were taken against the live API. List: [MAUI-DESIGN.md, section 12](MAUI-DESIGN.md#12-screenshots).
-Status: all Windows screenshots are done. On Android the app builds, installs and starts on the emulator with the right address;
-the emulator then froze on the lab VM before sign-in, so the Android list screenshot is still to come (details in MAUI-DESIGN.md,
-section 12).
 
 ### AI usage (Weeks 7–8)
 
