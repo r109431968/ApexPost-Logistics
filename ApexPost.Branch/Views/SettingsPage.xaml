@@ -3,6 +3,8 @@
   Settings: theme switch (runtime, DynamicResource), the API address in use, the session, and Sign out.
   Layout: a ScrollView with cards stacked vertically (VerticalStackLayout); inside a card, a Grid puts the switch next to its
   text. The floating bottom bar is in the last row of the page Grid.
+  Binding modes: TwoWay for the theme switch (the user changes it), OneWay for the theme name (the ViewModel changes it),
+  OneTime for values that stay the same for the whole session (API address, user, session end, version).
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -22,7 +24,7 @@
                     <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="2">
                         <Label Grid.Row="0" Grid.Column="0" Text="Dark theme" Style="{StaticResource ValueLabel}" />
                         <Label Grid.Row="1" Grid.Column="0"
-                               Text="{Binding ThemeName, StringFormat='Now: {0}. The colours change at once on every screen.'}"
+                               Text="{Binding ThemeName, Mode=OneWay, StringFormat='Now: {0}. The colours change at once on every screen.'}"
                                Style="{StaticResource CaptionLabel}" />
                         <Switch Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
                                 IsToggled="{Binding IsDarkTheme, Mode=TwoWay}"
@@ -34,7 +36,7 @@
                 <Border Style="{StaticResource CardBorder}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="API address in use" Style="{StaticResource FieldLabel}" />
-                        <Label Text="{Binding DataSource}" Style="{StaticResource ValueLabel}" LineBreakMode="CharacterWrap" />
+                        <Label Text="{Binding DataSource, Mode=OneTime}" Style="{StaticResource ValueLabel}" LineBreakMode="CharacterWrap" />
                         <Label Text="Windows uses https://localhost, the Android emulator http://10.0.2.2 (see the README)."
                                Style="{StaticResource CaptionLabel}" />
                     </VerticalStackLayout>
@@ -44,8 +46,8 @@
                     <VerticalStackLayout Spacing="10">
                         <VerticalStackLayout Spacing="2">
                             <Label Text="Signed in as" Style="{StaticResource FieldLabel}" />
-                            <Label Text="{Binding SignedInAs}" Style="{StaticResource ValueLabel}" />
-                            <Label Text="{Binding SessionEndsAt}" Style="{StaticResource CaptionLabel}" />
+                            <Label Text="{Binding SignedInAs, Mode=OneTime}" Style="{StaticResource ValueLabel}" />
+                            <Label Text="{Binding SessionEndsAt, Mode=OneTime}" Style="{StaticResource CaptionLabel}" />
                         </VerticalStackLayout>
                         <Button Text="Sign out"
                                 Style="{StaticResource DangerButton}"
@@ -55,7 +57,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Label Text="{Binding AppVersion}" Style="{StaticResource CaptionLabel}" />
+                <Label Text="{Binding AppVersion, Mode=OneTime}" Style="{StaticResource CaptionLabel}" />
             </VerticalStackLayout>
         </ScrollView>
 

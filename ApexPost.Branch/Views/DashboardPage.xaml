@@ -38,33 +38,33 @@
                                        Grid.Column="0"
                                        Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
                                        Title="Shipments today"
-                                       Value="{Binding CreatedToday}"
+                                       Value="{Binding CreatedToday, Mode=OneWay}"
                                        Caption="created today"
                                        AccentColor="{StaticResource BrandOrange}" />
                     <controls:StatCard Grid.Row="0"
                                        Grid.Column="{OnIdiom Phone=2, Default=1}"
                                        Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
                                        Title="In transit"
-                                       Value="{Binding InTransit}"
+                                       Value="{Binding InTransit, Mode=OneWay}"
                                        Caption="on the way"
                                        AccentColor="{markup:StatusColor InTransit}" />
                     <controls:StatCard Grid.Row="{OnIdiom Phone=1, Default=0}"
                                        Grid.Column="{OnIdiom Phone=0, Default=2}"
                                        Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
                                        Title="Delivered"
-                                       Value="{Binding Delivered}"
+                                       Value="{Binding Delivered, Mode=OneWay}"
                                        Caption="all time"
                                        AccentColor="{markup:StatusColor Delivered}" />
                     <controls:StatCard Grid.Row="{OnIdiom Phone=1, Default=0}"
                                        Grid.Column="{OnIdiom Phone=2, Default=3}"
                                        Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
                                        Title="Failed"
-                                       Value="{Binding Failed}"
+                                       Value="{Binding Failed, Mode=OneWay}"
                                        Caption="all time"
                                        AccentColor="{markup:StatusColor Failed}" />
                 </Grid>
 
-                <Label Text="{Binding Total, StringFormat='{0} shipments in total'}" Style="{StaticResource CaptionLabel}" />
+                <Label Text="{Binding Total, Mode=OneWay, StringFormat='{0} shipments in total'}" Style="{StaticResource CaptionLabel}" />
 
                 <Label Text="Quick actions" Style="{StaticResource SectionLabel}" Margin="0,8,0,0" />
                 <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="Start" AlignItems="Start">
