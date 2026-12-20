@@ -439,7 +439,15 @@ light and dark" from the brief.
 | 17 | Network failure with **Try again** (API stopped) | Windows, dark | [w17-network-retry-dark.png](docs/week7-8/w17-network-retry-dark.png) |
 | 18 | Settings (theme switch, API address, Sign out) | Windows, dark | [w18-settings-dark.png](docs/week7-8/w18-settings-dark.png) |
 | 19 | Settings after the runtime theme switch | **Windows, light** | [w19-settings-light.png](docs/week7-8/w19-settings-light.png) |
-| 20 | Shipments list | **Android emulator** | [a01-android-shipments.png](docs/week7-8/a01-android-shipments.png) |
+| 20 | App installed and started on the Android emulator: sign-in page with the Android address `http://10.0.2.2:5241/` (behind a system dialog of the emulator) | **Android emulator** | [a00-android-app-started.png](docs/week7-8/a00-android-app-started.png) |
+| 21 | Shipments list after sign-in | **Android emulator** | *pending, see below* |
+
+**Status of the Android run (20 Dec 2026).** The Android target builds, and the app was installed on the emulator
+(`pixel_7_-_api_36_0`, Android 16, WHPX acceleration) and started with the right base address (screenshot 20). On the lab VM the
+emulator then froze: Android showed "System UI isn't responding" and Windows marked the emulator window as not responding, before
+the sign-in could finish. The VM has no real GPU, so the emulator draws in software (`-gpu swiftshader_indirect`) on the same CPU
+as the API and the other tools. The Android sign-in and the list screenshot (21) will be added after checking the emulator setup
+with the trainer; the steps are in the README ("Run the app on the Android emulator").
 
 ---|---|---|---|
 | 1 | Sign-in | Windows, dark | `w01-sign-in-dark` |
@@ -480,7 +488,7 @@ light and dark" from the brief.
 | 2 | Central Styles with colours, implicit and explicit styles, BasedOn | `Resources/Styles`, §3.3 |
 | 2 | Light and dark themes switched at runtime with DynamicResource | `ThemeService`, Settings Switch, screenshots 18 and 19 |
 | 3 | Grid, Vertical/HorizontalStackLayout, FlexLayout, AbsoluteLayout, ScrollView, each where it fits; one line per screen | §4 |
-| 3 | Phone portrait and Windows desktop sizes | `{OnIdiom}`, §4, screenshots 3 and 20 |
+| 3 | Phone portrait and Windows desktop sizes | `{OnIdiom}`, §4, screenshot 3 (desktop), 20 (phone) |
 | 4 | Sign-in: IsPassword, Keyboard, ReturnType, button disabled until filled, wrong credentials / unreachable message | `SignInPage.xaml`, `SignInViewModel`, §5.1, screenshots 1, 14, 15, 17 |
 | 4 | Dashboard: four statistic cards and quick actions | `DashboardPage.xaml`, screenshot 2 |
 | 4 | List: CollectionView + ItemTemplate + EmptyView + status badge, search, filters, paging, tap opens details | `ShipmentsPage.xaml`, screenshot 3 |
@@ -488,7 +496,7 @@ light and dark" from the brief.
 | 4 | Create/edit: Entry + Picker, validation next to fields, Save/Cancel, Delete with confirmation | screenshots 6, 8, 11 (branch Picker: §10) |
 | 4 | Settings: theme switch, API address, Sign out | screenshot 18 |
 | 4 | Two handler customisations (AppendToMapping / ModifyMapping), platform code under #if | §5.2 |
-| 4 | Two visible Android/Windows styling differences | §5.3, screenshots 3 and 20 |
+| 4 | Two visible Android/Windows styling differences | §5.3, screenshots 3 (Windows) and 20 (Android) |
 | 4 | Reusable ContentView with a BindableProperty | §5.4 |
 | 5 | Views XAML only; code-behind only InitializeComponent, BindingContext, visual code | §6 |
 | 5 | Only ViewModels use the data service; created once in App, passed by constructor; no DI container | `App.xaml.cs`, §6 |
@@ -505,7 +513,7 @@ light and dark" from the brief.
 | 6 | Custom floating bottom bar with ActiveRoute, no re-navigation to the active route | `FloatingBottomBar`, §7 |
 | 7 | ApiShipmentDataService over the typed client, JWT on every call | §8 |
 | 7 | Same shapes in memory; switch without page/ViewModel changes (one line) | §8, `App.xaml.cs` |
-| 7 | All flows live on Windows and Android | screenshots 1–20 |
+| 7 | All flows live on Windows and Android | Windows: screenshots 1–19. Android: built, installed and started (20); sign-in and list on Android pending (§12) |
 | 7 | 400, 401, 403, 404, 409, 429, network handled as required | §9, screenshots 6, 7, 9, 10, 12–17 |
 | 7 | Base address per platform in one place, documented in README | `ApiEndpoint.cs`, README |
 | 8 | MAUI-DESIGN.md sections, screenshots, README, Git branch + PR, AI note | this file, README, branch `week7-8-maui` |
