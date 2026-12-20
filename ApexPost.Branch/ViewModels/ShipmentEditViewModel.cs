@@ -271,6 +271,12 @@ public sealed class ShipmentEditViewModel : ViewModelBase
 
     // ------------------------------------------------------------------ helpers
 
+    private static readonly string[] FormFields =
+    [
+        ShipmentFields.TrackingNumber, ShipmentFields.WeightKg, ShipmentFields.RecipientName, ShipmentFields.RecipientPhone,
+        ShipmentFields.RecipientAddress, ShipmentFields.RecipientCity, ShipmentFields.Status
+    ];
+
     /// <summary>Puts the API's 400 messages next to the matching fields (the keys are the API's property names).</summary>
     private bool ShowFieldErrors(DataServiceException error)
     {
@@ -284,7 +290,12 @@ public sealed class ShipmentEditViewModel : ViewModelBase
         RecipientAddressError = error.MessageFor(ShipmentFields.RecipientAddress);
         RecipientCityError = error.MessageFor(ShipmentFields.RecipientCity);
         StatusError = error.MessageFor(ShipmentFields.Status);
-        ErrorMessage = error.UserMessage;
+
+        // A 400 message for something that has no field on this form still reaches the user, in the banner.
+        var otherMessages = error.MessagesNotIn(FormFields);
+        ErrorMessage = otherMessages.Count > 0
+            ? $"{error.UserMessage} {string.Join(" ", otherMessages)}"
+            : error.FieldErrors.Count == 0 && !string.IsNullOrWhiteSpace(error.Detail) ? error.Detail : error.UserMessage;
         return true;
     }
 

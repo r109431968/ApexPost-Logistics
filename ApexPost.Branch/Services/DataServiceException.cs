@@ -81,4 +81,15 @@ public sealed class DataServiceException : Exception
     /// <summary>All messages for one field joined into one line, or null when the field is fine.</summary>
     public string? MessageFor(string field) =>
         FieldErrors.TryGetValue(field, out var messages) && messages.Length > 0 ? string.Join(" ", messages) : null;
+
+    /// <summary>The messages whose key is not one of <paramref name="shownFields"/>, so a screen can still show them (banner).</summary>
+    public IReadOnlyList<string> MessagesNotIn(IEnumerable<string> shownFields)
+    {
+        var shown = new HashSet<string>(shownFields, StringComparer.OrdinalIgnoreCase);
+        return FieldErrors
+            .Where(entry => !shown.Contains(entry.Key))
+            .SelectMany(entry => entry.Value)
+            .Where(message => !string.IsNullOrWhiteSpace(message))
+            .ToList();
+    }
 }
