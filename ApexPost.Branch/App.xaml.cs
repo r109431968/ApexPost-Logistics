@@ -27,9 +27,11 @@ public partial class App : Application
         Theme = new ThemeService(this);
         Theme.ApplySaved();
 
-        // The data service is created once. Week 7: sample data in memory. The switch to the live API (Week 8) changes only
-        // this line; no page or ViewModel changes, because both implement IShipmentDataService.
-        _data = new InMemoryShipmentDataService(_session);
+        // The data service is created once. Week 7 used sample data in memory:
+        //     _data = new InMemoryShipmentDataService(_session);
+        // Week 8 switched to the live ApexPost API by changing only the line below. No page or ViewModel changed, because both
+        // services implement IShipmentDataService and throw the same DataServiceException.
+        _data = new ApiShipmentDataService(_session);
 
         _navigator = new ShellNavigator(_data, _session);
         _session.Started += (_, _) => ShowRoot(() => new AppShell(_data, _session, Theme, _navigator));
