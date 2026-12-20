@@ -420,6 +420,28 @@ light and dark" from the brief.
 
 | # | Screen / case | Platform, theme | File |
 |---|---|---|---|
+| 1 | Sign-in | Windows, dark | [w01-sign-in-dark.png](docs/week7-8/w01-sign-in-dark.png) |
+| 2 | Dashboard | Windows, dark | [w02-dashboard-dark.png](docs/week7-8/w02-dashboard-dark.png) |
+| 3 | Shipments list (chips, badges, paging, floating button) | Windows, dark | [w03-shipments-dark.png](docs/week7-8/w03-shipments-dark.png) |
+| 4 | Details: Overview | Windows, dark | [w04-details-overview-dark.png](docs/week7-8/w04-details-overview-dark.png) |
+| 5 | Details: Scan history (second CollectionView) | Windows, dark | [w05-details-scan-history-dark.png](docs/week7-8/w05-details-scan-history-dark.png) |
+| 6 | New shipment: **400** validation messages next to the fields | Windows, dark | [w06-new-shipment-400-dark.png](docs/week7-8/w06-new-shipment-400-dark.png) |
+| 7 | New shipment: **409** duplicate tracking number (ProblemDetails detail) | Windows, dark | [w07-new-shipment-409-dark.png](docs/week7-8/w07-new-shipment-409-dark.png) |
+| 8 | Edit shipment (status Picker) | Windows, dark | [w08-edit-shipment-dark.png](docs/week7-8/w08-edit-shipment-dark.png) |
+| 9 | Edit: **409** a shipment cannot move from PickedUp to Delivered | Windows, dark | [w09-edit-409-status-dark.png](docs/week7-8/w09-edit-409-status-dark.png) |
+| 10 | Delete: **409** only a Created shipment can be deleted | Windows, dark | [w10-delete-409-dark.png](docs/week7-8/w10-delete-409-dark.png) |
+| 11 | Delete confirmation dialog | Windows, dark | [w11-delete-confirm-dark.png](docs/week7-8/w11-delete-confirm-dark.png) |
+| 12 | **403** courier007 may not create a shipment | Windows, dark | [w12-courier-403-dark.png](docs/week7-8/w12-courier-403-dark.png) |
+| 13 | **404** shipment not found (after it was deleted) | Windows, dark | [w13-not-found-404-dark.png](docs/week7-8/w13-not-found-404-dark.png) |
+| 14 | Sign-in: wrong user name or password (401 on sign-in) | Windows, dark | [w14-wrong-password-dark.png](docs/week7-8/w14-wrong-password-dark.png) |
+| 15 | **429** too many sign-in attempts | Windows, dark | [w15-too-many-429-dark.png](docs/week7-8/w15-too-many-429-dark.png) |
+| 16 | **Session expired**: return to sign-in after the token expired (401) | Windows, dark | [w16-session-expired-dark.png](docs/week7-8/w16-session-expired-dark.png) |
+| 17 | Network failure with **Try again** (API stopped) | Windows, dark | [w17-network-retry-dark.png](docs/week7-8/w17-network-retry-dark.png) |
+| 18 | Settings (theme switch, API address, Sign out) | Windows, dark | [w18-settings-dark.png](docs/week7-8/w18-settings-dark.png) |
+| 19 | Settings after the runtime theme switch | **Windows, light** | [w19-settings-light.png](docs/week7-8/w19-settings-light.png) |
+| 20 | Shipments list | **Android emulator** | [a01-android-shipments.png](docs/week7-8/a01-android-shipments.png) |
+
+---|---|---|---|
 | 1 | Sign-in | Windows, dark | `w01-sign-in-dark` |
 | 2 | Dashboard | Windows, dark | `w02-dashboard-dark` |
 | 3 | Shipments list | Windows, dark | `w03-shipments-dark` |
@@ -456,17 +478,17 @@ light and dark" from the brief.
 | 2 | XAML compilation on and explained | `MauiProgram.cs`, §3.2 |
 | 2 | StaticResource, DynamicResource, Binding with converter and StringFormat, x:Static, OnPlatform, OnIdiom, custom extension | §3.4, `Markup/StatusColorExtension.cs` |
 | 2 | Central Styles with colours, implicit and explicit styles, BasedOn | `Resources/Styles`, §3.3 |
-| 2 | Light and dark themes switched at runtime with DynamicResource | `ThemeService`, Settings Switch, screenshots 2 and 18 |
+| 2 | Light and dark themes switched at runtime with DynamicResource | `ThemeService`, Settings Switch, screenshots 18 and 19 |
 | 3 | Grid, Vertical/HorizontalStackLayout, FlexLayout, AbsoluteLayout, ScrollView, each where it fits; one line per screen | §4 |
-| 3 | Phone portrait and Windows desktop sizes | `{OnIdiom}`, §4, screenshot 19 |
-| 4 | Sign-in: IsPassword, Keyboard, ReturnType, button disabled until filled, wrong credentials / unreachable message | `SignInPage.xaml`, `SignInViewModel`, §5.1 |
+| 3 | Phone portrait and Windows desktop sizes | `{OnIdiom}`, §4, screenshots 3 and 20 |
+| 4 | Sign-in: IsPassword, Keyboard, ReturnType, button disabled until filled, wrong credentials / unreachable message | `SignInPage.xaml`, `SignInViewModel`, §5.1, screenshots 1, 14, 15, 17 |
 | 4 | Dashboard: four statistic cards and quick actions | `DashboardPage.xaml`, screenshot 2 |
 | 4 | List: CollectionView + ItemTemplate + EmptyView + status badge, search, filters, paging, tap opens details | `ShipmentsPage.xaml`, screenshot 3 |
 | 4 | Details: fields + scan history in a second CollectionView | screenshots 4 and 5 |
 | 4 | Create/edit: Entry + Picker, validation next to fields, Save/Cancel, Delete with confirmation | screenshots 6, 8, 11 (branch Picker: §10) |
-| 4 | Settings: theme switch, API address, Sign out | screenshot 17 |
+| 4 | Settings: theme switch, API address, Sign out | screenshot 18 |
 | 4 | Two handler customisations (AppendToMapping / ModifyMapping), platform code under #if | §5.2 |
-| 4 | Two visible Android/Windows styling differences | §5.3, screenshots 3 and 19 |
+| 4 | Two visible Android/Windows styling differences | §5.3, screenshots 3 and 20 |
 | 4 | Reusable ContentView with a BindableProperty | §5.4 |
 | 5 | Views XAML only; code-behind only InitializeComponent, BindingContext, visual code | §6 |
 | 5 | Only ViewModels use the data service; created once in App, passed by constructor; no DI container | `App.xaml.cs`, §6 |
@@ -475,7 +497,7 @@ light and dark" from the brief.
 | 5 | AsyncRelayCommand for API calls: IsBusy, no double run, errors as messages | `AsyncRelayCommand`, `ViewModelBase.RunAsync`, §6 |
 | 5 | CanExecute for sign-in and save; 400 next to fields | §6, screenshot 6 |
 | 5 | Item taps through commands | `SelectionChangedCommand`, §6 |
-| 6 | Starts on sign-in; root becomes AppShell; sign out or 401 returns to sign-in | §7, screenshot 15 |
+| 6 | Starts on sign-in; root becomes AppShell; sign out or 401 returns to sign-in | §7, screenshot 16 |
 | 6 | Flyout header with user; FlyoutItem routes Dashboard, Shipments, New Shipment, Settings; no NavigationPage | `AppShell.xaml`, §7 |
 | 6 | GoToAsync with absolute routes that match the FlyoutItem routes | `Routes`, `ShellNavigator`, §7 |
 | 6 | PushAsync with constructor passing; PopAsync / PopToRootAsync and list refresh | `ShellNavigator`, §7 |
@@ -483,7 +505,7 @@ light and dark" from the brief.
 | 6 | Custom floating bottom bar with ActiveRoute, no re-navigation to the active route | `FloatingBottomBar`, §7 |
 | 7 | ApiShipmentDataService over the typed client, JWT on every call | §8 |
 | 7 | Same shapes in memory; switch without page/ViewModel changes (one line) | §8, `App.xaml.cs` |
-| 7 | All flows live on Windows and Android | screenshots 1–19 |
-| 7 | 400, 401, 403, 404, 409, 429, network handled as required | §9, screenshots 6, 7, 9, 10, 12–16 |
+| 7 | All flows live on Windows and Android | screenshots 1–20 |
+| 7 | 400, 401, 403, 404, 409, 429, network handled as required | §9, screenshots 6, 7, 9, 10, 12–17 |
 | 7 | Base address per platform in one place, documented in README | `ApiEndpoint.cs`, README |
 | 8 | MAUI-DESIGN.md sections, screenshots, README, Git branch + PR, AI note | this file, README, branch `week7-8-maui` |
