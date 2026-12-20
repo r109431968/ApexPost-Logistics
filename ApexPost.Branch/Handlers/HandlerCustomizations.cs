@@ -58,7 +58,8 @@ public static class HandlerCustomizations
 #if WINDOWS
     // A WinUI TextBox draws its own background, border and a coloured bottom line when focused. Its template takes these
     // brushes from resources, so every state is made transparent; our InputBorder draws the field instead.
-    // Only brushes go into Resources; the border width is set on the control itself.
+    // Only brushes go into Resources. Storing a Thickness there failed with COMException 0x800F0902 (error log, 20 Dec 2026),
+    // so the border width is set on the control itself, before the resources.
     private static readonly string[] TextBoxBrushKeys =
     [
         "TextControlBackground", "TextControlBackgroundPointerOver", "TextControlBackgroundFocused", "TextControlBackgroundDisabled",
@@ -68,11 +69,11 @@ public static class HandlerCustomizations
     private static void RemoveTextBoxChrome(Microsoft.UI.Xaml.Controls.TextBox textBox)
     {
         var transparent = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);
+        textBox.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
+        textBox.Background = transparent;
+
         foreach (var key in TextBoxBrushKeys)
             textBox.Resources[key] = transparent;
-
-        textBox.Background = transparent;
-        textBox.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
     }
 #endif
 }
