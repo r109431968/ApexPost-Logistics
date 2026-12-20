@@ -120,7 +120,7 @@ Other examples in this app: `Picker` → `PickerHandler` → Android `MauiPicker
   `<OnIdiom>` element (`ShipmentsPage.xaml`), and `Shell.FlyoutHeader`, `Shell.ItemTemplate`, `CollectionView.ItemTemplate`,
   `CollectionView.EmptyView`, `ContentPage.Behaviors` are property elements.
 * **Attached properties**: `Grid.Row`, `Grid.Column`, `Grid.ColumnSpan` (forms, cards, page rows), `AbsoluteLayout.LayoutBounds`
-  and `AbsoluteLayout.LayoutFlags` (floating button), `SemanticProperties.Description`, `Shell.NavBarIsVisible`.
+  and `AbsoluteLayout.LayoutFlags` (floating button), `SemanticProperties.Description` (screen-reader text).
 
 ### 3.2 XAML compilation (XamlC)
 
@@ -186,7 +186,7 @@ Every layout is used where it is the right tool; the reason is also written at t
 | Scan history (section) | **Grid** that gives the second CollectionView all remaining height (it scrolls by itself, no ScrollView around it). |
 | Create / edit shipment | **ScrollView** around a long form; the fields sit in a **Grid** for alignment: two columns on a desktop, one column on a phone (`{OnIdiom}` positions); **HorizontalStackLayout** for Save / Cancel / Delete. |
 | Settings | **ScrollView** with cards in a **VerticalStackLayout**; inside a card a **Grid** puts the Switch next to its text. |
-| Shell flyout header | **VerticalStackLayout** (logo, app name, signed-in user). |
+| Shell flyout header | **Grid** with three Auto rows (logo, app name, signed-in user), on the header colour. |
 | Floating bottom bar | **Grid** with three equal columns inside a rounded Border. |
 
 **Phone and desktop**: the flyout is a drawer on a phone and stays open (Locked) on a desktop; cards and form fields change from
@@ -445,8 +445,8 @@ light and dark" from the brief.
 **Status of the Android run (20 Dec 2026).** The Android target builds, and the app was installed on the emulator
 (`pixel_7_-_api_36_0`, Android 16, WHPX acceleration) and started with the right base address (screenshot 20). On the lab VM the
 emulator then froze: Android showed "System UI isn't responding" and Windows marked the emulator window as not responding, before
-the sign-in could finish. The VM has no real GPU, so the emulator draws in software (`-gpu swiftshader_indirect`) on the same CPU
-as the API and the other tools. The Android sign-in and the list screenshot (21) will be added after checking the emulator setup
+the sign-in could finish. The emulator ran inside the lab VM with software graphics (`-gpu swiftshader_indirect`), sharing the
+CPU with the API, Visual Studio and the browser. The Android sign-in and the list screenshot (21) will be added after checking the emulator setup
 with the trainer; the steps are in the README ("Run the app on the Android emulator").
 
 ---
