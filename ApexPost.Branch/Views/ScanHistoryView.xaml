@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  "Scan history" section of the details page: a second CollectionView (GET /api/v2/shipments/{trackingNumber}/scans).
+  A Grid gives the list the remaining height; a courier sees only their own scans (the API's rule).
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexPost.Branch.Views.ScanHistoryView">
+
+    <Grid RowDefinitions="Auto,*" RowSpacing="8">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="2">
+            <Label Text="{Binding ScanSummary}" Style="{StaticResource CaptionLabel}" />
+            <Label Text="As a courier you only see the scans you made yourself."
+                   Style="{StaticResource CaptionLabel}"
+                   IsVisible="{Binding ShowCourierNote}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Scans}" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="16,32" HorizontalOptions="Center">
+                    <Label Text="No scans for this shipment yet." Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardBorder}" Padding="14,12">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="2">
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding ScanType, Converter={StaticResource EnumToText}}"
+                                   Style="{StaticResource ValueLabel}" />
+                            <Label Grid.Row="0" Grid.Column="1"
+                                   Text="{Binding ScannedAtUtc, Converter={StaticResource UtcToLocal}, StringFormat='{0:dd MMM, HH:mm}'}"
+                                   Style="{StaticResource CaptionLabel}"
+                                   VerticalOptions="Center" />
+                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Location}" />
+                            <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding CourierId, StringFormat='Courier: {0}'}" Style="{StaticResource CaptionLabel}" />
+                            <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding Notes, StringFormat='Note: {0}'}" Style="{StaticResource CaptionLabel}" IsVisible="{Binding HasNotes}" />
+                            <Label Grid.Row="4" Grid.ColumnSpan="2" Text="{Binding RecipientSignatureName, StringFormat='Signed by: {0}'}" Style="{StaticResource CaptionLabel}" IsVisible="{Binding HasSignature}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentView>

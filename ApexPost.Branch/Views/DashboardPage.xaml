@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Dashboard. Layout: Grid with two rows (content, floating bottom bar). The statistic cards sit in a Grid because they are a
+  table of equal cells: four columns side by side on a desktop, two by two on a phone (Grid.Row / Grid.Column / ColumnSpan
+  set with {OnIdiom}). The quick actions are a FlexLayout, so the tiles wrap to a new line when the screen is narrow.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:behaviors="clr-namespace:ApexPost.Branch.Behaviors"
+             xmlns:markup="clr-namespace:ApexPost.Branch.Markup"
+             xmlns:nav="clr-namespace:ApexPost.Branch.AppNavigation"
+             x:Class="ApexPost.Branch.Views.DashboardPage"
+             Title="Dashboard">
+
+    <ContentPage.Behaviors>
+        <behaviors:AppearingBehavior Command="{Binding LoadCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="{OnIdiom Phone=16, Default=28}" Spacing="18">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="Today at the branch" Style="{StaticResource TitleLabel}" SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="{Binding Greeting}" Style="{StaticResource SubtitleLabel}" />
+                    </VerticalStackLayout>
+                    <ActivityIndicator Grid.Column="1" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" VerticalOptions="Center" />
+                </Grid>
+
+                <controls:ErrorBanner />
+
+                <!-- Statistic cards: 4 x 1 on a desktop, 2 x 2 on a phone. -->
+                <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <controls:StatCard Grid.Row="0"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                                       Title="Shipments today"
+                                       Value="{Binding CreatedToday}"
+                                       Caption="created today"
+                                       AccentColor="{StaticResource BrandOrange}" />
+                    <controls:StatCard Grid.Row="0"
+                                       Grid.Column="{OnIdiom Phone=2, Default=1}"
+                                       Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                                       Title="In transit"
+                                       Value="{Binding InTransit}"
+                                       Caption="on the way"
+                                       AccentColor="{markup:StatusColor InTransit}" />
+                    <controls:StatCard Grid.Row="{OnIdiom Phone=1, Default=0}"
+                                       Grid.Column="{OnIdiom Phone=0, Default=2}"
+                                       Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                                       Title="Delivered"
+                                       Value="{Binding Delivered}"
+                                       Caption="all time"
+                                       AccentColor="{markup:StatusColor Delivered}" />
+                    <controls:StatCard Grid.Row="{OnIdiom Phone=1, Default=0}"
+                                       Grid.Column="{OnIdiom Phone=2, Default=3}"
+                                       Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+                                       Title="Failed"
+                                       Value="{Binding Failed}"
+                                       Caption="all time"
+                                       AccentColor="{markup:StatusColor Failed}" />
+                </Grid>
+
+                <Label Text="{Binding Total, StringFormat='{0} shipments in total'}" Style="{StaticResource CaptionLabel}" />
+
+                <Label Text="Quick actions" Style="{StaticResource SectionLabel}" Margin="0,8,0,0" />
+                <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="Start" AlignItems="Start">
+                    <Button Text="New shipment"
+                            Command="{Binding NewShipmentCommand}"
+                            Margin="0,0,10,10"
+                            SemanticProperties.Hint="Opens the new shipment form" />
+                    <Button Text="Find a shipment"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding ShipmentsCommand}"
+                            Margin="0,0,10,10" />
+                    <Button Text="Refresh"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding LoadCommand}"
+                            Margin="0,0,10,10" />
+                    <Button Text="Settings"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding SettingsCommand}"
+                            Margin="0,0,10,10" />
+                </FlexLayout>
+
+                <Label Text="{Binding LastUpdated}" Style="{StaticResource CaptionLabel}" />
+                <Label Text="'Shipments today' is counted by the app from the list pages: the API has no date filter (see MAUI-DESIGN.md)."
+                       Style="{StaticResource CaptionLabel}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:FloatingBottomBar Grid.Row="1" ActiveRoute="{x:Static nav:Routes.Dashboard}" />
+    </Grid>
+</ContentPage>

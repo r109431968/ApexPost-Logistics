@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Shipment list. Layout:
+  * Grid (content, floating bottom bar).
+  * AbsoluteLayout over the content, so the round "New shipment" button floats at the bottom right above the list.
+  * Inside, a Grid with rows: search, status chips, info, the list (*), paging. The CollectionView gets the remaining height
+    from the Grid; it is never put inside a ScrollView or a StackLayout, which would break its own scrolling.
+  * Status chips: a FlexLayout with Wrap, so they flow onto a second line on a narrow phone.
+  A tap on a shipment runs OpenShipmentCommand (SelectionChangedCommand), not a code-behind event.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:behaviors="clr-namespace:ApexPost.Branch.Behaviors"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
+             xmlns:nav="clr-namespace:ApexPost.Branch.AppNavigation"
+             x:Class="ApexPost.Branch.Views.ShipmentsPage"
+             Title="Shipments">
+
+    <ContentPage.Behaviors>
+        <behaviors:AppearingBehavior Command="{Binding LoadCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <AbsoluteLayout Grid.Row="0">
+
+            <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
+                  AbsoluteLayout.LayoutFlags="All"
+                  RowDefinitions="Auto,Auto,Auto,*,Auto"
+                  RowSpacing="10"
+                  Padding="{OnIdiom Phone=12, Default=24}">
+
+                <!-- Search: a city, or a tracking number to open directly -->
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <Border Grid.Column="0" Style="{StaticResource InputBorder}">
+                        <Entry Text="{Binding SearchText, Mode=TwoWay}"
+                               Placeholder="City, or a tracking number (APX-...)"
+                               Keyboard="Text"
+                               ReturnType="Search"
+                               ReturnCommand="{Binding SearchCommand}"
+                               ClearButtonVisibility="WhileEditing"
+                               SemanticProperties.Description="Search by city or tracking number" />
+                    </Border>
+                    <Button Grid.Column="1" Text="Search" Command="{Binding SearchCommand}" />
+                    <Button Grid.Column="2" Text="Clear" Style="{StaticResource SecondaryButton}" Command="{Binding ClearSearchCommand}" />
+                </Grid>
+
+                <!-- Status filter chips -->
+                <FlexLayout Grid.Row="1" Wrap="Wrap" Direction="Row" BindableLayout.ItemsSource="{Binding Filters}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12,6"
+                                    Margin="0,0,8,8"
+                                    StrokeShape="RoundRectangle 16"
+                                    StrokeThickness="1"
+                                    Stroke="{DynamicResource BorderColor}"
+                                    BackgroundColor="Transparent"
+                                    SemanticProperties.Description="{Binding Text, StringFormat='Filter: {0}'}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource PrimaryColor}" />
+                                        <Setter Property="Stroke" Value="{DynamicResource PrimaryColor}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ShipmentsViewModel}}, Path=FilterCommand}"
+                                                          CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <HorizontalStackLayout Spacing="6">
+                                    <BoxView WidthRequest="10"
+                                             HeightRequest="10"
+                                             CornerRadius="5"
+                                             VerticalOptions="Center"
+                                             Color="{Binding Status, Converter={StaticResource StatusToColor}}"
+                                             IsVisible="{Binding HasStatus}" />
+                                    <Label Text="{Binding Text}" FontSize="13" VerticalOptions="Center">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="TextColor" Value="{DynamicResource OnPrimaryColor}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+
+                <!-- What is shown, busy indicator, error banner -->
+                <VerticalStackLayout Grid.Row="2" Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="{Binding FilterText}" Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                        <ActivityIndicator Grid.Column="1" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="22" />
+                    </Grid>
+                    <controls:ErrorBanner />
+                </VerticalStackLayout>
+
+                <!-- The list -->
+                <RefreshView Grid.Row="3" Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}">
+                    <CollectionView x:Name="ShipmentsList"
+                                    ItemsSource="{Binding Shipments}"
+                                    SelectionMode="Single"
+                                    SelectedItem="{Binding SelectedShipment, Mode=TwoWay}"
+                                    SelectionChangedCommand="{Binding OpenShipmentCommand}"
+                                    SelectionChangedCommandParameter="{Binding SelectedItem, Source={x:Reference ShipmentsList}}">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout Padding="24,40" Spacing="6" HorizontalOptions="Center">
+                                <Label Text="No shipments found" Style="{StaticResource SectionLabel}" HorizontalOptions="Center" />
+                                <Label Text="Try another status or city, or clear the search."
+                                       Style="{StaticResource SubtitleLabel}"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource CardBorder}" Padding="0">
+                                    <Grid ColumnDefinitions="6,*,Auto" ColumnSpacing="14">
+                                        <!-- Status colour through a value converter -->
+                                        <BoxView Grid.Column="0" Color="{Binding Status, Converter={StaticResource StatusToColor}}" />
+
+                                        <VerticalStackLayout Grid.Column="1" Padding="0,12" Spacing="2">
+                                            <Label Text="{Binding TrackingNumber}" Style="{StaticResource ValueLabel}" />
+                                            <Label Text="{Binding RecipientName}" />
+                                            <Label Text="{Binding RecipientCity}" Style="{StaticResource CaptionLabel}" />
+                                            <Label Text="{Binding CreatedAtUtc, Converter={StaticResource UtcToLocal}, StringFormat='Created {0:dd MMM yyyy, HH:mm}'}"
+                                                   Style="{StaticResource CaptionLabel}" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="2" Padding="0,12,14,12" Spacing="8" HorizontalOptions="End">
+                                            <!-- Reusable control with a BindableProperty -->
+                                            <controls:StatusBadge Status="{Binding Status}" HorizontalOptions="End" />
+                                            <Label Text="{Binding WeightKg, StringFormat='{0:0.00} kg'}"
+                                                   Style="{StaticResource CaptionLabel}"
+                                                   HorizontalOptions="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+
+                <!-- Paging: a row of buttons -->
+                <HorizontalStackLayout Grid.Row="4" Spacing="10">
+                    <Button Text="Previous" Style="{StaticResource SecondaryButton}" Command="{Binding PreviousPageCommand}" />
+                    <Label Text="{Binding PageText}" Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                    <Button Text="Next" Style="{StaticResource SecondaryButton}" Command="{Binding NextPageCommand}" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- Floating "New shipment" button over the list -->
+            <Button AbsoluteLayout.LayoutBounds="1,1,AutoSize,AutoSize"
+                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                    Text="+"
+                    Style="{StaticResource FabButton}"
+                    Command="{Binding NewShipmentCommand}"
+                    SemanticProperties.Description="New shipment">
+                <!-- Property-element syntax with OnIdiom: more room around the button on a desktop. -->
+                <Button.Margin>
+                    <OnIdiom x:TypeArguments="Thickness" Phone="0,0,20,72" Default="0,0,32,84" />
+                </Button.Margin>
+            </Button>
+        </AbsoluteLayout>
+
+        <controls:FloatingBottomBar Grid.Row="1" ActiveRoute="{x:Static nav:Routes.Shipments}" />
+    </Grid>
+</ContentPage>

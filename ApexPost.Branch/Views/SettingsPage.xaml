@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Settings: theme switch (runtime, DynamicResource), the API address in use, the session, and Sign out.
+  Layout: a ScrollView with cards stacked vertically (VerticalStackLayout); inside a card, a Grid puts the switch next to its
+  text. The floating bottom bar is in the last row of the page Grid.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:nav="clr-namespace:ApexPost.Branch.AppNavigation"
+             x:Class="ApexPost.Branch.Views.SettingsPage"
+             Title="Settings">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="{OnIdiom Phone=16, Default=28}" Spacing="16" MaximumWidthRequest="760">
+
+                <Label Text="Settings" Style="{StaticResource TitleLabel}" SemanticProperties.HeadingLevel="Level1" />
+
+                <Border Style="{StaticResource CardBorder}">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="2">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Dark theme" Style="{StaticResource ValueLabel}" />
+                        <Label Grid.Row="1" Grid.Column="0"
+                               Text="{Binding ThemeName, StringFormat='Now: {0}. The colours change at once on every screen.'}"
+                               Style="{StaticResource CaptionLabel}" />
+                        <Switch Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                                IsToggled="{Binding IsDarkTheme, Mode=TwoWay}"
+                                VerticalOptions="Center"
+                                SemanticProperties.Description="Dark theme" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="API address in use" Style="{StaticResource FieldLabel}" />
+                        <Label Text="{Binding DataSource}" Style="{StaticResource ValueLabel}" LineBreakMode="CharacterWrap" />
+                        <Label Text="Windows uses https://localhost, the Android emulator http://10.0.2.2 (see the README)."
+                               Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="10">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Signed in as" Style="{StaticResource FieldLabel}" />
+                            <Label Text="{Binding SignedInAs}" Style="{StaticResource ValueLabel}" />
+                            <Label Text="{Binding SessionEndsAt}" Style="{StaticResource CaptionLabel}" />
+                        </VerticalStackLayout>
+                        <Button Text="Sign out"
+                                Style="{StaticResource DangerButton}"
+                                Command="{Binding SignOutCommand}"
+                                HorizontalOptions="Start"
+                                SemanticProperties.Hint="Clears the token and returns to the sign-in page" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="{Binding AppVersion}" Style="{StaticResource CaptionLabel}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:FloatingBottomBar Grid.Row="1" ActiveRoute="{x:Static nav:Routes.Settings}" />
+    </Grid>
+</ContentPage>

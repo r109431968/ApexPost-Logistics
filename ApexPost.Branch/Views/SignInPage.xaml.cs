@@ -1,24 +1,15 @@
-using ApexPost.Branch.Services;
+using ApexPost.Branch.ViewModels;
 
 namespace ApexPost.Branch.Views;
 
 public partial class SignInPage : ContentPage
 {
-    private readonly ThemeService _theme;
-
-    public SignInPage(ThemeService theme)
+    public SignInPage(SignInViewModel viewModel)
     {
         InitializeComponent();
-        _theme = theme;
-        ShowThemeChoice();
+        BindingContext = viewModel;
     }
 
-    // Purely visual: switch the colour set and update the button caption.
-    private void OnThemeClicked(object? sender, EventArgs e)
-    {
-        _theme.Toggle();
-        ShowThemeChoice();
-    }
-
-    private void ShowThemeChoice() => ThemeButton.Text = _theme.IsDark ? "Light theme" : "Dark theme";
+    // Purely visual: Return in the user name field moves the cursor to the password field.
+    private void OnUserNameCompleted(object? sender, EventArgs e) => PasswordEntry.Focus();
 }
