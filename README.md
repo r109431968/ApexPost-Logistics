@@ -338,6 +338,8 @@ Screenshots: [docs/week7-8](docs/week7-8).
 `ApexPost.Branch` is part of `ApexPost.slnx`, as the brief asks, so `dotnet build ApexPost.slnx` and `dotnet test ApexPost.slnx`
 now also build the MAUI project and need the MAUI workload and the Android SDK.
 (The Week 4 courier app `ApexPost.Courier` is still outside the solution.)
+**Last full run on the lab VM (20 Dec 2026, with `ApexPost.Branch` in the solution): `dotnet test ApexPost.slnx`, 453 passed,
+0 failed, 0 skipped.** The brief puts automated tests for the app out of scope, so the count is the same as in Week 6.
 
 ### API base addresses (one place: `ApexPost.Branch/Services/ApiEndpoint.cs`)
 
