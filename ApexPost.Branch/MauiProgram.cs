@@ -1,3 +1,4 @@
+using ApexPost.Branch.Handlers;
 using Microsoft.Maui.Controls.Xaml;
 
 // XAML compilation (XamlC) for every page and view in this assembly: the XAML is checked at build time and turned into IL,
@@ -10,6 +11,9 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
+        // Handler customisations change the native views of every Entry and Picker (see HandlerCustomizations).
+        HandlerCustomizations.Apply();
+
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
