@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Reusable control: one statistic of the dashboard (title, big number, caption) with a coloured stripe on the left.
+  The inner bindings point at the control itself (x:Reference Root), so the page's BindingContext stays free for the ViewModel.
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexPost.Branch.Controls.StatCard"
+             x:Name="Root">
+
+    <Border Style="{StaticResource CardBorder}" Padding="16,14">
+        <Grid ColumnDefinitions="6,*" ColumnSpacing="14">
+
+            <BoxView Grid.Column="0"
+                     Color="{Binding AccentColor, Source={x:Reference Root}}"
+                     CornerRadius="3"
+                     VerticalOptions="Fill" />
+
+            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                <Label Text="{Binding Title, Source={x:Reference Root}}" Style="{StaticResource FieldLabel}" />
+                <Label Text="{Binding Value, Source={x:Reference Root}}" Style="{StaticResource StatValueLabel}" />
+                <Label Text="{Binding Caption, Source={x:Reference Root}}"
+                       Style="{StaticResource CaptionLabel}"
+                       IsVisible="{Binding Caption, Source={x:Reference Root}, Converter={StaticResource HasText}}" />
+            </VerticalStackLayout>
+
+        </Grid>
+    </Border>
+
+</ContentView>
