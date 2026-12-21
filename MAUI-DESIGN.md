@@ -420,7 +420,7 @@ All screenshots are in [docs/week7-8/](docs/week7-8/) and were taken against the
 
 **Screenshot rule from the trainer (whiteboard, 19 Dec 2026)**: one Android screenshot (any theme), one Windows screenshot in the
 light theme, and every other page of the app on Windows in the dark theme. This replaces "every screen on Android and Windows in
-light and dark" from the brief.
+light and dark" from the brief. Screenshots 21 and 22 are two extra Android ones that show the phone layout.
 
 | # | Screen / case | Platform, theme | File |
 |---|---|---|---|
@@ -444,6 +444,8 @@ light and dark" from the brief.
 | 18 | Settings (theme switch, API address, Sign out) | Windows, dark | [w18-settings-dark.png](docs/week7-8/w18-settings-dark.png) |
 | 19 | Settings after the runtime theme switch | **Windows, light** | [w19-settings-light.png](docs/week7-8/w19-settings-light.png) |
 | 20 | Shipments list after sign-in as admin (live API through `http://10.0.2.2:5241/`; phone layout with the ☰ flyout, Android pill-shaped buttons) | **Android emulator**, dark | [a01-android-shipments.png](docs/week7-8/a01-android-shipments.png) |
+| 21 | Dashboard on a phone: statistic cards 2 × 2 (`{OnIdiom}`), quick actions wrapping in the FlexLayout, flyout as a drawer (☰) | **Android emulator**, dark | [a02-android-dashboard.png](docs/week7-8/a02-android-dashboard.png) |
+| 22 | New shipment on a phone: one-column form, status Picker showing Created (disabled) with its note, Create disabled until the required fields are filled (`CanExecute`) | **Android emulator**, dark | [a03-android-new-shipment.png](docs/week7-8/a03-android-new-shipment.png) |
 
 ---
 
@@ -463,12 +465,12 @@ light and dark" from the brief.
 | 2 | Central Styles with colours, implicit and explicit styles, BasedOn | `Resources/Styles`, §3.3 |
 | 2 | Light and dark themes switched at runtime with DynamicResource | `ThemeService`, Settings Switch, screenshots 18 and 19 |
 | 3 | Grid, Vertical/HorizontalStackLayout, FlexLayout, AbsoluteLayout, ScrollView, each where it fits; one line per screen | §4 |
-| 3 | Phone portrait and Windows desktop sizes | `{OnIdiom}`, §4, screenshots 3 and 20 |
+| 3 | Phone portrait and Windows desktop sizes | `{OnIdiom}`, §4; desktop: screenshots 2, 3, 8; phone: screenshots 20, 21, 22 |
 | 4 | Sign-in: IsPassword, Keyboard, ReturnType, button disabled until filled, wrong credentials / unreachable message | `SignInPage.xaml`, `SignInViewModel`, §5.1, screenshots 1, 14, 15, 17 |
-| 4 | Dashboard: four statistic cards and quick actions | `DashboardPage.xaml`, screenshot 2 |
+| 4 | Dashboard: four statistic cards and quick actions | `DashboardPage.xaml`, screenshots 2 and 21 |
 | 4 | List: CollectionView + ItemTemplate + EmptyView + status badge, search, filters, paging, tap opens details | `ShipmentsPage.xaml`, screenshot 3 |
 | 4 | Details: fields + scan history in a second CollectionView | screenshots 4 and 5 |
-| 4 | Create/edit: Entry + Picker, validation next to fields, Save/Cancel, Delete with confirmation | screenshots 6, 8, 11 (branch Picker: §10) |
+| 4 | Create/edit: Entry + Picker, validation next to fields, Save/Cancel, Delete with confirmation | screenshots 6, 8, 11, 22 (branch Picker: §10) |
 | 4 | Settings: theme switch, API address, Sign out | screenshot 18 |
 | 4 | Two handler customisations (AppendToMapping / ModifyMapping), platform code under #if | §5.2 |
 | 4 | Two visible Android/Windows styling differences | §5.3, screenshots 3 and 20 |
@@ -488,7 +490,7 @@ light and dark" from the brief.
 | 6 | Custom floating bottom bar with ActiveRoute, no re-navigation to the active route | `FloatingBottomBar`, §7 |
 | 7 | ApiShipmentDataService over the typed client, JWT on every call | §8 |
 | 7 | Same shapes in memory; switch without page/ViewModel changes (one line) | §8, `App.xaml.cs` |
-| 7 | All flows live on Windows and Android | screenshots 1–20 |
+| 7 | All flows live on Windows and Android | screenshots 1–22; on Android sign-in, dashboard, list, details with scans, create, edit, delete and session expiry were run against the live API |
 | 7 | 400, 401, 403, 404, 409, 429, network handled as required | §9, screenshots 6, 7, 9, 10, 12–17 |
 | 7 | Base address per platform in one place, documented in README | `ApiEndpoint.cs`, README |
 | 8 | MAUI-DESIGN.md sections, screenshots, README, Git branch + PR, AI note | this file, README, branch `week7-8-maui` |
