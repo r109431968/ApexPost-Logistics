@@ -1,4 +1,5 @@
 using System.Net.Http.Headers;
+using System.Text;
 
 namespace ApexPost.Branch.Services;
 
@@ -23,6 +24,14 @@ public sealed class BearerTokenHandler : DelegatingHandler
         var token = _session.Current?.AccessToken;
         if (!string.IsNullOrEmpty(token))
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+#if ANDROID
+        // Android's native HTTP stack gives a request without a body (our DELETE) a form Content-Type of its own. The API's
+        // shipments controller accepts only application/json ([Consumes]) and answered 415. Windows sends no Content-Type,
+        // so only Android needs this: an empty body that says it is JSON.
+        if (request.Content is null && request.Method == HttpMethod.Delete)
+            request.Content = new StringContent(string.Empty, Encoding.UTF8, "application/json");
+#endif
 
         return base.SendAsync(request, cancellationToken);
     }
