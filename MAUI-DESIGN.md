@@ -439,7 +439,7 @@ light and dark" from the brief.
 | 17 | Network failure with **Try again** (API stopped) | Windows, dark | [w17-network-retry-dark.png](docs/week7-8/w17-network-retry-dark.png) |
 | 18 | Settings (theme switch, API address, Sign out) | Windows, dark | [w18-settings-dark.png](docs/week7-8/w18-settings-dark.png) |
 | 19 | Settings after the runtime theme switch | **Windows, light** | [w19-settings-light.png](docs/week7-8/w19-settings-light.png) |
-| 20 | Shipments list | **Android emulator** | `a01-android-shipments.png` |
+| 20 | Shipments list after sign-in as admin (live API through `http://10.0.2.2:5241/`; phone layout with the ☰ flyout, Android pill-shaped buttons) | **Android emulator**, dark | [a01-android-shipments.png](docs/week7-8/a01-android-shipments.png) |
 
 ---
 
