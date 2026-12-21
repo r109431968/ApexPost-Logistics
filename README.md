@@ -417,4 +417,5 @@ session-expired cases. All were taken against the live API. List: [MAUI-DESIGN.m
 Tool: Claude (Anthropic). Used for: drafting the ApexPost.Branch code, the API start script and the first drafts of
 MAUI-DESIGN.md and this README section. What I did and changed: I built, ran and tested every version on the lab VM against the
 live API, took all screenshots, set the screenshot plan from the trainer's rule, and found the problems in testing that led to
-fixes (start-up crash on Windows, text box colours, bottom bar highlight, form spacing, duplicate Status label).
+fixes (start-up crash on Windows, text box colours, bottom bar highlight, form spacing, duplicate Status label, and delete
+answered 415 on Android).
