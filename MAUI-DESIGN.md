@@ -405,6 +405,10 @@ No back-end change was made (out of scope). These gaps are recorded instead of w
   `UseHttpsRedirection` finds no https port and does not redirect. Details in the README.
 * **Clear text is Debug-only and limited**: `network_security_config.xml` allows HTTP to `10.0.2.2` and nothing else, and only
   Debug builds point at it. A Release build keeps Android's default (HTTPS only).
+* **DELETE on Android**: Android's native HTTP stack gives a request without a body a form `Content-Type` of its own, and the
+  API's shipments controller (`[Consumes("application/json")]`) answered **415**. Found while testing delete on the emulator;
+  Windows sends no `Content-Type` and was not affected. Fix in the app, not the API: on Android, `BearerTokenHandler` gives a
+  body-less DELETE an empty body with `Content-Type: application/json`.
 * **Token**: in memory only (`AppSession.Current`), gone on sign-out, 401 or app exit. Secure storage on the device is out of scope.
 * **Error log**: only exception type, message and the API address are logged; never the token, a password or a request body.
 
