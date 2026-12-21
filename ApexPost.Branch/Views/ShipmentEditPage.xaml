@@ -116,15 +116,16 @@
                                    IsVisible="{Binding RecipientCityError, Converter={StaticResource HasText}}" />
                         </VerticalStackLayout>
 
-                        <!-- Status: only when editing; sent to the API's separate status endpoint -->
+                        <!-- Status. Editing: the Picker changes the status through the API's separate status endpoint.
+                             New shipment: the API always creates in Created, so the Picker shows Created and is disabled. -->
                         <VerticalStackLayout Padding="0,0,0,14" Grid.Row="{OnIdiom Phone=6, Default=3}"
                                              Grid.Column="{OnIdiom Phone=0, Default=1}"
                                              Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
-                                             Spacing="4"
-                                             IsVisible="{Binding IsEdit}">
+                                             Spacing="4">
                             <Label Text="Status" Style="{StaticResource FieldLabel}" />
                             <Border Style="{StaticResource InputBorder}">
-                                <Picker ItemsSource="{Binding Statuses}"
+                                <Picker IsEnabled="{Binding IsEdit}"
+                                        ItemsSource="{Binding Statuses}"
                                         SelectedItem="{Binding Status, Mode=TwoWay}"
                                         ItemDisplayBinding="{Binding ., Converter={StaticResource EnumToText}}"
                                         Title="{OnPlatform Android='Choose the new status'}"
@@ -132,6 +133,9 @@
                                 <!-- Title only on Android, where it is the heading of the choice dialog. On Windows the Title
                                      becomes the ComboBox header, a second "Status" inside the box under the field label. -->
                             </Border>
+                            <Label Text="A new shipment always starts as Created (set by the API)."
+                                   Style="{StaticResource CaptionLabel}"
+                                   IsVisible="{Binding IsNew}" />
                             <Label Text="{Binding StatusError}" Style="{StaticResource ErrorLabel}"
                                    IsVisible="{Binding StatusError, Converter={StaticResource HasText}}" />
                         </VerticalStackLayout>

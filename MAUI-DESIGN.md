@@ -205,7 +205,7 @@ stretch across a wide desktop window; padding and title sizes are smaller on a p
 | Dashboard | 4 `StatCard`s (shipments today, in transit, delivered, failed), total, quick-action `Button`s (New shipment, Find a shipment, Refresh, Settings), last update time |
 | Shipments list | search `Entry` (`ReturnCommand` = search), Search/Clear buttons, status filter chips, `RefreshView` + `CollectionView` with `ItemTemplate`, `EmptyView` and a `StatusBadge` per item, `SelectionChangedCommand`, Previous/Next paging, floating "+" button |
 | Shipment details | `SectionSwitcher` (Overview / Scan history), Overview: label/value table, latest scan, Edit and Delete buttons; Scan history: second `CollectionView` with its own `EmptyView` |
-| Create / edit | `Entry` fields (tracking number, weight with `Keyboard="Numeric"`, name, phone with `Keyboard="Telephone"`, address, city), status `Picker` (edit mode), an error label under every field, Save / Cancel / Delete (with a confirmation dialog) |
+| Create / edit | `Entry` fields (tracking number, weight with `Keyboard="Numeric"`, name, phone with `Keyboard="Telephone"`, address, city), status `Picker` (edit: chooses the new status; new shipment: shows Created, disabled, because the API always creates in Created), an error label under every field, Save / Cancel / Delete (with a confirmation dialog) |
 | Settings | theme `Switch`, API address in use, signed-in user and session end, Sign out |
 
 ### 5.2 Handler customisations (handler mapper)
@@ -391,7 +391,7 @@ No back-end change was made (out of scope). These gaps are recorded instead of w
 | Branch **Picker** on the shipment form | A shipment has no branch field, and there is no branches endpoint | no branch Picker; the status Picker is the form's Picker |
 | "Shipments **today**" card | No date filter and no summary endpoint | the app reads the list 50 at a time (the API's maximum page size) and counts `createdAtUtc` on today's date in the device's time zone; fine for a branch-sized list, slow for a very large one |
 | Free-text search (name, phone, address) | The list filters only by exact `city` and `status`; no search parameter | search box = exact tracking number (opens the details) or exact city |
-| Choose a status when **creating** | `POST` always creates in `Created`; the status changes only through `PATCH .../status`, one step forward at a time | status Picker only on the edit form; the API's 409 explains a step that is not allowed |
+| Choose a status when **creating** | `POST` always creates in `Created`; the status changes only through `PATCH .../status`, one step forward at a time | the status Picker is enabled only on the edit form; on a new shipment it shows Created, disabled, with the note "A new shipment always starts as Created (set by the API)"; the API's 409 explains a step that is not allowed |
 | Branch-staff role | Roles are only `Admin` and `Courier` | the demo uses `admin` (everything) and `courier007` (read, status change; 403 on create/edit/delete) |
 | Edit the tracking number | `PUT` has no tracking-number field | the tracking number is read-only in edit mode |
 
