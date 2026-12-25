@@ -66,6 +66,13 @@ public sealed class DispatchBagService
         }
     }
 
+    /// <summary>A bag limit changed in Settings applies at once while the bag is still empty, otherwise to the next bag.</summary>
+    public void ApplySettings()
+    {
+        if (Current.Items.Count == 0 && Current.Rejected.Count == 0 && Current.Limit != _settings.BagLimit)
+            Current = DispatchBag.Start(_settings.BagLimit);
+    }
+
     /// <summary>Closes the bag and starts an empty one. The closed bag goes to the summary page.</summary>
     public DispatchBag Close()
     {

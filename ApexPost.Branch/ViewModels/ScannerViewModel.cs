@@ -139,6 +139,7 @@ public sealed partial class ScannerViewModel : ViewModelBase, IQueryAttributable
     [RelayCommand(AllowConcurrentExecutions = false)]
     private async Task AppearingAsync()
     {
+        _bag.ApplySettings();
         OnPropertyChanged(nameof(BagCounterText));
         OnPropertyChanged(nameof(BagFill));
         if (!IsCameraSupported)

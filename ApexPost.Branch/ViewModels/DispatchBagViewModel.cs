@@ -97,6 +97,7 @@ public sealed partial class DispatchBagViewModel : ViewModelBase, IQueryAttribut
 
     private void Refresh()
     {
+        _bag.ApplySettings();
         var bag = _bag.Current;
         Groups.Clear();
         Groups.Add(new BagGroup("In the bag", bag.Items
