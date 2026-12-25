@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Counter intake (UC2), route "intake?trackingNumber=…".
+  Layout: a ScrollView with cards stacked vertically (a form with a photo; no list inside).
+  * Photo: preview through PhotoPathToImageSourceConverter (placeholder when there is none), Take / Retake (camera on Android,
+    choose a file on Windows) and Remove. Under it: the saved file's size and settings (decision D2 evidence).
+  * Condition: a Picker bound two-way to a ParcelCondition value; Notes: an Editor bound two-way.
+  * Location: "Mark received here" gets one GPS fix; the coordinates go through CoordinatesConverter, plus accuracy, time and
+    the time it took (decision D3 evidence). Refused permission shows the message and "Open settings".
+  * Check label: opens the scanner (scanner?purpose=intake), which comes back with the scanned value.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
+             x:Class="ApexPost.Branch.Views.IntakePage"
+             x:DataType="vm:IntakeViewModel"
+             Title="Receive at counter">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding AppearingCommand}" />
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{OnIdiom Phone=16, Default=28}" Spacing="{StaticResource SpacingLarge}" MaximumWidthRequest="760">
+
+            <VerticalStackLayout Spacing="2">
+                <Label Text="{Binding TrackingNumber, StringFormat='Receive {0}'}" Style="{StaticResource TitleLabel}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="{Binding RecipientCity, StringFormat='For {0}'}" Style="{StaticResource SubtitleLabel}"
+                       IsVisible="{Binding RecipientCity, Converter={StaticResource HasText}}" />
+            </VerticalStackLayout>
+
+            <controls:ErrorBanner />
+
+            <!-- Photo -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                    <Label Text="Photo of the parcel" Style="{StaticResource SectionLabel}" />
+                    <Border StrokeShape="RoundRectangle 10" StrokeThickness="1" Padding="0" BackgroundColor="{DynamicResource InputBackgroundColor}">
+                        <Image Source="{Binding PhotoPath, Converter={StaticResource PhotoPathToImage}}"
+                               HeightRequest="{StaticResource PhotoPreviewHeight}"
+                               Aspect="AspectFit"
+                               SemanticProperties.Description="Photo of the parcel" />
+                    </Border>
+                    <Label Text="{Binding PhotoDetails}" Style="{StaticResource CaptionLabel}"
+                           IsVisible="{Binding PhotoDetails, Converter={StaticResource HasText}}" />
+                    <HorizontalStackLayout Spacing="{StaticResource SpacingSmall}">
+                        <Button Text="{Binding PhotoButtonText}" Command="{Binding TakePhotoCommand}" />
+                        <Button Text="Remove" Style="{StaticResource ToolButton}" Command="{Binding RemovePhotoCommand}" />
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding PhotoHint}" Style="{StaticResource CaptionLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Condition and notes -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                    <Label Text="Condition" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Picker ItemsSource="{Binding Conditions}"
+                                SelectedItem="{Binding Condition, Mode=TwoWay}"
+                                Title="{OnPlatform Android='Condition of the parcel'}"
+                                SemanticProperties.Description="Condition of the parcel" />
+                    </Border>
+                    <Label Text="Notes (optional)" Style="{StaticResource FieldLabel}" Margin="0,6,0,0" />
+                    <Border Style="{StaticResource InputBorder}" Padding="8,4">
+                        <Editor Text="{Binding Notes, Mode=TwoWay}"
+                                Placeholder="For example: corner crushed, tape intact"
+                                MaxLength="500"
+                                SemanticProperties.Description="Notes" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Location -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                    <Label Text="Where it was received" Style="{StaticResource SectionLabel}" />
+                    <Label Text="{Binding Position, Converter={StaticResource Coordinates}, ConverterParameter=5}"
+                           Style="{StaticResource ValueLabel}"
+                           IsVisible="{Binding HasFix}" />
+                    <Label Text="{Binding Fix.AccuracyMetres, StringFormat='Accuracy ± {0:0} m'}"
+                           Style="{StaticResource CaptionLabel}"
+                           IsVisible="{Binding HasFix}" />
+                    <Label Text="{Binding Fix.Timestamp, StringFormat='Fix time {0:HH:mm:ss}'}"
+                           Style="{StaticResource CaptionLabel}"
+                           IsVisible="{Binding HasFix}" />
+                    <Label Text="{Binding LocationMessage}" Style="{StaticResource CaptionLabel}"
+                           IsVisible="{Binding LocationMessage, Converter={StaticResource HasText}}" />
+                    <HorizontalStackLayout Spacing="{StaticResource SpacingSmall}">
+                        <Button Text="Mark received here" Command="{Binding MarkReceivedHereCommand}" />
+                        <ActivityIndicator IsRunning="{Binding IsLocating}" IsVisible="{Binding IsLocating}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Button Text="Open settings"
+                            Style="{StaticResource ToolButton}"
+                            Command="{Binding OpenSettingsCommand}"
+                            IsVisible="{Binding CanOpenSettings}"
+                            HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Label check (scanner returns a result) -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                    <Label Text="Label" Style="{StaticResource SectionLabel}" />
+                    <Label Text="{Binding LabelCheckText}" IsVisible="{Binding LabelCheckText, Converter={StaticResource HasText}}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding LabelChecked}" Value="True">
+                                <Setter Property="TextColor" Value="{DynamicResource SuccessColor}" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Label" Binding="{Binding LabelChecked}" Value="False">
+                                <Setter Property="TextColor" Value="{DynamicResource DangerColor}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Button Text="Check label with the scanner"
+                            Style="{StaticResource ToolButton}"
+                            Command="{Binding CheckLabelCommand}"
+                            HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Save intake" Command="{Binding SaveCommand}" Margin="0,0,0,24" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

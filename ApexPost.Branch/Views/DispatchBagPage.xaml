@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Dispatch bag (UC3), route "dispatch-bag".
+  Layout: a Grid with the header rows (Auto), the grouped list (*) and the buttons (Auto). The CollectionView is grouped
+  (IsGrouped, GroupHeaderTemplate): "In the bag" and "Rejected", with an EmptyView before the first scan. The counter colour
+  comes from BagFillToColorConverter (green, amber at 80 %, red when full), and the ProgressBar shows the same fill.
+  "Scan" opens "scanner?purpose=bag" (continuous); the scanner returns a result and the list refreshes.
+  "Close bag" passes the whole DispatchBag object to "bag-summary".
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
+             x:Class="ApexPost.Branch.Views.DispatchBagPage"
+             x:DataType="vm:DispatchBagViewModel"
+             Title="Dispatch bag">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding AppearingCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{StaticResource SpacingMedium}" Padding="{OnIdiom Phone=12, Default=24}">
+
+        <!-- Header: bag ID, counter, fill -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="{StaticResource SpacingMedium}" RowSpacing="4">
+                <Label Grid.Row="0" Grid.Column="0" Text="{Binding BagId}" Style="{StaticResource SectionLabel}" />
+                <Label Grid.Row="1" Grid.Column="0" Text="{Binding StartedText}" Style="{StaticResource CaptionLabel}" />
+                <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14,6"
+                        VerticalOptions="Center"
+                        BackgroundColor="{Binding Fill, Converter={StaticResource BagFillToColor}}">
+                    <Label Text="{Binding CountText}" TextColor="{StaticResource BrandWhite}" FontFamily="OpenSansSemibold" FontSize="18" />
+                </Border>
+                <ProgressBar Grid.Row="2" Grid.ColumnSpan="2"
+                             Progress="{Binding Fill}"
+                             ProgressColor="{Binding Fill, Converter={StaticResource BagFillToColor}}"
+                             Margin="0,6,0,0"
+                             SemanticProperties.Description="{Binding CountText, StringFormat='Bag fill {0}'}" />
+            </Grid>
+        </Border>
+
+        <!-- Grouped list -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Groups}" IsGrouped="True" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24,40" Spacing="6" HorizontalOptions="Center">
+                    <Label Text="The bag is empty" Style="{StaticResource SectionLabel}" HorizontalOptions="Center" />
+                    <Label Text="Tap Scan and scan the parcels one after another."
+                           Style="{StaticResource SubtitleLabel}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="vm:BagGroup">
+                    <Border Style="{StaticResource GroupHeaderBorder}">
+                        <Label Text="{Binding Title}" Style="{StaticResource FieldLabel}" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:BagEntry">
+                    <Border Style="{StaticResource RowBorder}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpacingMedium}">
+                            <Label Grid.Column="0" Text="✓" TextColor="{DynamicResource SuccessColor}" FontSize="18" VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsRejected}" Value="True">
+                                        <Setter Property="Text" Value="✕" />
+                                        <Setter Property="TextColor" Value="{DynamicResource DangerColor}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding TrackingNumber}" Style="{StaticResource ValueLabel}" />
+                                <Label Text="{Binding Detail}" Style="{StaticResource CaptionLabel}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="{Binding Time, StringFormat='{0:HH:mm:ss}'}" Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Buttons -->
+        <VerticalStackLayout Grid.Row="2" Spacing="{StaticResource SpacingSmall}" Margin="0,0,0,8">
+            <controls:ErrorBanner />
+            <Label Text="{Binding ScanHint}" Style="{StaticResource CaptionLabel}" />
+            <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="{StaticResource SpacingSmall}">
+                <Button Grid.Column="0" Text="Scan" Style="{StaticResource ScanNavButton}" Command="{Binding ScanCommand}" />
+                <Button Grid.Column="1" Text="Close bag" Command="{Binding CloseBagCommand}" />
+                <Button Grid.Column="2" Text="Empty" Style="{StaticResource ToolButton}" Command="{Binding ClearCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
