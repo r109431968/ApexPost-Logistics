@@ -1,25 +1,30 @@
 using ApexPost.Branch.AppNavigation;
-using ApexPost.Branch.Services;
 using ApexPost.Branch.ViewModels;
 using ApexPost.Branch.Views;
 
 namespace ApexPost.Branch;
 
-/// <summary>
-/// The window root after a successful sign-in. The pages need their ViewModel in the constructor (no DI container), so the
-/// ShellContents get their page here instead of a DataTemplate. A new AppShell is made for every sign-in, so nothing from the
-/// previous user stays on screen.
-/// </summary>
 public partial class AppShell : Shell
 {
-    public AppShell(IShipmentDataService data, AppSession session, ThemeService theme, INavigator navigator)
+    // Routing.RegisterRoute keeps routes for the whole process and refuses a duplicate, while a new AppShell is created at
+    // every sign-in: the static constructor registers them exactly once.
+    static AppShell()
+    {
+        Routing.RegisterRoute(Routes.ShipmentDetails, typeof(ShipmentDetailsPage));
+        Routing.RegisterRoute(Routes.ShipmentEdit, typeof(ShipmentEditPage));
+        Routing.RegisterRoute(Routes.Scanner, typeof(ScannerPage));
+        Routing.RegisterRoute(Routes.Intake, typeof(IntakePage));
+        Routing.RegisterRoute(Routes.DispatchBag, typeof(DispatchBagPage));
+        Routing.RegisterRoute(Routes.BagSummary, typeof(BagSummaryPage));
+        Routing.RegisterRoute(Routes.Label, typeof(LabelPage));
+        Routing.RegisterRoute(Routes.CsvImport, typeof(CsvImportPage));
+        Routing.RegisterRoute(Routes.BranchFinder, typeof(BranchFinderPage));
+        Routing.RegisterRoute(Routes.DayReport, typeof(DayReportPage));
+    }
+
+    public AppShell(AppShellViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new AppShellViewModel(session);
-
-        DashboardContent.Content = new DashboardPage(new DashboardViewModel(data, session, navigator));
-        ShipmentsContent.Content = new ShipmentsPage(new ShipmentsViewModel(data, session, navigator));
-        NewShipmentContent.Content = new ShipmentEditPage(ShipmentEditViewModel.ForNew(data, session, navigator));
-        SettingsContent.Content = new SettingsPage(new SettingsViewModel(data, session, theme));
+        BindingContext = viewModel;
     }
 }
