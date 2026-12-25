@@ -1,4 +1,6 @@
-# ApexPost Counter Platform (Weeks 7–8: the ApexPost Branch App, .NET MAUI)
+# ApexPost Counter Platform (Weeks 7–9: the ApexPost Branch App, .NET MAUI)
+
+Repository: <https://github.com/r109431968/ApexPost-Logistics>
 
 ASP.NET Core MVC application (.NET 10, C# 14) for ApexPost branches: retail sales, parcel and letter shipping,
 money orders and identity verification from one counter. Data lives in **SQL Server** (Entity Framework Core 10) behind the same
@@ -402,9 +404,9 @@ The JWT is kept in memory only, for the session. If the API cannot be reached th
 
 ### Week 7 in-memory mode
 
-The Week 7 data service is still in the code. To run without the API, change the one line in `ApexPost.Branch/App.xaml.cs` back to
-`_data = new InMemoryShipmentDataService(_session);` (sample data, users `admin` / `courier007` / `courier008`, password `demo`,
-a fake value written in the code, not a secret).
+The Week 7 data service is still in the code. To run without the API, change the one line in `ApexPost.Branch/MauiProgram.cs`
+(Week 9: the app uses dependency injection) to `services.AddSingleton<IShipmentDataService, InMemoryShipmentDataService>();`
+(sample data, users `admin` / `courier007` / `courier008`, password `demo`, a fake value written in the code, not a secret).
 
 ### Screenshots (trainer's rule)
 
@@ -419,3 +421,77 @@ MAUI-DESIGN.md and this README section. What I did and changed: I built, ran and
 live API, took all screenshots, set the screenshot plan from the trainer's rule, and found the problems in testing that led to
 fixes (start-up crash on Windows, text box colours, bottom bar highlight, form spacing, duplicate Status label, and delete
 answered 415 on Android).
+
+## Week 9: Branch Operations Toolkit
+
+Week 9 adds seven device tools to `ApexPost.Branch`: **scan to find** (UC1), **counter intake** with photo and GPS (UC2),
+**dispatch bag** batch scanning (UC3), **shipment label** with QR and Code 128 (UC4), **CSV bulk import** (UC5),
+**nearest branch** (UC6) and the **end-of-day report** (UC7). The app also moved to CommunityToolkit.Mvvm, compiled bindings
+everywhere (a binding without `x:DataType` fails the build), Shell routes with query parameters, and Light / Dark / System themes.
+The API is unchanged. Design, route table, permission flows, Windows fallbacks and API gaps:
+**[WEEK9-DESIGN.md](WEEK9-DESIGN.md)**. Decisions D1–D8: **DECISIONS.md** (my own work). Screenshots: [docs/week9](docs/week9).
+
+### Allowed packages (the only ones added)
+
+| Package | Version | For |
+|---|---|---|
+| CommunityToolkit.Mvvm | 8.4.2 | `[ObservableProperty]`, `[RelayCommand]` |
+| CommunityToolkit.Maui | 16.0.0 | `EventToCommandBehavior`, converters, `FileSaver` |
+| ZXing.Net.Maui.Controls | 0.10.4 | camera scanner and barcode/QR generator |
+
+(`Microsoft.Maui.Controls` was raised to 10.0.130, which CommunityToolkit.Maui 16 needs.)
+
+### Run on the Android emulator (camera and location)
+
+1. Start the API for Android: `powershell -ExecutionPolicy Bypass -File .\scripts\week7-8-start-api.ps1 -Http`
+2. Start the emulator, then install and open the app (Debug build):
+   `dotnet build ApexPost.Branch -t:Install -f net10.0-android`, then
+   `adb shell monkey -p com.apexpost.branch -c android.intent.category.LAUNCHER 1` (or F5 in Visual Studio).
+3. **Location**: emulator **⋯ (Extended controls) → Location**, put the pin in Pune (for example 18.5204, 73.8567) and press
+   **Set location**. Without this the emulator reports its default position and the branches are far away.
+4. **Camera**: the emulator's back camera shows a virtual scene. To scan a real label, set the AVD's back camera property
+   `hw.camera.back` to `webcam0` (Android Device Manager → Edit), or use a real phone.
+
+### Run on a real Android phone (USB)
+
+1. Phone: Settings → About phone → tap **Build number** 7 times; then Developer options → **USB debugging** on. Connect the USB
+   cable and allow the PC. Check with `adb devices`.
+2. Start the API with `-Http` (as above), then let the phone reach it through the cable (the API stays on localhost):
+   `adb reverse tcp:5241 tcp:5241`
+3. Install and open the app as above (`-t:Install`, then the `adb shell monkey …` line).
+4. On the sign-in page tap **Server address** and enter `http://127.0.0.1:5241`, then sign in. (Debug builds allow plain HTTP only
+   to `10.0.2.2`, `127.0.0.1` and `localhost`.) Run `adb reverse` again after reconnecting the cable.
+
+Permissions are asked when a feature needs them: camera when the scanner opens or a photo is taken, location on
+**Mark received here** and on the branch finder. To test "denied permanently" again, reset the app's permissions:
+`adb shell pm revoke com.apexpost.branch android.permission.CAMERA` and
+`adb shell pm clear-permission-flags com.apexpost.branch android.permission.CAMERA user-set user-fixed`
+(the same with `android.permission.ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION`).
+
+### What works on Windows
+
+| Feature | Windows |
+|---|---|
+| Scanner (UC1, UC3, intake label check) | no camera scanning (ZXing has no Windows camera support): the scanner page says so and offers **manual entry**, which runs the same checks |
+| Intake photo (UC2) | **Choose a photo file** instead of the camera, with the same size and quality settings |
+| GPS (UC2, UC6) | works when Windows location is on; otherwise the message explains it, intake saves without a location and the branch list is sorted by name |
+| Label (UC4), CSV import (UC5), day report (UC7) | work the same (Windows file dialogs) |
+| Settings, themes, navigation | the same as Android |
+
+Run on Windows as before: start the API without `-Http`, then
+`dotnet run --project ApexPost.Branch -f net10.0-windows10.0.19041.0` (or **Windows Machine** + F5 in Visual Studio).
+
+### Sample data
+
+`samples/shipments.csv` (UC5): 14 rows; 8 pass the app's checks (one of them, `APX-10000001`, already exists, so the API answers
+409), 6 are invalid with six different reasons. Details: [samples/README.md](samples/README.md).
+`ApexPost.Branch/Resources/Raw/branches.json` (UC6): 11 fictional ApexPost branches.
+
+### AI usage (Week 9)
+
+Tool: Claude (Anthropic). Used for: drafting the Week 9 code of ApexPost.Branch (Toolkit migration, routes, converters, behaviors,
+the seven use cases, themes, permissions, platform settings), `samples/shipments.csv`, `branches.json`, the first draft of
+WEEK9-DESIGN.md and this README section. Not used for **DECISIONS.md** or the handwritten summary: those are my own work, from my
+own measurements. What I did: I built and ran the app on the lab VM, tested every use case on Android and Windows, took the
+screenshots and the recording, made the measurements for D1–D8 and changed the code where my testing found problems.
+
