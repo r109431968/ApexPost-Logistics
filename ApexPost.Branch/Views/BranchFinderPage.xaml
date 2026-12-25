@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Nearest branch (UC6), route "branch-finder".
+  Layout: a Grid with the status card (Auto), the selected branch's details (Auto) and the list (*).
+  The list is sorted by Location.CalculateDistance from the current GPS fix; DistanceConverter turns metres into "850 m" or
+  "2.4 km". A tap (EventToCommandBehavior on SelectionChanged) shows the branch's details; "Open in maps" hands the position to
+  the device's maps app. Without a location the list is sorted by name and the reason is shown.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:models="clr-namespace:ApexPost.Branch.Models"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
+             x:Class="ApexPost.Branch.Views.BranchFinderPage"
+             x:DataType="vm:BranchFinderViewModel"
+             Title="Nearest branch">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding AppearingCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="{StaticResource SpacingMedium}" Padding="{OnIdiom Phone=12, Default=24}">
+
+        <!-- Where am I -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+            <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingSmall}">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Your location" Style="{StaticResource FieldLabel}" />
+                        <Label Text="{Binding Here, Converter={StaticResource Coordinates}}" Style="{StaticResource ValueLabel}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Locate again" Style="{StaticResource ToolButton}" Command="{Binding LocateCommand}" />
+                </Grid>
+                <Label Text="{Binding StatusText}" Style="{StaticResource CaptionLabel}" />
+                <ActivityIndicator IsRunning="{Binding IsLocating}" IsVisible="{Binding IsLocating}" HeightRequest="22" HorizontalOptions="Start" />
+                <Button Text="Open settings"
+                        Style="{StaticResource ToolButton}"
+                        Command="{Binding OpenSettingsCommand}"
+                        IsVisible="{Binding CanOpenSettings}"
+                        HorizontalOptions="Start" />
+                <controls:ErrorBanner />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Details of the tapped branch -->
+        <Border Grid.Row="1" Style="{StaticResource NoticeBorder}" IsVisible="{Binding HasSelection}">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="{Binding SelectedBranch.Branch.Name}" Style="{StaticResource SectionLabel}" />
+                <Label Text="{Binding SelectedBranch.Branch.Address}" />
+                <Label Text="{Binding SelectedBranch.Branch.City}" />
+                <Label Text="{Binding SelectedBranch.Branch.Phone, StringFormat='Phone: {0}'}" Style="{StaticResource CaptionLabel}" />
+                <Label Text="{Binding SelectedBranch.Branch.OpeningHours, StringFormat='Open: {0}'}" Style="{StaticResource CaptionLabel}" />
+                <Label Text="{Binding SelectedBranch.Branch.Position, Converter={StaticResource Coordinates}}" Style="{StaticResource CaptionLabel}" />
+                <Label Text="{Binding SelectedBranch.DistanceMetres, Converter={StaticResource Distance}, StringFormat='{0} away'}"
+                       Style="{StaticResource ValueLabel}"
+                       IsVisible="{Binding HasLocation}" />
+                <Button Text="Open in maps" Style="{StaticResource ToolButton}" Command="{Binding OpenInMapsCommand}" HorizontalOptions="Start" Margin="0,6,0,0" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Branches -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Branches}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedBranch, Mode=TwoWay}">
+            <CollectionView.Behaviors>
+                <toolkit:EventToCommandBehavior EventName="SelectionChanged" Command="{Binding BranchSelectedCommand}" />
+            </CollectionView.Behaviors>
+            <CollectionView.EmptyView>
+                <Label Text="No branches loaded." Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" Margin="0,24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:BranchDistance">
+                    <Border Style="{StaticResource RowBorder}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingMedium}">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="{Binding Branch.Name}" Style="{StaticResource ValueLabel}" />
+                                <Label Text="{Binding Branch.City}" Style="{StaticResource CaptionLabel}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding DistanceMetres, Converter={StaticResource Distance}}"
+                                   Style="{StaticResource ValueLabel}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

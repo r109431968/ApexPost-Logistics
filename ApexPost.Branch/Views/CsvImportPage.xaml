@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  CSV bulk import (UC5), route "csv-import".
+  Layout: a Grid with the file and progress rows (Auto), the grouped preview (*) and the buttons (Auto).
+  * Choose file: FilePicker with per-platform filters (Android MIME types, Windows .csv).
+  * Preview: a grouped CollectionView, "Ready to import" and "Will be skipped", each row with its line number, its state colour
+    (CsvRowStateToColorConverter) and the reason or the API's answer (400 field messages, 409 duplicate). EmptyView first.
+  * Import: progress "7 of 12 imported" (MultiBinding StringFormat) and a ProgressBar; Cancel stops it (CancellationToken).
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:models="clr-namespace:ApexPost.Branch.Models"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
+             x:Class="ApexPost.Branch.Views.CsvImportPage"
+             x:DataType="vm:CsvImportViewModel"
+             Title="Import CSV">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="{StaticResource SpacingMedium}" Padding="{OnIdiom Phone=12, Default=24}">
+
+        <!-- File -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+            <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingSmall}">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                        <Label Text="File" Style="{StaticResource FieldLabel}" />
+                        <Label Text="{Binding FileName}" Style="{StaticResource ValueLabel}" LineBreakMode="MiddleTruncation" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Choose file" Command="{Binding PickFileCommand}" />
+                </Grid>
+                <Label Text="Columns: TrackingNumber, RecipientName, RecipientPhone, RecipientAddress, RecipientCity, WeightKg (any order, header row first, up to 200 rows)."
+                       Style="{StaticResource CaptionLabel}" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingMedium}">
+                    <Label Grid.Column="0" Text="Stop at the first row the API refuses" VerticalOptions="Center" />
+                    <Switch Grid.Column="1"
+                            IsToggled="{Binding StopOnFirstRefusal, Mode=TwoWay}"
+                            IsEnabled="{Binding IsImporting, Converter={StaticResource Not}}"
+                            SemanticProperties.Description="Stop at the first refusal" />
+                </Grid>
+                <Label Text="{Binding ResultText}" Style="{StaticResource ValueLabel}" IsVisible="{Binding ResultText, Converter={StaticResource HasText}}" />
+                <controls:ErrorBanner />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Progress -->
+        <VerticalStackLayout Grid.Row="1" Spacing="4" IsVisible="{Binding ValidCount, Converter={StaticResource IntToBool}}">
+            <Label Style="{StaticResource FieldLabel}">
+                <Label.Text>
+                    <MultiBinding StringFormat="{}{0} of {1} imported · {2} created · {3} refused">
+                        <Binding Path="Processed" />
+                        <Binding Path="ValidCount" />
+                        <Binding Path="CreatedCount" />
+                        <Binding Path="FailedCount" />
+                    </MultiBinding>
+                </Label.Text>
+            </Label>
+            <ProgressBar Progress="{Binding Progress}" SemanticProperties.Description="Import progress" />
+        </VerticalStackLayout>
+
+        <!-- Grouped preview -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Groups}" IsGrouped="True" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24,40" Spacing="6" HorizontalOptions="Center">
+                    <Label Text="No file yet" Style="{StaticResource SectionLabel}" HorizontalOptions="Center" />
+                    <Label Text="Choose a .csv file. Every row is checked here before anything is sent."
+                           Style="{StaticResource SubtitleLabel}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="models:CsvRowGroup">
+                    <Border Style="{StaticResource GroupHeaderBorder}">
+                        <Label Text="{Binding Title}" Style="{StaticResource FieldLabel}" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:CsvImportRow">
+                    <Border Style="{StaticResource RowBorder}" Padding="0">
+                        <Grid ColumnDefinitions="6,*,Auto" ColumnSpacing="12">
+                            <BoxView Grid.Column="0" Color="{Binding State, Converter={StaticResource CsvRowStateToColor}}" />
+                            <VerticalStackLayout Grid.Column="1" Padding="0,10" Spacing="2">
+                                <Label Style="{StaticResource ValueLabel}">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}Line {0} · {1}">
+                                            <Binding Path="LineNumber" />
+                                            <Binding Path="TrackingNumber" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                                <Label Text="{Binding Summary}" Style="{StaticResource CaptionLabel}" IsVisible="{Binding Summary, Converter={StaticResource HasText}}" />
+                                <Label Text="{Binding Message}" LineBreakMode="WordWrap" FontSize="13"
+                                       TextColor="{Binding State, Converter={StaticResource CsvRowStateToColor}}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="{Binding State, Converter={StaticResource EnumToText}}"
+                                   Style="{StaticResource CaptionLabel}" VerticalOptions="Center" Margin="0,0,12,0" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Buttons -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{StaticResource SpacingSmall}" Margin="0,0,0,8">
+            <Button Grid.Column="0" Text="Import valid rows" Command="{Binding ImportCommand}" />
+            <Button Grid.Column="1" Text="Cancel" Style="{StaticResource DangerButton}" Command="{Binding ImportCancelCommand}"
+                    IsVisible="{Binding IsImporting}" />
+            <Button Grid.Column="2" Text="Clear" Style="{StaticResource ToolButton}" Command="{Binding ClearCommand}" />
+        </Grid>
+    </Grid>
+</ContentPage>
