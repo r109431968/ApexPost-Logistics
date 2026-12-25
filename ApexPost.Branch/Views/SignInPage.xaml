@@ -3,11 +3,14 @@
   Sign-in (the window root until the user is signed in).
   Layout: a Grid (top bar row + form row); the form is a VerticalStackLayout because the fields simply stack one under the
   other, limited to 440 px so it does not stretch across a desktop window. Everything is bound to SignInViewModel.
+  Week 9: x:DataType makes every binding compiled (checked at build time); a wrong property name is a build error.
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
              x:Class="ApexPost.Branch.Views.SignInPage"
+             x:DataType="vm:SignInViewModel"
              Title="Sign in">
 
     <Grid RowDefinitions="Auto,*">
@@ -78,9 +81,30 @@
 
                 <controls:ErrorBanner />
 
-                <Label Text="{Binding DataSource, StringFormat='Data: {0}'}"
+                <Label Text="{Binding ServerAddress, StringFormat='Server: {0}'}"
                        Style="{StaticResource CaptionLabel}"
                        HorizontalOptions="Center" />
+
+                <!-- Week 9: the API address for a real phone, reachable before sign-in -->
+                <Button Text="Server address"
+                        Style="{StaticResource ToolButton}"
+                        Command="{Binding ToggleServerCommand}"
+                        HorizontalOptions="Center" />
+                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding ShowServer}">
+                    <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                        <Label Text="API address (leave empty for the default)" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry Text="{Binding ApiAddressOverride, Mode=TwoWay}"
+                                   Placeholder="for example http://127.0.0.1:5241"
+                                   Keyboard="Url"
+                                   IsSpellCheckEnabled="False"
+                                   IsTextPredictionEnabled="False"
+                                   SemanticProperties.Description="API address" />
+                        </Border>
+                        <Label Text="Real phone on USB: run adb reverse tcp:5241 tcp:5241 on the PC, then use http://127.0.0.1:5241."
+                               Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                </Border>
 
             </VerticalStackLayout>
         </ScrollView>

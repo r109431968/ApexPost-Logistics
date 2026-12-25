@@ -41,6 +41,10 @@
 
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
+    <!-- Week 9: declared so Windows can ask; the app still uses manual entry instead of the scanner and a photo file instead of
+         the camera on Windows (WEEK9-DESIGN.md, decision D8). Location is used when Windows location is on. -->
+    <DeviceCapability Name="webcam" />
+    <DeviceCapability Name="location" />
   </Capabilities>
 
 </Package>
