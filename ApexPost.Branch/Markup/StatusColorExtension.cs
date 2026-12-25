@@ -10,6 +10,7 @@ namespace ApexPost.Branch.Markup;
 /// The status name is the content property, so it can be written without "Status=".
 /// </summary>
 [ContentProperty(nameof(Status))]
+[AcceptEmptyServiceProvider]
 public sealed class StatusColorExtension : IMarkupExtension<Color>
 {
     public ShipmentStatus Status { get; set; }

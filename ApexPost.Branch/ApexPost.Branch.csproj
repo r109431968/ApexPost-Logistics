@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    ApexPost Branch App (Weeks 7-8): one .NET MAUI project for Android and Windows, on top of the ApexPost API.
+    ApexPost Branch App (Weeks 7-9): one .NET MAUI project for Android and Windows, on top of the ApexPost API.
     It references ApexPost.Client (the Week 4 typed client) and nothing else from the back end.
+    Week 9 packages (the brief allows these and no others): CommunityToolkit.Mvvm, CommunityToolkit.Maui and one barcode
+    library, ZXing.Net.Maui.Controls (decision D1).
   -->
 
   <PropertyGroup>
@@ -18,10 +20,21 @@
     <Nullable>enable</Nullable>
 
     <!--
-      XAML compilation (XamlC) stays on: the XAML is checked and turned into IL at build time (see MAUI-DESIGN.md).
-      XC0022/XC0025 only suggest compiled bindings (x:DataType), which this assignment puts out of scope.
+      Compiled bindings everywhere (Week 9, Part A). Every page, ContentView and DataTemplate declares x:DataType, and a
+      binding that is not compiled is a build error:
+      * MauiXamlInflator=XamlC: MAUI 10 inflates XAML at runtime in Debug and only runs the XAML compiler in Release. With
+        XamlC in every configuration, the x:DataType checks run on every build, Debug included.
+      * MauiStrictXamlCompilation=true: otherwise MAUI turns XC0022/XC0025 back into plain warnings.
+      * WarningsAsErrors XC0022 (binding without x:DataType) and XC0025 (binding with Source and no x:DataType).
+      * MauiEnableXamlCBindingWithSourceCompilation=true: bindings with a Source (RelativeSource AncestorType, x:Reference)
+        are compiled too; the type comes from the source.
+      * MAUI1001 only says that XamlC was chosen on purpose (it turns off XAML Hot Reload).
     -->
-    <NoWarn>$(NoWarn);XC0022;XC0025</NoWarn>
+    <MauiXamlInflator>XamlC</MauiXamlInflator>
+    <MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>
+    <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
+    <WarningsAsErrors>$(WarningsAsErrors);XC0022;XC0025</WarningsAsErrors>
+    <NoWarn>$(NoWarn);MAUI1001</NoWarn>
 
     <ApplicationTitle>ApexPost Branch</ApplicationTitle>
     <ApplicationId>com.apexpost.branch</ApplicationId>
@@ -42,10 +55,16 @@
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#17365D" BaseSize="160,160" />
     <MauiImage Include="Resources\Images\*" />
     <MauiFont Include="Resources\Fonts\*" />
+    <!-- Raw files shipped inside the app and read with FileSystem.OpenAppPackageFileAsync (UC6: branches.json). -->
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+    <!-- Pinned: CommunityToolkit.Maui 16 needs Microsoft.Maui.Controls 10.0.90 or later. -->
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />
+    <PackageReference Include="ZXing.Net.Maui.Controls" Version="0.10.4" />
   </ItemGroup>
 
   <ItemGroup>
