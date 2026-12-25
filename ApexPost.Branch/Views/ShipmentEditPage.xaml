@@ -4,12 +4,24 @@
   Layout: a ScrollView around the form (a long form on a phone, no CollectionView inside). The fields sit in a Grid for
   alignment: two columns on a desktop (fields in pairs), one column on a phone; Grid.Row / Grid.Column / Grid.ColumnSpan come
   from {OnIdiom}. Each field has its own message label for the API's 400 validation messages.
+  Week 9: routes "shipment-edit?mode=edit&amp;trackingNumber=…" and "shipment-edit?mode=new&amp;trackingNumber=…" (from the
+  scanner, tracking number filled in). Two custom behaviors guard the input as it is typed: TrackingNumberBehavior (APX- and
+  8 digits, upper case) and NumericRangeBehavior (weight 0.1–70 kg, the API's range).
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             xmlns:behaviors="clr-namespace:ApexPost.Branch.Behaviors"
+             xmlns:models="clr-namespace:ApexPost.Branch.Models"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
              x:Class="ApexPost.Branch.Views.ShipmentEditPage"
+             x:DataType="vm:ShipmentEditViewModel"
              Title="{Binding Title}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding AppearingCommand}" />
+    </ContentPage.Behaviors>
 
     <Grid RowDefinitions="*,Auto">
 
@@ -37,9 +49,12 @@
                                 <Entry Text="{Binding TrackingNumber, Mode=TwoWay}"
                                        IsReadOnly="{Binding IsEdit}"
                                        Placeholder="APX-12345678"
-                                       Keyboard="Plain"
                                        ReturnType="Next"
-                                       SemanticProperties.Description="Tracking number" />
+                                       SemanticProperties.Description="Tracking number">
+                                    <Entry.Behaviors>
+                                        <behaviors:TrackingNumberBehavior />
+                                    </Entry.Behaviors>
+                                </Entry>
                             </Border>
                             <Label Text="{Binding TrackingNumberError}" Style="{StaticResource ErrorLabel}"
                                    IsVisible="{Binding TrackingNumberError, Converter={StaticResource HasText}}" />
@@ -54,7 +69,12 @@
                                        Placeholder="for example 2.5"
                                        Keyboard="Numeric"
                                        ReturnType="Next"
-                                       SemanticProperties.Description="Weight in kilograms" />
+                                       SemanticProperties.Description="Weight in kilograms">
+                                    <Entry.Behaviors>
+                                        <behaviors:NumericRangeBehavior Minimum="{x:Static models:ShipmentRules.MinWeightKg}"
+                                                                        Maximum="{x:Static models:ShipmentRules.MaxWeightKg}" />
+                                    </Entry.Behaviors>
+                                </Entry>
                             </Border>
                             <Label Text="{Binding WeightError}" Style="{StaticResource ErrorLabel}"
                                    IsVisible="{Binding WeightError, Converter={StaticResource HasText}}" />
@@ -127,9 +147,13 @@
                                 <Picker IsEnabled="{Binding IsEdit}"
                                         ItemsSource="{Binding Statuses}"
                                         SelectedItem="{Binding Status, Mode=TwoWay}"
-                                        ItemDisplayBinding="{Binding ., Converter={StaticResource EnumToText}}"
                                         Title="{OnPlatform Android='Choose the new status'}"
-                                        SemanticProperties.Description="Status" />
+                                        SemanticProperties.Description="Status">
+                                    <!-- The items are ShipmentStatus values, so this binding has its own x:DataType. -->
+                                    <Picker.ItemDisplayBinding>
+                                        <Binding Path="." Converter="{StaticResource EnumToText}" x:DataType="models:ShipmentStatus" />
+                                    </Picker.ItemDisplayBinding>
+                                </Picker>
                                 <!-- Title only on Android, where it is the heading of the choice dialog. On Windows the Title
                                      becomes the ComboBox header, a second "Status" inside the box under the field label. -->
                             </Border>

@@ -2,10 +2,14 @@
 <!--
   Custom floating bottom bar (StudentHub Stage 4), a ContentView and not a Shell TabBar. Each main page puts it in the last
   row of its Grid and sets ActiveRoute, which highlights the current page.
+  Week 9: a global "Scan" action in the middle. It pushes "scanner?purpose=find" on top of the current page, so Back returns
+  to where the user was.
 -->
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ApexPost.Branch.Controls.FloatingBottomBar">
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
+             x:Class="ApexPost.Branch.Controls.FloatingBottomBar"
+             x:DataType="controls:FloatingBottomBar">
 
     <Border BackgroundColor="{DynamicResource NavBarColor}"
             Stroke="{DynamicResource BorderColor}"
@@ -16,10 +20,11 @@
             HorizontalOptions="{OnIdiom Phone=Fill, Default=Center}"
             WidthRequest="{OnIdiom Phone=-1, Default=480}">
         <Border.Shadow>
-            <Shadow Brush="Black" Offset="0,4" Radius="14" Opacity="0.35" />
+            <!-- AppThemeBinding: a lighter shadow on the light theme, a stronger one on the dark theme. -->
+            <Shadow Brush="Black" Offset="0,4" Radius="14" Opacity="{AppThemeBinding Light=0.18, Dark=0.45}" />
         </Border.Shadow>
 
-        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+        <Grid ColumnDefinitions="*,*,Auto,*" ColumnSpacing="6">
             <Button x:Name="DashboardButton"
                     Grid.Column="0"
                     Text="Dashboard"
@@ -32,8 +37,16 @@
                     Style="{StaticResource NavBarButton}"
                     Clicked="OnShipmentsClicked"
                     SemanticProperties.Hint="Opens the shipment list" />
-            <Button x:Name="SettingsButton"
+            <Button x:Name="ScanButton"
                     Grid.Column="2"
+                    Text="Scan"
+                    Style="{StaticResource ScanNavButton}"
+                    Clicked="OnScanClicked"
+                    AutomationId="BottomBarScan"
+                    SemanticProperties.Description="Scan"
+                    SemanticProperties.Hint="Opens the scanner to find a shipment by its label" />
+            <Button x:Name="SettingsButton"
+                    Grid.Column="3"
                     Text="Settings"
                     Style="{StaticResource NavBarButton}"
                     Clicked="OnSettingsClicked"

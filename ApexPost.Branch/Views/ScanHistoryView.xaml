@@ -5,7 +5,10 @@
 -->
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ApexPost.Branch.Views.ScanHistoryView">
+             xmlns:models="clr-namespace:ApexPost.Branch.Models"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
+             x:Class="ApexPost.Branch.Views.ScanHistoryView"
+             x:DataType="vm:ShipmentDetailsViewModel">
 
     <Grid RowDefinitions="Auto,*" RowSpacing="8">
 
@@ -28,7 +31,7 @@
             </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
-                <DataTemplate>
+                <DataTemplate x:DataType="models:ShipmentScan">
                     <Border Style="{StaticResource CardBorder}" Padding="14,12">
                         <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="2">
                             <Label Grid.Row="0" Grid.Column="0"

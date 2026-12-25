@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-  Shipment details, pushed from the list with the shipment passed through the constructor (stack navigation, Stage 1).
+  Shipment details, route "shipment-details?trackingNumber=…" (Week 9): only the ID travels, and the ViewModel reloads the
+  shipment from the API, so the page never shows stale data (decision D6). The local intake record (UC2) is read too.
   Content switching (Stage 2): the fixed "Overview / Scan history" header raises an event and the page puts the matching
   ContentView in ContentHost. Both views use this page's ViewModel.
   Layout: a Grid with header rows (Auto) and the content host (*), so the scan list gets a bounded height.
@@ -8,12 +9,14 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
-             xmlns:behaviors="clr-namespace:ApexPost.Branch.Behaviors"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
              x:Class="ApexPost.Branch.Views.ShipmentDetailsPage"
+             x:DataType="vm:ShipmentDetailsViewModel"
              Title="{Binding Title}">
 
     <ContentPage.Behaviors>
-        <behaviors:AppearingBehavior Command="{Binding LoadCommand}" />
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding LoadCommand}" />
     </ContentPage.Behaviors>
 
     <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12" Padding="{OnIdiom Phone=12, Default=24}">

@@ -6,19 +6,23 @@
   * Inside, a Grid with rows: search, status chips, info, the list (*), paging. The CollectionView gets the remaining height
     from the Grid; it is never put inside a ScrollView or a StackLayout, which would break its own scrolling.
   * Status chips: a FlexLayout with Wrap, so they flow onto a second line on a narrow phone.
-  A tap on a shipment runs OpenShipmentCommand (SelectionChangedCommand), not a code-behind event.
+  Week 9: compiled bindings (x:DataType on the page and on each DataTemplate). The Toolkit EventToCommandBehavior runs
+  LoadCommand on Appearing and OpenSelectedCommand on the list's SelectionChanged, so a tap opens
+  "shipment-details?trackingNumber=…" from the ViewModel, not from code-behind.
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
-             xmlns:behaviors="clr-namespace:ApexPost.Branch.Behaviors"
+             xmlns:models="clr-namespace:ApexPost.Branch.Models"
              xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
              xmlns:nav="clr-namespace:ApexPost.Branch.AppNavigation"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="ApexPost.Branch.Views.ShipmentsPage"
+             x:DataType="vm:ShipmentsViewModel"
              Title="Shipments">
 
     <ContentPage.Behaviors>
-        <behaviors:AppearingBehavior Command="{Binding LoadCommand}" />
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding LoadCommand}" />
     </ContentPage.Behaviors>
 
     <Grid RowDefinitions="*,Auto">
@@ -49,7 +53,7 @@
                 <!-- Status filter chips -->
                 <FlexLayout Grid.Row="1" Wrap="Wrap" Direction="Row" BindableLayout.ItemsSource="{Binding Filters}">
                     <BindableLayout.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate x:DataType="vm:StatusFilterOption">
                             <Border Padding="12,6"
                                     Margin="0,0,8,8"
                                     StrokeShape="RoundRectangle 16"
@@ -64,8 +68,15 @@
                                     </DataTrigger>
                                 </Border.Triggers>
                                 <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ShipmentsViewModel}}, Path=FilterCommand}"
-                                                          CommandParameter="{Binding .}" />
+                                    <!-- The command lives on the page's ViewModel, the parameter is this chip's item: the
+                                         Command binding has its own x:DataType for its RelativeSource. -->
+                                    <TapGestureRecognizer CommandParameter="{Binding .}">
+                                        <TapGestureRecognizer.Command>
+                                            <Binding Path="FilterCommand"
+                                                     Source="{RelativeSource AncestorType={x:Type vm:ShipmentsViewModel}}"
+                                                     x:DataType="vm:ShipmentsViewModel" />
+                                        </TapGestureRecognizer.Command>
+                                    </TapGestureRecognizer>
                                 </Border.GestureRecognizers>
                                 <HorizontalStackLayout Spacing="6">
                                     <BoxView WidthRequest="10"
@@ -98,12 +109,12 @@
 
                 <!-- The list -->
                 <RefreshView Grid.Row="3" Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}">
-                    <CollectionView x:Name="ShipmentsList"
-                                    ItemsSource="{Binding Shipments}"
+                    <CollectionView ItemsSource="{Binding Shipments}"
                                     SelectionMode="Single"
-                                    SelectedItem="{Binding SelectedShipment, Mode=TwoWay}"
-                                    SelectionChangedCommand="{Binding OpenShipmentCommand}"
-                                    SelectionChangedCommandParameter="{Binding SelectedItem, Source={x:Reference ShipmentsList}}">
+                                    SelectedItem="{Binding SelectedShipment, Mode=TwoWay}">
+                        <CollectionView.Behaviors>
+                            <toolkit:EventToCommandBehavior EventName="SelectionChanged" Command="{Binding OpenSelectedCommand}" />
+                        </CollectionView.Behaviors>
                         <CollectionView.ItemsLayout>
                             <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
                         </CollectionView.ItemsLayout>
@@ -124,7 +135,7 @@
                         </CollectionView.EmptyView>
 
                         <CollectionView.ItemTemplate>
-                            <DataTemplate>
+                            <DataTemplate x:DataType="models:Shipment">
                                 <Border Style="{StaticResource CardBorder}" Padding="0">
                                     <Grid ColumnDefinitions="6,*,Auto" ColumnSpacing="14">
                                         <!-- Status colour through a value converter -->

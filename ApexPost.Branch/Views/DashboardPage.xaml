@@ -3,18 +3,22 @@
   Dashboard. Layout: Grid with two rows (content, floating bottom bar). The statistic cards sit in a Grid because they are a
   table of equal cells: four columns side by side on a desktop, two by two on a phone (Grid.Row / Grid.Column / ColumnSpan
   set with {OnIdiom}). The quick actions are a FlexLayout, so the tiles wrap to a new line when the screen is narrow.
+  Week 9: compiled bindings (x:DataType), the Toolkit EventToCommandBehavior loads the numbers when the page appears, and a
+  "Branch tools" row opens the new routes (scanner, dispatch bag, CSV import, nearest branch, day report).
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
-             xmlns:behaviors="clr-namespace:ApexPost.Branch.Behaviors"
              xmlns:markup="clr-namespace:ApexPost.Branch.Markup"
              xmlns:nav="clr-namespace:ApexPost.Branch.AppNavigation"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
              x:Class="ApexPost.Branch.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
              Title="Dashboard">
 
     <ContentPage.Behaviors>
-        <behaviors:AppearingBehavior Command="{Binding LoadCommand}" />
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding LoadCommand}" />
     </ContentPage.Behaviors>
 
     <Grid RowDefinitions="*,Auto">
@@ -83,6 +87,31 @@
                     <Button Text="Settings"
                             Style="{StaticResource SecondaryButton}"
                             Command="{Binding SettingsCommand}"
+                            Margin="0,0,10,10" />
+                </FlexLayout>
+
+                <Label Text="Branch tools" Style="{StaticResource SectionLabel}" Margin="0,8,0,0" />
+                <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="Start" AlignItems="Start">
+                    <Button Text="Scan a label"
+                            Style="{StaticResource ScanNavButton}"
+                            Command="{Binding ScanCommand}"
+                            Margin="0,0,10,10"
+                            SemanticProperties.Hint="Opens the scanner to find a shipment" />
+                    <Button Text="Dispatch bag"
+                            Style="{StaticResource ToolButton}"
+                            Command="{Binding DispatchBagCommand}"
+                            Margin="0,0,10,10" />
+                    <Button Text="Import CSV"
+                            Style="{StaticResource ToolButton}"
+                            Command="{Binding CsvImportCommand}"
+                            Margin="0,0,10,10" />
+                    <Button Text="Nearest branch"
+                            Style="{StaticResource ToolButton}"
+                            Command="{Binding BranchFinderCommand}"
+                            Margin="0,0,10,10" />
+                    <Button Text="Day report"
+                            Style="{StaticResource ToolButton}"
+                            Command="{Binding DayReportCommand}"
                             Margin="0,0,10,10" />
                 </FlexLayout>
 

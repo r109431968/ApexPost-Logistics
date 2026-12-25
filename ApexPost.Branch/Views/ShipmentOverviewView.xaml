@@ -3,10 +3,14 @@
   "Overview" section of the details page. The fields are a label/value table, so a Grid (Auto label column, * value column)
   keeps every value aligned. A ScrollView holds it because the content can be longer than a phone screen (no CollectionView
   inside, so no nested scrolling).
+  Week 9: the "Counter intake" card shows the intake saved on this device (UC2): photo, condition, notes, location and time,
+  with "Receive at counter" and "Print label" (UC4).
 -->
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ApexPost.Branch.Views.ShipmentOverviewView">
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
+             x:Class="ApexPost.Branch.Views.ShipmentOverviewView"
+             x:DataType="vm:ShipmentDetailsViewModel">
 
     <ScrollView>
         <VerticalStackLayout Spacing="14" Padding="0,0,0,24">
@@ -62,11 +66,65 @@
                 </VerticalStackLayout>
             </Border>
 
-            <!-- Button row -->
-            <HorizontalStackLayout Spacing="10">
-                <Button Text="Edit" Command="{Binding EditCommand}" SemanticProperties.Hint="Edit the details or change the status" />
-                <Button Text="Delete" Style="{StaticResource DangerButton}" Command="{Binding DeleteCommand}" SemanticProperties.Hint="Asks for confirmation first" />
-            </HorizontalStackLayout>
+            <!-- UC2: the counter intake stored on this device -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Counter intake" Style="{StaticResource SectionLabel}" />
+                    <Label Text="Not received at a counter on this device yet."
+                           Style="{StaticResource SubtitleLabel}"
+                           IsVisible="{Binding HasIntake, Converter={StaticResource Not}}" />
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" IsVisible="{Binding HasIntake}">
+                        <Image Grid.Column="0"
+                               Source="{Binding Intake.PhotoPath, Converter={StaticResource PhotoPathToImage}}"
+                               WidthRequest="96"
+                               HeightRequest="96"
+                               Aspect="AspectFill"
+                               VerticalOptions="Start"
+                               SemanticProperties.Description="Photo of the parcel at intake" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="{Binding Intake.Condition, StringFormat='Condition: {0}'}" Style="{StaticResource ValueLabel}" />
+                            <Label Text="{Binding Intake.ReceivedAt, StringFormat='Received {0:dd MMM yyyy, HH:mm}'}" />
+                            <Label Text="{Binding Intake.ReceivedBy, StringFormat='By {0}'}" Style="{StaticResource CaptionLabel}" />
+                            <Label Text="{Binding Intake.Notes, StringFormat='Notes: {0}'}"
+                                   Style="{StaticResource CaptionLabel}"
+                                   IsVisible="{Binding Intake.HasNotes}" />
+                            <Label Text="{Binding Intake.Position, Converter={StaticResource Coordinates}}"
+                                   Style="{StaticResource CaptionLabel}"
+                                   IsVisible="{Binding Intake.HasLocation}" />
+                            <Label Text="{Binding Intake.AccuracyMetres, StringFormat='Accuracy ± {0:0} m'}"
+                                   Style="{StaticResource CaptionLabel}"
+                                   IsVisible="{Binding Intake.AccuracyMetres, Converter={StaticResource IsNotNull}}" />
+                            <Label Text="Label checked with the scanner"
+                                   Style="{StaticResource CaptionLabel}"
+                                   IsVisible="{Binding Intake.LabelChecked}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Button rows -->
+            <FlexLayout Wrap="Wrap" Direction="Row">
+                <Button Text="Receive at counter"
+                        Command="{Binding ReceiveCommand}"
+                        Margin="0,0,10,10"
+                        SemanticProperties.Hint="Photo, condition and location of the parcel" />
+                <Button Text="Print label"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding LabelCommand}"
+                        Margin="0,0,10,10"
+                        SemanticProperties.Hint="Shows the QR code and barcode label" />
+                <Button Text="Edit"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding EditCommand}"
+                        Margin="0,0,10,10"
+                        SemanticProperties.Hint="Edit the details or change the status" />
+                <Button Text="Delete"
+                        Style="{StaticResource DangerButton}"
+                        Command="{Binding DeleteCommand}"
+                        Margin="0,0,10,10"
+                        SemanticProperties.Hint="Asks for confirmation first" />
+            </FlexLayout>
             <Label Text="The API decides what is allowed (roles, status changes); a refused change shows its reason above."
                    Style="{StaticResource CaptionLabel}" />
         </VerticalStackLayout>
