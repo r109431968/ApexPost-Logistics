@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using ApexPost.Branch.AppNavigation;
 using ApexPost.Branch.Models;
 using ApexPost.Branch.Services;
+using CommunityToolkit.Maui.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -17,14 +18,21 @@ public sealed partial class ShipmentDetailsViewModel : ViewModelBase, IQueryAttr
     private readonly IShipmentDataService _data;
     private readonly INavigationService _navigation;
     private readonly IntakeStore _intakeStore;
+    private readonly IFileSaver _fileSaver;
     private bool _scansLoaded;
 
-    public ShipmentDetailsViewModel(IShipmentDataService data, AppSession session, INavigationService navigation, IntakeStore intakeStore)
+    public ShipmentDetailsViewModel(
+        IShipmentDataService data,
+        AppSession session,
+        INavigationService navigation,
+        IntakeStore intakeStore,
+        IFileSaver fileSaver)
         : base(session)
     {
         _data = data;
         _navigation = navigation;
         _intakeStore = intakeStore;
+        _fileSaver = fileSaver;
         TrackingNumber = "";
     }
 
@@ -38,8 +46,15 @@ public sealed partial class ShipmentDetailsViewModel : ViewModelBase, IQueryAttr
     public partial Shipment? Shipment { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasIntake))]
+    [NotifyPropertyChangedFor(nameof(HasIntake), nameof(HasIntakePhoto))]
+    [NotifyCanExecuteChangedFor(nameof(SavePhotoCopyCommand))]
     public partial IntakeRecord? Intake { get; private set; }
+
+    public bool HasIntakePhoto => Intake?.HasPhoto == true && File.Exists(Intake.PhotoPath);
+
+    /// <summary>Where the last photo copy was saved.</summary>
+    [ObservableProperty]
+    public partial string? PhotoCopyMessage { get; private set; }
 
     public bool HasShipment => Shipment is not null;
 
@@ -79,6 +94,7 @@ public sealed partial class ShipmentDetailsViewModel : ViewModelBase, IQueryAttr
             return;
 
         Intake = await _intakeStore.GetForShipmentAsync(TrackingNumber);
+        PhotoCopyMessage = null;
         await RunAsync(async () =>
         {
             var shipment = _data.GetShipmentAsync(TrackingNumber);
@@ -104,6 +120,36 @@ public sealed partial class ShipmentDetailsViewModel : ViewModelBase, IQueryAttr
     /// <summary>UC4: the printable label with QR code and Code 128 barcode.</summary>
     [RelayCommand(CanExecute = nameof(HasShipment))]
     private Task LabelAsync() => _navigation.GoToAsync(Routes.LabelFor(TrackingNumber));
+
+    /// <summary>
+    /// Saves a copy of the intake photo where the user chooses (Toolkit FileSaver), because the photo itself is in the app's
+    /// private folder. Used, for example, to take the photographed handwritten summary out of the app.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(HasIntakePhoto), AllowConcurrentExecutions = false)]
+    private async Task SavePhotoCopyAsync(CancellationToken cancellationToken)
+    {
+        if (Intake?.PhotoPath is not { } path || !File.Exists(path))
+            return;
+        PhotoCopyMessage = null;
+        try
+        {
+            await using var stream = File.OpenRead(path);
+            var result = await _fileSaver.SaveAsync(Path.GetFileName(path), stream, cancellationToken);
+            if (result.IsSuccessful)
+                PhotoCopyMessage = $"Saved: {result.FilePath}";
+            else if (result.Exception is not null and not OperationCanceledException)
+                ShowError($"The photo was not saved: {result.Exception.Message}");
+        }
+        catch (OperationCanceledException)
+        {
+            // The user closed the save dialog.
+        }
+        catch (IOException exception)
+        {
+            ErrorLog.Write("Photo copy", exception);
+            ShowError("The photo could not be read.");
+        }
+    }
 
     [RelayCommand(CanExecute = nameof(CanChange), AllowConcurrentExecutions = false)]
     private async Task DeleteAsync()

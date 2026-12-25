@@ -100,6 +100,16 @@
                                    IsVisible="{Binding Intake.LabelChecked}" />
                         </VerticalStackLayout>
                     </Grid>
+                    <Button Text="Save a copy of the photo"
+                            Style="{StaticResource ToolButton}"
+                            Command="{Binding SavePhotoCopyCommand}"
+                            IsVisible="{Binding HasIntakePhoto}"
+                            HorizontalOptions="Start"
+                            SemanticProperties.Hint="Saves the photo where you choose, outside the app" />
+                    <Label Text="{Binding PhotoCopyMessage}"
+                           Style="{StaticResource CaptionLabel}"
+                           LineBreakMode="CharacterWrap"
+                           IsVisible="{Binding PhotoCopyMessage, Converter={StaticResource HasText}}" />
                 </VerticalStackLayout>
             </Border>
 
