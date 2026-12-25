@@ -6,9 +6,32 @@
   * BasedOn builds a style on another one: SecondaryButton, DangerButton and FabButton start from PrimaryButton.
   * Every theme colour is a {DynamicResource}, so switching between LightTheme and DarkTheme repaints the app at runtime.
   * {OnPlatform} gives Android and Windows visibly different corner radii, padding and font sizes (Part 4, platform styling).
+  Week 9 (Part E):
+  * Fixed values (spacing, sizes, corner radii) are named resources at the top and used with {StaticResource}: they never
+    change at runtime, so a one-time lookup is right. Theme colours stay {DynamicResource}, because they change.
+  * {AppThemeBinding} picks a value from the app's current theme (Light/Dark, which follows the user's choice in Settings,
+    or the device in System mode): see GroupHeaderBorder and the shadow of the floating bottom bar.
+  * New this week: implicit RadioButton, ProgressBar, Editor, DatePicker and Slider styles, the scanner and label styles,
+    and ToolButton, whose size comes from {OnPlatform} (bigger touch targets on Android, compact on Windows).
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ===================================================================== Fixed sizes ({StaticResource}) -->
+
+    <x:Double x:Key="SpacingSmall">6</x:Double>
+    <x:Double x:Key="SpacingMedium">12</x:Double>
+    <x:Double x:Key="SpacingLarge">18</x:Double>
+    <Thickness x:Key="PagePadding">16,12,16,0</Thickness>
+    <Thickness x:Key="CardPadding">16,14</Thickness>
+    <x:Double x:Key="CornerRadiusCard">14</x:Double>
+    <x:Double x:Key="CornerRadiusInput">10</x:Double>
+    <x:Double x:Key="TouchTargetMin">44</x:Double>
+    <x:Double x:Key="PhotoPreviewHeight">220</x:Double>
+    <x:Double x:Key="ScanFrameSize">250</x:Double>
+    <x:Double x:Key="QrCodeSize">200</x:Double>
+    <x:Double x:Key="BarcodeHeight">90</x:Double>
+    <x:Double x:Key="BarcodeWidth">300</x:Double>
 
     <!-- ===================================================================== Pages -->
 
@@ -162,6 +185,37 @@
         <Setter Property="TextColor" Value="{StaticResource BrandWhite}" />
     </Style>
 
+    <!-- The global Scan action in the middle of the floating bottom bar. -->
+    <Style x:Key="ScanNavButton" TargetType="Button" BasedOn="{StaticResource NavBarButton}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource AccentColor}" />
+        <Setter Property="TextColor" Value="{StaticResource BrandNavy}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="Padding" Value="18,8" />
+    </Style>
+
+    <!-- Week 9 OnPlatform style: the scanner, intake and import tool buttons. Android gets larger touch targets for use at a
+         counter with one hand; Windows gets compact mouse-sized buttons. -->
+    <Style x:Key="ToolButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="FontSize" Value="{OnPlatform Android=15, WinUI=13}" />
+        <Setter Property="MinimumHeightRequest" Value="{OnPlatform Android=48, WinUI=34}" />
+        <Setter Property="CornerRadius" Value="{OnPlatform Android=24, WinUI=4}" />
+        <Setter Property="Padding">
+            <Setter.Value>
+                <OnPlatform x:TypeArguments="Thickness">
+                    <On Platform="Android" Value="16,10" />
+                    <On Platform="WinUI" Value="12,4" />
+                </OnPlatform>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Light buttons on the dark camera preview (torch, manual entry, done). -->
+    <Style x:Key="OverlayButton" TargetType="Button" BasedOn="{StaticResource ToolButton}">
+        <Setter Property="BackgroundColor" Value="#99000000" />
+        <Setter Property="TextColor" Value="{StaticResource BrandWhite}" />
+        <Setter Property="BorderColor" Value="{StaticResource BrandWhite}" />
+    </Style>
+
     <!-- The two halves of the Overview / Scan history switch. -->
     <Style x:Key="SegmentButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
         <Setter Property="BackgroundColor" Value="Transparent" />
@@ -210,6 +264,42 @@
         <Setter Property="MinimumHeightRequest" Value="44" />
     </Style>
 
+    <Style TargetType="Editor">
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimaryColor}" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource TextSecondaryColor}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="{OnPlatform Android=16, WinUI=14}" />
+        <Setter Property="AutoSize" Value="TextChanges" />
+        <Setter Property="MinimumHeightRequest" Value="88" />
+    </Style>
+
+    <Style TargetType="DatePicker">
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimaryColor}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="{OnPlatform Android=16, WinUI=14}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource TouchTargetMin}" />
+    </Style>
+
+    <Style TargetType="RadioButton">
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimaryColor}" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="{OnPlatform Android=15, WinUI=14}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource TouchTargetMin}" />
+    </Style>
+
+    <Style TargetType="ProgressBar">
+        <Setter Property="ProgressColor" Value="{DynamicResource PrimaryColor}" />
+        <Setter Property="MinimumHeightRequest" Value="8" />
+    </Style>
+
+    <Style TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="{DynamicResource PrimaryColor}" />
+        <Setter Property="MaximumTrackColor" Value="{DynamicResource BorderColor}" />
+        <Setter Property="ThumbColor" Value="{DynamicResource PrimaryColor}" />
+    </Style>
+
     <Style TargetType="Switch">
         <Setter Property="OnColor" Value="{DynamicResource PrimaryColor}" />
     </Style>
@@ -243,6 +333,63 @@
         <Setter Property="StrokeThickness" Value="1" />
         <Setter Property="StrokeShape" Value="RoundRectangle 10" />
         <Setter Property="Padding" Value="12,0" />
+    </Style>
+
+    <!-- Group headers of the grouped lists (CSV preview, dispatch bag). AppThemeBinding: a soft tint of the page colour that
+         is chosen by the current app theme, without a key in the theme dictionaries. -->
+    <Style x:Key="GroupHeaderBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#E7EDF5, Dark=#1C2735}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="Margin" Value="0,10,0,4" />
+    </Style>
+
+    <!-- One row of a list inside a card-like frame. -->
+    <Style x:Key="RowBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+
+    <!-- The scanner: the frame drawn over the camera preview, and the status strip under it. -->
+    <Style x:Key="ScanFrameBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="Stroke" Value="{StaticResource BrandWhite}" />
+        <Setter Property="StrokeThickness" Value="3" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+        <Setter Property="WidthRequest" Value="{StaticResource ScanFrameSize}" />
+        <Setter Property="HeightRequest" Value="{StaticResource ScanFrameSize}" />
+    </Style>
+
+    <Style x:Key="ScanStatusBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="#CC0B1520" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="Padding" Value="14,10" />
+    </Style>
+
+    <!-- A shipping label is paper: white with black print in both themes, so it can be scanned from the screen. -->
+    <Style x:Key="LabelCardBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource BrandWhite}" />
+        <Setter Property="Stroke" Value="#111111" />
+        <Setter Property="StrokeThickness" Value="2" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 6" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <Style x:Key="LabelPrintText" TargetType="Label">
+        <Setter Property="TextColor" Value="#111111" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <!-- A notice about a device feature (permission refused, not available on Windows). -->
+    <Style x:Key="NoticeBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceColor}" />
+        <Setter Property="Stroke" Value="{DynamicResource AccentColor}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="Padding" Value="12,10" />
     </Style>
 
     <Style x:Key="ErrorBannerBorder" TargetType="Border">
