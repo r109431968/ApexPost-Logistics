@@ -83,7 +83,7 @@ public sealed partial class BranchFinderViewModel : ViewModelBase
             CanOpenSettings = result.Problem is LocationProblem.PermissionDenied or LocationProblem.PermissionDeniedPermanently;
             if (result.Fix is not { } fix)
             {
-                StatusText = LocationService.MessageFor(result.Problem) + " Branches are listed by name.";
+                StatusText = LocationService.MessageFor(result.Problem, "Branches are listed by name instead.");
                 return;
             }
 

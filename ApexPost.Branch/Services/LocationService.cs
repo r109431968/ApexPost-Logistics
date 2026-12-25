@@ -93,18 +93,19 @@ public sealed class LocationService
         }
     }
 
-    public static string MessageFor(LocationProblem problem) => problem switch
+    /// <summary>The message for a missing fix; <paramref name="alternative"/> says what the page does without it.</summary>
+    public static string MessageFor(LocationProblem problem, string alternative = "The record can be saved without it.") => problem switch
     {
         LocationProblem.PermissionDenied =>
-            PermissionService.MessageFor(PermissionOutcome.Denied, "your location", "The record can be saved without it."),
+            PermissionService.MessageFor(PermissionOutcome.Denied, "your location", alternative),
         LocationProblem.PermissionDeniedPermanently =>
-            PermissionService.MessageFor(PermissionOutcome.DeniedPermanently, "location access", "The record can be saved without it."),
+            PermissionService.MessageFor(PermissionOutcome.DeniedPermanently, "location access", alternative),
         LocationProblem.NotSupported =>
-            "Location is not available on this device. The record can be saved without it.",
+            $"Location is not available on this device. {alternative}",
         LocationProblem.LocationOff =>
-            "Location is turned off on this device. Turn it on in the quick settings and try again.",
+            $"Location is turned off on this device. Turn it on in the quick settings and try again. {alternative}",
         LocationProblem.Timeout =>
-            "No GPS fix arrived in time. Move closer to a window or outdoors and try again.",
+            $"No GPS fix arrived in time. Move closer to a window or outdoors and try again. {alternative}",
         _ => ""
     };
 
