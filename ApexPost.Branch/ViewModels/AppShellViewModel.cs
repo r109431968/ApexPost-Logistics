@@ -1,24 +1,22 @@
-using ApexPost.Branch.Mvvm;
 using ApexPost.Branch.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace ApexPost.Branch.ViewModels;
 
-/// <summary>The flyout header (who is signed in) and the Sign out item of the flyout footer.</summary>
-public sealed class AppShellViewModel : ObservableObject
+/// <summary>Flyout header (signed-in user) and footer (Sign out).</summary>
+public sealed partial class AppShellViewModel : ObservableObject
 {
+    private readonly AppSession _session;
+
     public AppShellViewModel(AppSession session)
     {
-        var user = session.Current;
-        UserName = user?.UserName ?? "";
-        Role = user?.Role ?? "";
-        SignOutCommand = new RelayCommand(() => session.End(SessionEndReason.SignedOut));
+        _session = session;
+        SignedInAs = session.Current is { } user ? $"{user.UserName} · {user.Role}" : "";
     }
 
-    public string UserName { get; }
+    public string SignedInAs { get; }
 
-    public string Role { get; }
-
-    public string SignedInAs => $"{UserName} · {Role}";
-
-    public RelayCommand SignOutCommand { get; }
+    [RelayCommand]
+    private void SignOut() => _session.End(SessionEndReason.SignedOut);
 }

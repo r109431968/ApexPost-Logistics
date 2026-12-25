@@ -1,69 +1,58 @@
 using ApexPost.Branch.Models;
-using ApexPost.Branch.Mvvm;
 using ApexPost.Branch.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace ApexPost.Branch.ViewModels;
 
-/// <summary>
-/// Sign-in. The Sign in command can only run when both fields are filled (CanExecute), and never twice at once. On success the
-/// session starts and the app replaces the window root with AppShell. 401 shows "Wrong user name or password", 429 "Too many
-/// attempts", a network error "Can't reach the server" with a Try again button.
-/// </summary>
-public sealed class SignInViewModel : ViewModelBase
+/// <summary>Sign-in page. The button is enabled only when both fields have text (CanExecute).</summary>
+public sealed partial class SignInViewModel : ViewModelBase
 {
+    private const string SessionExpiredMessage = "Session expired. Please sign in again.";
+
     private readonly IShipmentDataService _data;
     private readonly ThemeService _theme;
-    private string _userName = "";
-    private string _password = "";
-    private string? _notice;
+    private readonly AppSettings _settings;
 
-    public SignInViewModel(IShipmentDataService data, AppSession session, ThemeService theme, string? notice)
+    public SignInViewModel(IShipmentDataService data, AppSession session, ThemeService theme, AppSettings settings)
         : base(session)
     {
         _data = data;
         _theme = theme;
-        _notice = notice;
-        SignInCommand = new AsyncRelayCommand(SignInAsync, CanSignIn);
-        ToggleThemeCommand = new RelayCommand(ToggleTheme);
+        _settings = settings;
+        UserName = "";
+        Password = "";
+        ApiAddressOverride = settings.ApiAddressOverride;
+        Notice = session.LastEndReason == SessionEndReason.Expired ? SessionExpiredMessage : null;
     }
 
-    public AsyncRelayCommand SignInCommand { get; }
+    /// <summary>
+    /// The API address for a real phone (Week 9). It must be reachable before sign-in, so it is here as well as in Settings;
+    /// it is saved at once and used from the next sign-in.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ServerAddress))]
+    public partial string ApiAddressOverride { get; set; }
 
-    public RelayCommand ToggleThemeCommand { get; }
+    partial void OnApiAddressOverrideChanged(string value) => _settings.ApiAddressOverride = value;
 
-    /// <summary>The error banner's "Try again" (after "Can't reach the server") signs in again.</summary>
-    public AsyncRelayCommand RetryCommand => SignInCommand;
+    public string ServerAddress => ApiEndpoint.Resolve(ApiAddressOverride).ToString();
 
-    public string UserName
-    {
-        get => _userName;
-        set
-        {
-            if (SetProperty(ref _userName, value))
-                SignInCommand.RaiseCanExecuteChanged();
-        }
-    }
+    [ObservableProperty]
+    public partial bool ShowServer { get; set; }
 
-    public string Password
-    {
-        get => _password;
-        set
-        {
-            if (SetProperty(ref _password, value))
-                SignInCommand.RaiseCanExecuteChanged();
-        }
-    }
+    // Two-way bound to the Entries. Every change re-checks whether Sign in may run.
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SignInCommand))]
+    public partial string UserName { get; set; }
 
-    /// <summary>A message from before this page, for example "Session expired. Please sign in again."</summary>
-    public string? Notice
-    {
-        get => _notice;
-        private set
-        {
-            if (SetProperty(ref _notice, value))
-                OnPropertyChanged(nameof(HasNotice));
-        }
-    }
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SignInCommand))]
+    public partial string Password { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNotice))]
+    public partial string? Notice { get; private set; }
 
     public bool HasNotice => !string.IsNullOrWhiteSpace(Notice);
 
@@ -71,15 +60,16 @@ public sealed class SignInViewModel : ViewModelBase
 
     public string DataSource => _data.SourceDescription;
 
-    protected override void OnBusyChanged() => SignInCommand.RaiseCanExecuteChanged();
+    public override IAsyncRelayCommand RetryCommand => SignInCommand;
 
-    private bool CanSignIn() => !IsBusy && !string.IsNullOrWhiteSpace(UserName) && !string.IsNullOrEmpty(Password);
+    private bool CanSignIn() => !string.IsNullOrWhiteSpace(UserName) && !string.IsNullOrEmpty(Password);
 
+    // AllowConcurrentExecutions = false: while the request runs the command is disabled, so a double tap signs in once.
+    [RelayCommand(CanExecute = nameof(CanSignIn), AllowConcurrentExecutions = false)]
     private async Task SignInAsync()
     {
         Notice = null;
         UserSession? user = null;
-
         await RunAsync(
             async () => user = await _data.SignInAsync(UserName.Trim(), Password),
             error =>
@@ -95,9 +85,14 @@ public sealed class SignInViewModel : ViewModelBase
             return;
 
         Password = "";
+        OnPropertyChanged(nameof(DataSource));
         Session.Start(user);
     }
 
+    [RelayCommand]
+    private void ToggleServer() => ShowServer = !ShowServer;
+
+    [RelayCommand]
     private void ToggleTheme()
     {
         _theme.Toggle();

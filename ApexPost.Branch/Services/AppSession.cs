@@ -17,6 +17,9 @@ public sealed class AppSession
 {
     public UserSession? Current { get; private set; }
 
+    /// <summary>Why the last session ended; the sign-in page shows "Session expired" when it was a 401.</summary>
+    public SessionEndReason? LastEndReason { get; private set; }
+
     public bool IsSignedIn => Current is not null;
 
     public event EventHandler? Started;
@@ -27,6 +30,7 @@ public sealed class AppSession
     {
         ArgumentNullException.ThrowIfNull(session);
         Current = session;
+        LastEndReason = null;
         Started?.Invoke(this, EventArgs.Empty);
     }
 
@@ -37,6 +41,7 @@ public sealed class AppSession
             return;
 
         Current = null;
+        LastEndReason = reason;
         Ended?.Invoke(this, reason);
     }
 }
