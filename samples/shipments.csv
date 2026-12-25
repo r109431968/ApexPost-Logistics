@@ -1,0 +1,15 @@
+TrackingNumber,RecipientName,RecipientPhone,RecipientAddress,RecipientCity,WeightKg
+APX-90260001,Meera Kulkarni,+44 20 7946 0101,"Flat 2, 14 Harbour Road",Brightport,1.20
+APX-90260002,Rohan Deshpande,+44 20 7946 0102,8 Mill Lane,Northvale,3.50
+APX-90260003,Sara Lindqvist,+44 20 7946 0103,22 Quay Street,Southmere,0.75
+APX-90260004,Tomasz Nowak,+44 20 7946 0104,"Unit 5, Canal Works",Brightport,12.00
+APX-10000001,Asha Verma,+44 20 7946 0105,1 Example Street,Brightport,2.00
+APX-12AB,Invalid Tracking,+44 20 7946 0106,3 Test Road,Northvale,1.00
+APX-90260005,Overweight Parcel,+44 20 7946 0107,9 Station Road,Southmere,85
+APX-90260006,Bad Phone,call me,11 Church Walk,Brightport,2.40
+APX-90260007,No City,+44 20 7946 0109,4 Park Avenue,,1.10
+APX-90260002,Duplicate In File,+44 20 7946 0110,8 Mill Lane,Northvale,3.50
+APX-90260008,Leila Haddad,+44 20 7946 0111,17 Orchard Close,Northvale,4.80
+APX-90260009,Kwame Mensah,020 7946 0112,30 Bridge Street,Southmere,0.30
+APX-90260010,Weight As Words,+44 20 7946 0113,6 High Street,Brightport,two kg
+APX-90260011,Ana Ribeiro,+44 20 7946 0114,"2 Sea View, Top Floor",Brightport,69.90
