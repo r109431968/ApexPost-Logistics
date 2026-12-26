@@ -180,6 +180,7 @@ Toolkit features used across the app:
 | Behavior | Kind | Where | What it does |
 |---|---|---|---|
 | `EventToCommandBehavior` | Toolkit | every page's `Appearing`; `SelectionChanged` of the shipment list and the branch list; scanner `Disappearing` | runs the ViewModel's command instead of a code-behind event |
+| ↳ note | | | Toolkit behaviors do not take the BindingContext of their control (they can be shared through styles), so each one gets `BindingContext="{Binding BindingContext, Source={x:Reference ThisPage}, x:DataType=ContentPage}"`. Without it the command is never found and nothing runs (found when testing on Windows). |
 | `TrackingNumberBehavior` | own (`Behavior<Entry>`) | edit form, scanner manual entry | upper-cases as you type, refuses a key that cannot lead to `APX-12345678`, max 12 characters, red text while incomplete, `IsValid` |
 | `NumericRangeBehavior` | own (`Behavior<Entry>`) | edit form weight | red text while the value is not a number between `Minimum` and `Maximum` (0.1–70 kg, the API's range, from `ShipmentRules`); accepts "2.5" and the device's own separator |
 

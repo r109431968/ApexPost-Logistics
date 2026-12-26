@@ -13,11 +13,13 @@
              xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
              xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
              x:Class="ApexPost.Branch.Views.LabelPage"
+             x:Name="ThisPage"
              x:DataType="vm:LabelViewModel"
              Title="Label">
 
     <ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding AppearingCommand}" />
+        <toolkit:EventToCommandBehavior BindingContext="{Binding BindingContext, Source={x:Reference ThisPage}, x:DataType=ContentPage}"
+                                        EventName="Appearing" Command="{Binding AppearingCommand}" />
     </ContentPage.Behaviors>
 
     <ScrollView>

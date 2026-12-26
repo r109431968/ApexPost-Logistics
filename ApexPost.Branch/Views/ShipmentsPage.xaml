@@ -18,11 +18,13 @@
              xmlns:nav="clr-namespace:ApexPost.Branch.AppNavigation"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="ApexPost.Branch.Views.ShipmentsPage"
+             x:Name="ThisPage"
              x:DataType="vm:ShipmentsViewModel"
              Title="Shipments">
 
     <ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding LoadCommand}" />
+        <toolkit:EventToCommandBehavior BindingContext="{Binding BindingContext, Source={x:Reference ThisPage}, x:DataType=ContentPage}"
+                                        EventName="Appearing" Command="{Binding LoadCommand}" />
     </ContentPage.Behaviors>
 
     <Grid RowDefinitions="*,Auto">
@@ -113,7 +115,8 @@
                                     SelectionMode="Single"
                                     SelectedItem="{Binding SelectedShipment, Mode=TwoWay}">
                         <CollectionView.Behaviors>
-                            <toolkit:EventToCommandBehavior EventName="SelectionChanged" Command="{Binding OpenSelectedCommand}" />
+                            <toolkit:EventToCommandBehavior BindingContext="{Binding BindingContext, Source={x:Reference ThisPage}, x:DataType=ContentPage}"
+                                        EventName="SelectionChanged" Command="{Binding OpenSelectedCommand}" />
                         </CollectionView.Behaviors>
                         <CollectionView.ItemsLayout>
                             <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
