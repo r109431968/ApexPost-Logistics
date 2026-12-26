@@ -15,3 +15,10 @@
 | 14 | APX-90260010 | Invalid on the device | weight is not a number |
 
 Import it a second time to see a 409 on every row that was created the first time.
+
+## Test labels for the emulator camera (`labels/`)
+
+`labels/apx-1000000N-qr.png` are QR codes of the development shipments APX-10000001 to APX-10000005 (they exist in the API's
+development data). The Android emulator's camera shows a virtual room; its TV screen shows the **Wall** image. To scan a label
+in the emulator: Extended controls (⋯) → **Camera** → **Virtual scene images** → **Wall** → choose one of these files, then
+point the scanner at the TV. On a real phone, scan the label shown by the app's Label page instead.
