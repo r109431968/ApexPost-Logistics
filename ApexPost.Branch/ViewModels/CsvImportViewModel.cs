@@ -217,8 +217,11 @@ public sealed partial class CsvImportViewModel : ViewModelBase
         Groups.Clear();
         var valid = rows.Where(row => row.State == CsvRowState.Valid).ToList();
         var invalid = rows.Where(row => row.State == CsvRowState.Invalid).ToList();
-        Groups.Add(new CsvRowGroup("Ready to import", valid));
-        Groups.Add(new CsvRowGroup("Will be skipped", invalid));
+        // Empty groups are left out, so a file with no data rows shows the EmptyView.
+        if (valid.Count > 0)
+            Groups.Add(new CsvRowGroup("Ready to import", valid));
+        if (invalid.Count > 0)
+            Groups.Add(new CsvRowGroup("Will be skipped", invalid));
         ValidCount = valid.Count;
         InvalidCount = invalid.Count;
         Processed = CreatedCount = FailedCount = 0;

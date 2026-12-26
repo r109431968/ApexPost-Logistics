@@ -99,13 +99,16 @@ public sealed partial class DispatchBagViewModel : ViewModelBase, IQueryAttribut
     {
         _bag.ApplySettings();
         var bag = _bag.Current;
+        // Only groups with rows are added: a grouped CollectionView shows its EmptyView only when it has no groups at all.
         Groups.Clear();
-        Groups.Add(new BagGroup("In the bag", bag.Items
-            .OrderByDescending(item => item.ScannedAt)
-            .Select(item => new BagEntry(item.TrackingNumber, $"{item.RecipientCity} · {item.WeightKg:0.00} kg", false, item.ScannedAt))));
-        Groups.Add(new BagGroup("Rejected", bag.Rejected
-            .OrderByDescending(scan => scan.ScannedAt)
-            .Select(scan => new BagEntry(scan.Value, scan.ReasonText, true, scan.ScannedAt))));
+        if (bag.Items.Count > 0)
+            Groups.Add(new BagGroup("In the bag", bag.Items
+                .OrderByDescending(item => item.ScannedAt)
+                .Select(item => new BagEntry(item.TrackingNumber, $"{item.RecipientCity} · {item.WeightKg:0.00} kg", false, item.ScannedAt))));
+        if (bag.Rejected.Count > 0)
+            Groups.Add(new BagGroup("Rejected", bag.Rejected
+                .OrderByDescending(scan => scan.ScannedAt)
+                .Select(scan => new BagEntry(scan.Value, scan.ReasonText, true, scan.ScannedAt))));
 
         OnPropertyChanged(nameof(BagId));
         OnPropertyChanged(nameof(CountText));
