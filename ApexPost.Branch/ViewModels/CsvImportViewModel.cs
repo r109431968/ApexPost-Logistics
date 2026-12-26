@@ -23,8 +23,8 @@ public sealed partial class CsvImportViewModel : ViewModelBase
     // FilePicker filters: Android filters by MIME type (some apps label CSV files text/plain), Windows by extension.
     private static readonly FilePickerFileType CsvFileType = new(new Dictionary<DevicePlatform, IEnumerable<string>>
     {
-        [DevicePlatform.Android] = ["text/csv", "text/comma-separated-values", "application/csv", "text/plain"],
-        [DevicePlatform.WinUI] = [".csv"]
+        [DevicePlatform.Android] = new[] { "text/csv", "text/comma-separated-values", "application/csv", "text/plain" },
+        [DevicePlatform.WinUI] = new[] { ".csv" }
     });
 
     private readonly IFilePicker _filePicker;

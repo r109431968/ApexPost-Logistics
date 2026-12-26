@@ -63,14 +63,15 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
     // ------------------------------------------------------------------ photos (D2)
 
-    public IReadOnlyList<PhotoSizeOption> PhotoSizes { get; } =
-    [
+    // A concrete array (not a collection expression for an interface type): CsWinRT1032 on Windows.
+    public IReadOnlyList<PhotoSizeOption> PhotoSizes { get; } = new PhotoSizeOption[]
+    {
         new(0, "Full camera size"),
         new(2048, "Up to 2048 px"),
         new(1600, "Up to 1600 px"),
         new(1024, "Up to 1024 px"),
         new(800, "Up to 800 px")
-    ];
+    };
 
     [ObservableProperty]
     public partial PhotoSizeOption PhotoSize { get; set; }
