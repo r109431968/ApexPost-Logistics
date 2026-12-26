@@ -55,6 +55,21 @@ public static class HandlerCustomizations
 #endif
         });
 
+        // 3a) Week 9, RadioButton (Settings → Theme) → Android AppCompatRadioButton. Android draws an unselected circle in the
+        //     app theme's light control colour, which disappears on the light page. A grey that shows on both themes for
+        //     "not selected", the brand orange for "selected".
+        RadioButtonHandler.Mapper.AppendToMapping("ApexPostRadioCircle", (handler, _) =>
+        {
+#if ANDROID
+            if (handler.PlatformView is AndroidX.AppCompat.Widget.AppCompatRadioButton radio)
+            {
+                radio.ButtonTintList = new ColorStateList(
+                    [[Android.Resource.Attribute.StateChecked], []],
+                    [Android.Graphics.Color.Rgb(242, 140, 40).ToArgb(), Android.Graphics.Color.Rgb(138, 155, 176).ToArgb()]);
+            }
+#endif
+        });
+
         // 3) Week 9, ProgressBar → Android ProgressBar (horizontal) / WinUI ProgressBar. Both native bars are thin lines by
         //    default (4 dp / 4 px) and hard to read at a counter. Make the bar taller with rounded ends and give it a visible
         //    track, so "7 of 12 imported" and the bag fill can be read at a glance. A grey with transparency works on both themes.
