@@ -27,4 +27,16 @@ public partial class AppShell : Shell
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    // Week 9, Android: after a relative route that replaces a page ("../shipment-details?…" from the scanner), the toolbar
+    // of the new page showed no back arrow (the Android back button still worked). Giving the page a fresh BackButtonBehavior
+    // once the navigation has finished makes Shell draw the toolbar's back button again. No page sets its own behavior.
+    protected override void OnNavigated(ShellNavigatedEventArgs args)
+    {
+        base.OnNavigated(args);
+        if (DeviceInfo.Current.Platform != DevicePlatform.Android)
+            return;
+        if (CurrentPage is { } page && page.Navigation.NavigationStack.Count > 1)
+            Dispatcher.Dispatch(() => SetBackButtonBehavior(page, new BackButtonBehavior()));
+    }
 }
