@@ -45,6 +45,10 @@ public sealed class DispatchBagService
 
     public async Task<BagScanOutcome> AddAsync(string scannedValue, CancellationToken cancellationToken = default)
     {
+        // The bag's time starts with its first scan, not when the app opened (the summary shows how long the bag took).
+        if (Current.Items.Count == 0 && Current.Rejected.Count == 0)
+            Current = DispatchBag.Start(_settings.BagLimit);
+
         var value = TrackingNumbers.Normalise(scannedValue);
         if (!TrackingNumbers.IsValid(value))
             return Reject(value, RejectReason.NotATrackingNumber, BagScanResult.NotATrackingNumber, $"{value}: not an ApexPost tracking number");
