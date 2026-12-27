@@ -475,7 +475,7 @@ measurements) the app can be built with the Week 7 sample data inside it (APX-10
 development data, so labels printed from the Windows app scan as existing shipments):
 
 ```powershell
-dotnet build ApexPost.Branch -f net10.0-android -p:BranchSampleData=true -p:EmbedAssembliesIntoApk=true -p:RuntimeIdentifiers=android-arm64
+dotnet build ApexPost.Branch -f net10.0-android -p:BranchSampleData=true -p:EmbedAssembliesIntoApk=true
 ```
 
 The APK is `ApexPost.Branch\bin\Debug\net10.0-android\com.apexpost.branch-Signed.apk`; copy it to the phone and install it.
