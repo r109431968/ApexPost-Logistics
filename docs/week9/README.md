@@ -82,6 +82,8 @@ The app shows the numbers; DECISIONS.md is my own work.
 | D2 | `d2-photo-1600.jpg` | **phone**: the same page at longest side up to 1600 px, quality 60, with its file size |
 | D3 | `d3-indoor-medium-1.jpg` … `-3.jpg` | **phone**, indoors: three location fixes at Medium accuracy (accuracy, fix time, clock time) |
 | D3 | `d3-indoor-high-1.jpg` … `-3.jpg` | **phone**, indoors: three location fixes at High accuracy |
+| D3 | `d3-outdoor-medium-1.jpg` … `-3.jpg` | **phone**, outdoors: three location fixes at Medium accuracy |
+| D3 | `d3-outdoor-high-1.jpg` … `-3.jpg` | **phone**, outdoors: three location fixes at High accuracy |
 
 * D1: scanner "Decoded in … s" and "Last scan: … (format, camera)" (bag mode keeps the scanner open between scans).
 * D2: intake photo line (size, pixel limit, quality) for different Settings → Intake photos values.
