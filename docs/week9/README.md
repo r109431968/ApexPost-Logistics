@@ -65,9 +65,11 @@ phone running the sample-data build (README, "Phone build with sample data"), wi
 |---|---|
 | `personal-own-label-scanned.jpg` | **phone**: the laptop's UC4 label scanned through UC1, details page, phone status bar |
 | `personal-handwritten-parcel.jpg` | **phone**: intake of my handwritten note (name, date, "ApexPost Week 9"), photo and GPS location |
-| `personal-trainer-code.png` | **phone**: the trainer's personal code as a QR code, scanned with the camera ("Last scan: … (QrCode, camera)") |
 | `decisions-handwritten.jpg` | my signed, dated D1–D8 summary photographed with the app's intake camera |
 | `week9-recording.mp4` | **phone**, 72 s: scan → details → intake (photo, GPS) → details → dispatch bag with 3 scans → summary |
+
+The trainer's personal-code screenshot is not included: the trainer cancelled that item, so no code was issued.
+The UC4 label page still has **QR code for any text** for scanner tests with values that are not tracking numbers.
 
 ## Measurements for DECISIONS.md
 
