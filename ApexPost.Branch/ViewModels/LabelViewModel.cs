@@ -33,14 +33,32 @@ public sealed partial class LabelViewModel : ViewModelBase, IQueryAttributable
 
     public bool HasTestText => !string.IsNullOrWhiteSpace(TestText);
 
-    public string TestCodeValue => HasTestText ? TestText.Trim() : "-";
+    // Empty = nothing drawn (the generator skips an empty value).
+    public string TestCodeValue => HasTestText ? TestText.Trim() : "";
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CodeValue))]
+    [NotifyPropertyChangedFor(nameof(QrValue), nameof(BarcodeValue))]
     public partial string TrackingNumber { get; private set; }
 
-    /// <summary>The value the QR code and barcode draw. Never empty: the barcode writer refuses empty content.</summary>
-    public string CodeValue => TrackingNumber.Length > 0 ? TrackingNumber : "-";
+    /// <summary>The QR code's value. Empty until the tracking number is known (the generator skips an empty value).</summary>
+    public string QrValue => TrackingNumber;
+
+    private bool _barcodeHasSize;
+
+    /// <summary>
+    /// The Code 128 barcode's value. It stays empty until the barcode view has its size: ZXing draws a 1D barcode with the
+    /// view's size, and on Windows a barcode drawn at size 0 overflows its bitmap and the whole page stayed blank.
+    /// </summary>
+    public string BarcodeValue => _barcodeHasSize ? TrackingNumber : "";
+
+    /// <summary>Called by the page once the barcode view has been laid out.</summary>
+    public void OnBarcodeSized()
+    {
+        if (_barcodeHasSize)
+            return;
+        _barcodeHasSize = true;
+        OnPropertyChanged(nameof(BarcodeValue));
+    }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasShipment))]
