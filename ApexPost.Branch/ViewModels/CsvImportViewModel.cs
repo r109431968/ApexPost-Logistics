@@ -209,9 +209,8 @@ public sealed partial class CsvImportViewModel : ViewModelBase
     private bool CanCancelImport() => IsImporting;
 
     /// <summary>
-    /// Cancels the running import. The cancellation runs on a worker thread: cancelling an HTTP request closes its
-    /// connection, and on Android that must not happen on the UI thread (it crashed the app when Cancel was tapped).
-    /// The import itself stops on the UI thread, before the next row.
+    /// Cancels the running import. The cancellation runs on a worker thread, so closing the connection of the request in
+    /// flight never blocks the UI thread. The import itself stops on the UI thread (see ImportAsync's catch blocks).
     /// </summary>
     [RelayCommand(CanExecute = nameof(CanCancelImport))]
     private void CancelImport()
