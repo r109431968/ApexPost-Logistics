@@ -73,6 +73,12 @@ phone running the sample-data build (README, "Phone build with sample data"), wi
 
 The app shows the numbers; DECISIONS.md is my own work.
 
+| Decision | File | What it shows |
+|---|---|---|
+| D1 | `d1-decode-1.jpg` | **phone**, try 1: APX-10000001 QR on the laptop screen, added to the bag, "Decoded in" time |
+| D1 | `d1-decode-2.jpg` | **phone**, try 2: same QR, refused as already in the bag, "Decoded in" time |
+| D1 | `d1-decode-3.jpg` | **phone**, try 3: same QR, refused as already in the bag, "Decoded in" time |
+
 * D1: scanner "Decoded in … s" and "Last scan: … (format, camera)" (bag mode keeps the scanner open between scans).
 * D2: intake photo line (size, pixel limit, quality) for different Settings → Intake photos values.
 * D3: intake location line (accuracy, fix time, Medium/High, age of the position) indoors and near a window.
