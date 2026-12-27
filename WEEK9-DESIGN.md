@@ -344,7 +344,8 @@ No feature crashes the app when refused: every page has a way to finish the job 
   (In the bag / Rejected), with a `GroupHeaderTemplate` each.
 * **New handler customisation** for a control added this week, `ProgressBar` (`Handlers/HandlerCustomizations.cs`,
   `ProgressBarHandler.Mapper.AppendToMapping`): Android bar 2.5× taller with a visible track; Windows `MinHeight` 10,
-  rounded ends and a track brush. The Weeks 7–8 Entry and Picker customisations are unchanged.
+  rounded ends and a track brush. A second one, found necessary in testing: `RadioButton` (Settings → Theme) on Android gets a
+  grey circle when not selected and the brand orange when selected. The Weeks 7–8 Entry and Picker customisations are unchanged.
 * **New OnPlatform style**: `ToolButton`: on Android at least 48 units high, font 15, pill-shaped (one-hand use at a counter); on
   Windows 34 units, font 13, small corners (mouse).
 
@@ -355,6 +356,8 @@ No feature crashes the app when refused: every page has a way to finish the job 
 * The JWT stays in memory only (unchanged). The error log (`ApexPost.Branch-errors.log`) gets exception details only, never
   tokens, passwords, photos or locations.
 * `branches.json` and `samples/shipments.csv` are fictional (phone numbers in reserved ranges).
+* The personal evidence (handwritten parcel intake, recording) shows the student's real location, as the brief asks; the
+  student chose to publish it in this repository.
 * Clear-text HTTP is still Debug-only and limited to `10.0.2.2` (emulator) and, new, `127.0.0.1` / `localhost` for a real phone on
   USB through `adb reverse tcp:5241 tcp:5241`. The API is not opened to the network.
 * The API address for a real phone can be set on the sign-in page and in Settings; it is used from the next sign-in.
@@ -375,12 +378,38 @@ The API was not changed (the brief's rule). What it cannot do and what the app d
 
 ## 13. How it was checked
 
+**Before the device tests**
 * The whole app (all C# and every XAML file) was compiled with the same packages and the strict XAML settings in a separate
   check project: 0 errors, every binding compiled.
-* `CsvShipmentParser` was run on `samples/shipments.csv`: 8 rows valid (one of them already exists in the API → 409), 6 invalid with
-  six different reasons; `TrackingNumbers.IsValidPrefix` was checked for the behavior's cases.
-* Builds and runs on the lab VM (Windows and Android), device tests, screenshots and the measurements for DECISIONS.md are done
-  by the student; see [docs/week9/README.md](docs/week9/README.md).
+* `CsvShipmentParser` was run on `samples/shipments.csv` (8 rows pass, one of them already exists → 409; 6 invalid with six
+  different reasons) and on `samples/shipments-large.csv` (150 valid rows).
+
+**Devices used**
+* Windows 11 lab VM (remote): Windows app against the live API.
+* Android emulator (Pixel 7, API 36) on the VM: every use case against the live API (`-Http` mode).
+* A real Android phone for the camera, GPS and personal evidence. The VM is remote, so the phone cannot reach its API; the phone
+  used the sample-data build (`-p:BranchSampleData=true`, README), which has the same APX-10000001…06 as the API's development data.
+
+**Problems found in testing and what was changed**
+
+| # | Found on | Problem | Change |
+|---|---|---|---|
+| 1 | Windows | Page Appearing and list selection commands never ran: Toolkit behaviors do not take the page's BindingContext | `BindingContext="{Binding BindingContext, Source={x:Reference ThisPage}, x:DataType=ContentPage}"` on every `EventToCommandBehavior` |
+| 2 | Windows | Three CsWinRT1032 warnings (collection expressions for interface types) | concrete arrays |
+| 3 | Android | Crash in `ShellContentFragment.OnCreateView` when the token expired while a page was opening (session end replaced the Shell mid-navigation) | the sign-in page is shown 0.6 s later, after the pending navigation |
+| 4 | Android | No back arrow on a page reached with `../route` (scanner → details) | the page gets a fresh `BackButtonBehavior` after each navigation |
+| 5 | Android | Grouped lists showed empty group headers instead of the EmptyView | empty groups are left out |
+| 6 | Android | RadioButtons on black boxes; unselected circles invisible in the light theme | transparent background; RadioButton handler colours the circle |
+| 7 | Android | Tapping Cancel during the CSV import crashed the app: the request in flight ended with an exception that was not a cancellation | any error after Cancel ends the import as cancelled; unexpected errors end the import with a message; cancel runs on a worker thread |
+| 8 | Android | GPS fix time shown in UTC; the emulator returned a 9-hour-old position as a new fix | local time; "position x h old" shown when a position is more than a minute old |
+| 9 | Windows | Label page blank: ZXing's Windows renderer overflows its bitmap when a Code 128 barcode is drawn at size 0; then the barcode had no size of its own | the barcode sits in a fixed 300 × 90 box and gets its value only after it has a size |
+| 10 | both | A dispatch bag's time started when the app opened | it starts with the bag's first scan |
+
+Observed, not changed: on Windows the mouse wheel over a focused Picker (WinUI ComboBox) changes its value; on the emulator,
+Medium accuracy took the position from the network provider (the emulator's default location) while `adb emu geo fix` only
+moves the GPS provider.
+
+Evidence: [docs/week9](docs/week9) (list in its README), including the 72-second recording from the phone.
 
 ## 14. Evidence and submission
 

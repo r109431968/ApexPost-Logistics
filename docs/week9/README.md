@@ -1,77 +1,79 @@
 # Week 9 screenshots and evidence
 
-All screenshots go in this folder as `.png` (the handwritten summary as `.jpg`). Take them against the live API.
-Android screenshots: phone (or emulator) with the status bar visible. Use the names below so WEEK9-DESIGN.md and the
-reviewer can find them. "Theme" is a suggestion that covers both themes; take both if the trainer asks for every screen in both.
+Android screenshots come from the emulator (Pixel 7, API 36) against the live API, unless marked **phone**. Most emulator
+screenshots were captured from the emulator window with the Windows snipping tool, so they show the emulator frame; the
+permission screenshots were taken inside the emulator with `adb shell screencap`. Phone screenshots come from a real Android
+phone running the sample-data build (README, "Phone build with sample data"), with the phone's status bar.
 
 ## Use cases (Android)
 
-| # | File | Theme | What must be on it |
+| Use case | File | Theme | What it shows |
 |---|---|---|---|
-| 1 | `uc1-scanner-preview.png` | dark | scanner with the camera preview, frame, status text, torch button, manual entry |
-| 2 | `uc1-found-details.png` | light | details page opened by scanning an existing shipment |
-| 3 | `uc1-create-offer.png` | dark | "APX-… is not in the system" with **Create shipment** |
-| 4 | `uc1-create-prefilled.png` | light | New shipment form with the scanned tracking number filled in |
-| 5 | `uc2-intake-light.png` | light | intake page with photo, condition and location (coordinates, accuracy) |
-| 6 | `uc2-intake-dark.png` | dark | the same page in dark |
-| 7 | `uc2-details-intake.png` | light | details page with the "Counter intake" card |
-| 8 | `uc3-bag-items.png` | dark | dispatch bag with several parcels and the counter |
-| 9 | `uc3-duplicate-rejected.png` | dark | scanner in bag mode right after a duplicate: red frame / ✕ and the message |
-| 10 | `uc3-bag-summary.png` | light | bag summary page |
-| 11 | `uc4-label-light.png` | light | label with QR code and Code 128 |
-| 12 | `uc4-label-dark.png` | dark | the same in dark (the label stays white) |
-| 13 | `uc5-preview.png` | light | CSV preview: "Ready to import" and "Will be skipped" with reasons (`samples/shipments.csv`) |
-| 14 | `uc5-importing.png` | dark | import in progress ("x of y imported", progress bar, Cancel) |
-| 15 | `uc5-result.png` | light | result with the API's 409 on APX-10000001 |
-| 16 | `uc6-branches-light.png` | light | branch list sorted by distance |
-| 17 | `uc6-branches-dark.png` | dark | the same in dark, a branch tapped (details card) |
-| 18 | `uc7-report.png` | light | day report summary (count by condition) |
-| 19 | `uc7-saved.png` | dark | after Export CSV: the "Saved: …" line (and/or the file in the Files app) |
+| UC1 | `uc1-create-offer.png` | dark | scanner with the camera preview, frame, torch, manual entry; "APX-99999999 is not in the system" with **Create shipment** |
+| UC1 | `uc1-create-prefilled.png` | light | New shipment form opened from the scanner, tracking number filled in |
+| UC1 | `uc1-found-details.png` | light | details page opened by the scanner (`../shipment-details`), back arrow present |
+| UC1 / F | `feedback-success.png` | dark | scan feedback: green frame and ✓, "Found APX-10000001" |
+| UC2 | `uc2-intake-light.png`, `uc2-intake-light-location.png` | light | camera photo (size and quality line), condition, notes; GPS coordinates, accuracy, fix time |
+| UC2 | `uc2-intake-dark.png` | dark | the saved intake reloaded ("Saved earlier · 22 KB") |
+| UC2 | `uc2-details-intake.png` | light | details page with the Counter intake card |
+| UC3 / F | `uc3-scanner-bag.png` | light | scanner in bag mode: frame, status, "Bag 0 of 20" counter, torch, manual entry, Done |
+| UC3 | `uc3-duplicate-rejected.png` | dark | red frame and ✕, "APX-10000001 is already in the bag", Bag 3 of 20 |
+| UC3 | `uc3-bag-items.png` | dark | grouped list: In the bag (3), Rejected (duplicates and unknown), counter and fill bar |
+| UC3 | `uc3-bag-summary.png` | dark | bag summary received as an object: parcels, weight, time, refusals, per city |
+| UC3 / F | `uc3-bag-empty.png` | light | EmptyView of the grouped bag list |
+| UC4 | `uc4-label-dark.png`, `uc4-label-light.png` | dark, light | label with QR code and Code 128 (white in both themes) |
+| UC5 / F | `uc5-empty.png` | light | EmptyView before a file is chosen |
+| UC5 | `uc5-preview.png` | light | grouped preview: Ready to import (8) / Will be skipped (6) with reasons |
+| UC5 | `uc5-import-progress.png` | light | import in progress: "126 of 150 imported", progress bar, Cancel |
+| UC5 | `uc5-result.png` | light | result: 7 created, 1 refused by the API, 6 skipped |
+| UC5 | `uc5-result-409.png` | light | second import: every row refused with the API's 409 message |
+| UC5 | `uc5-cancelled.png` | light | "Cancelled after 43 of 150" |
+| UC6 | `uc6-nearest-dark.png`, `uc6-nearest-light.png` | dark, light | branches sorted by distance from Pune (280 m, 3.4 km…), details of the tapped branch |
+| UC7 | `uc7-report.png` | dark | day report: summary and count by condition |
+| UC7 | `uc7-saved.png` | dark | after Export CSV: "Saved: /storage/emulated/0/Download/apexpost-intake-2026-12-27.csv" |
 
 ## Permissions (Android)
 
-| # | File | What must be on it |
-|---|---|---|
-| 20 | `perm-camera-denied.png` | scanner after refusing the camera once: message + **Open settings** |
-| 21 | `perm-camera-denied-permanently.png` | scanner after refusing twice ("Android will not ask again") + **Open settings** |
-| 22 | `perm-location-denied.png` | intake or branch finder after refusing location once |
-| 23 | `perm-location-denied-permanently.png` | the same after refusing permanently |
+| File | What it shows |
+|---|---|
+| `perm-camera-denied.png` | camera refused once: message and **Open settings** |
+| `perm-camera-denied-permanently.png` | camera refused permanently: "Android will not ask again" and **Open settings** |
+| `perm-location-denied.png` | location refused once (branch finder lists by name) |
+| `perm-location-denied-permanently.png` | location refused permanently |
 
 ## Settings and themes
 
-| # | File | What must be on it |
-|---|---|---|
-| 24 | `settings-system.png` | Settings with **System** selected |
-| 25 | `settings-light.png` | Settings with **Light** selected |
-| 26 | `settings-dark.png` | Settings with **Dark** selected |
+| File | What it shows |
+|---|---|
+| `settings-dark.png` | Dark selected |
+| `settings-light.png` | Light selected |
+| `settings-system.png` | System selected, following the device in dark mode ("now dark") |
 
 ## Windows fallbacks
 
-| # | File | What must be on it |
-|---|---|---|
-| 27 | `win-scanner-manual.png` | scanner page on Windows: "not available on this device" + manual entry |
-| 28 | `win-intake-photo-file.png` | intake on Windows with **Choose a photo file** (a photo chosen) |
-| 29 | `win-location.png` | intake or branch finder on Windows: a fix, or the "location is off / not available" message |
-| 30 | `win-csv-and-save.png` | CSV file dialog or day report Save As on Windows |
+| File | What it shows |
+|---|---|
+| `win-scanner-manual.png` | scanner on Windows: "not available on this device", manual entry |
+| `win-intake-photo-file.png` | intake on Windows: **Choose a photo file** instead of the camera |
+| `win-location.png` | location on Windows (network-based fix, about 8 km accuracy on the VM) |
+| `win-csv-and-save.png` | CSV preview on Windows (FilePicker with the .csv filter) |
+| `personal-label-on-laptop.png` | label page on Windows (the label scanned with the phone) |
 
-## Personal evidence (you only)
+## Personal evidence (phone)
 
-| # | File | What must be on it |
-|---|---|---|
-| 31 | `personal-own-label-scanned.png` | a UC4 label shown on your laptop (Windows app), scanned with your phone through UC1; phone status bar visible |
-| 32 | `personal-handwritten-parcel.png` | intake page of your handwritten parcel label (your name, today's date, "ApexPost Week 9"): photo + your GPS location |
-| 33 | `personal-trainer-code.png` | your trainer's personal code as a QR code, scanned with the camera (not typed): the "Last scan: … (QrCode, camera)" line. Do not commit the code anywhere else. |
-| 34 | `decisions-handwritten.jpg` | your signed, dated D1–D8 summary photographed with the app's intake camera (then **Save a copy of the photo** on the details page) |
-| 35 | recording, 60–90 s | scan → details → intake (photo and GPS) → back to details → dispatch bag with 3 scans → summary. Keep it small (under 50 MB) or upload it where the trainer asks and link it here. |
+| File | What it shows |
+|---|---|
+| `personal-own-label-scanned.jpg` | **phone**: the laptop's UC4 label scanned through UC1, details page, phone status bar |
+| `personal-handwritten-parcel.jpg` | **phone**: intake of my handwritten note (name, date, "ApexPost Week 9"), photo and GPS location |
+| `personal-trainer-code.png` | **phone**: the trainer's personal code as a QR code, scanned with the camera ("Last scan: … (QrCode, camera)") |
+| `decisions-handwritten.jpg` | my signed, dated D1–D8 summary photographed with the app's intake camera |
+| `week9-recording.mp4` | **phone**, 72 s: scan → details → intake (photo, GPS) → details → dispatch bag with 3 scans → summary |
 
-## Measurements for DECISIONS.md (screenshots you may want)
+## Measurements for DECISIONS.md
 
-The app shows the numbers you need; DECISIONS.md is written by you.
+The app shows the numbers; DECISIONS.md is my own work.
 
-* D1: the scanner's "Decoded in … s" and "Last scan: … (format, camera)" lines, a label on screen and on paper.
-* D2: the intake's photo line (size in KB/MB, pixel limit, quality) at full size and at your chosen size (Settings → Intake photos).
-* D3: the intake's location line (accuracy, "fix in … s", Medium/High) indoors and outdoors (Settings → Location).
-* D4: screenshots 20–23.
-* D5: screenshots 13–15 with `samples/shipments.csv` (and the "Stop at the first row" switch if you compare both).
-* D7: screenshots 8–10 and the bag limit in Settings.
-* D8: screenshots 27–30.
+* D1: scanner "Decoded in … s" and "Last scan: … (format, camera)" (bag mode keeps the scanner open between scans).
+* D2: intake photo line (size, pixel limit, quality) for different Settings → Intake photos values.
+* D3: intake location line (accuracy, fix time, Medium/High, age of the position) indoors and near a window.
+* D4: the permission screenshots. D5: the UC5 screenshots. D7: the UC3 screenshots and the bag limit. D8: the Windows screenshots.
