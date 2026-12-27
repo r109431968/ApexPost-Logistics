@@ -51,7 +51,12 @@ public static class MauiProgram
 
         // The data service. Week 7 used sample data in memory (InMemoryShipmentDataService); Week 8 switched to the live API
         // by changing only this line. Pages and ViewModels only know IShipmentDataService.
+#if BRANCH_SAMPLE_DATA
+        // Phone build without the API (dotnet build -p:BranchSampleData=true): the sign-in page says "Sample data on this device".
+        services.AddSingleton<IShipmentDataService, InMemoryShipmentDataService>();
+#else
         services.AddSingleton<IShipmentDataService, ApiShipmentDataService>();
+#endif
 
         services.AddSingleton<PermissionService>();
         services.AddSingleton<LocationService>();

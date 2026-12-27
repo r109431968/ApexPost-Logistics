@@ -31,12 +31,18 @@ public sealed partial class SignInViewModel : ViewModelBase
     /// it is saved at once and used from the next sign-in.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ServerAddress))]
+    [NotifyPropertyChangedFor(nameof(ServerAddress), nameof(SourceText))]
     public partial string ApiAddressOverride { get; set; }
 
     partial void OnApiAddressOverrideChanged(string value) => _settings.ApiAddressOverride = value;
 
     public string ServerAddress => ApiEndpoint.Resolve(ApiAddressOverride).ToString();
+
+    /// <summary>True when the app talks to the API (false in the sample-data phone build).</summary>
+    public bool UsesApi => _data is ApiShipmentDataService;
+
+    /// <summary>The line under the sign-in form: the API address, or that the data is sample data on the device.</summary>
+    public string SourceText => UsesApi ? $"Server: {ServerAddress}" : _data.SourceDescription;
 
     [ObservableProperty]
     public partial bool ShowServer { get; set; }

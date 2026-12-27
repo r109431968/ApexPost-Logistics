@@ -81,7 +81,7 @@
 
                 <controls:ErrorBanner />
 
-                <Label Text="{Binding ServerAddress, StringFormat='Server: {0}'}"
+                <Label Text="{Binding SourceText}"
                        Style="{StaticResource CaptionLabel}"
                        HorizontalOptions="Center" />
 
@@ -89,6 +89,7 @@
                 <Button Text="Server address"
                         Style="{StaticResource ToolButton}"
                         Command="{Binding ToggleServerCommand}"
+                        IsVisible="{Binding UsesApi}"
                         HorizontalOptions="Center" />
                 <Border Style="{StaticResource CardBorder}" IsVisible="{Binding ShowServer}">
                     <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">

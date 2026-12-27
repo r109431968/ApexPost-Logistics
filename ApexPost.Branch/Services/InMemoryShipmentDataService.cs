@@ -35,7 +35,7 @@ public sealed partial class InMemoryShipmentDataService : IShipmentDataService
         (_shipments, _scans) = SampleData.Create(DateTimeOffset.UtcNow);
     }
 
-    public string SourceDescription => "In-memory sample data (Week 7)";
+    public string SourceDescription => "Sample data on this device (no API)";
 
     public async Task<UserSession> SignInAsync(string userName, string password, CancellationToken cancellationToken = default)
     {

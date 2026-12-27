@@ -468,6 +468,20 @@ Permissions are asked when a feature needs them: camera when the scanner opens o
 `adb shell pm clear-permission-flags com.apexpost.branch android.permission.CAMERA user-set user-fixed`
 (the same with `android.permission.ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION`).
 
+### Phone build with sample data (when the phone cannot reach the API)
+
+The lab VM is remote, so a real phone cannot reach the API on it. For the phone tests (camera, GPS, personal evidence,
+measurements) the app can be built with the Week 7 sample data inside it (APX-10000001 to APX-10000006 match the API's
+development data, so labels printed from the Windows app scan as existing shipments):
+
+```powershell
+dotnet build ApexPost.Branch -f net10.0-android -p:BranchSampleData=true -p:EmbedAssembliesIntoApk=true -p:RuntimeIdentifiers=android-arm64
+```
+
+The APK is `ApexPost.Branch\bin\Debug\net10.0-android\com.apexpost.branch-Signed.apk`; copy it to the phone and install it.
+Sign in with `admin` and the sample password `demo` (a fake value written in the code). The sign-in page shows
+"Sample data on this device (no API)". Screenshots taken with this build are marked as such in docs/week9.
+
 ### What works on Windows
 
 | Feature | Windows |

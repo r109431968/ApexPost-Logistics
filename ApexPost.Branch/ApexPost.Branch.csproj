@@ -32,6 +32,9 @@
     -->
     <MauiXamlInflator>XamlC</MauiXamlInflator>
     <MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>
+    <!-- Week 9: "dotnet build -p:BranchSampleData=true" builds the app with the Week 7 sample data instead of the API, for a phone
+         that cannot reach the API (the lab VM is remote). The normal build is unchanged. -->
+    <DefineConstants Condition="'$(BranchSampleData)' == 'true'">$(DefineConstants);BRANCH_SAMPLE_DATA</DefineConstants>
     <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
     <WarningsAsErrors>$(WarningsAsErrors);XC0022;XC0025</WarningsAsErrors>
     <NoWarn>$(NoWarn);MAUI1001</NoWarn>
