@@ -138,7 +138,7 @@ public sealed partial class IntakeViewModel : ViewModelBase, IQueryAttributable
             LabelChecked = existing.LabelChecked;
             if (existing.HasLocation)
                 Fix = new GeoFix(existing.Latitude!.Value, existing.Longitude!.Value, existing.AccuracyMetres,
-                    existing.LocationTime ?? existing.ReceivedAt, TimeSpan.Zero, existing.LocationFromLastKnown, HighAccuracy: false);
+                    (existing.LocationTime ?? existing.ReceivedAt).ToLocalTime(), TimeSpan.Zero, existing.LocationFromLastKnown, HighAccuracy: false);
         }
 
         Shipment? shipment = null;
