@@ -185,8 +185,10 @@ public sealed partial class CsvImportViewModel : ViewModelBase
             }
             ResultText = $"Done: {CreatedCount} created, {FailedCount} refused by the API, {InvalidCount} skipped before sending.";
         }
-        catch (OperationCanceledException)
+        catch (Exception exception) when (exception is OperationCanceledException || cancellationToken.IsCancellationRequested)
         {
+            // After Cancel, the HTTP stack can end the request in flight with an exception other than a cancellation
+            // (that one escaped this method and crashed the app); with the token cancelled it is still the user's Cancel.
             MarkNotSent(rows, "Not sent: the import was cancelled");
             ResultText = $"Cancelled after {Processed} of {ValidCount}: {CreatedCount} created, {FailedCount} refused.";
         }
