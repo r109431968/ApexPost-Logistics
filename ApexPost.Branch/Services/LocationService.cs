@@ -17,7 +17,24 @@ public sealed record GeoFix(
     public string Details =>
         $"{(AccuracyMetres is { } accuracy ? $"± {accuracy:0} m" : "accuracy unknown")} · " +
         $"{(FromLastKnown ? "last known location" : $"fix in {TimeToFix.TotalSeconds:0.0} s")} · " +
-        $"{(HighAccuracy ? "High" : "Medium")} accuracy · {Timestamp.ToLocalTime():HH:mm:ss}";
+        $"{(HighAccuracy ? "High" : "Medium")} accuracy · {Timestamp.ToLocalTime():HH:mm:ss}{AgeText}";
+
+    /// <summary>
+    /// Android can hand back a position it already had instead of a new one; its timestamp tells. Shown when it is more
+    /// than a minute old, so a stale position is never taken for a fresh one (decision D3).
+    /// </summary>
+    private string AgeText
+    {
+        get
+        {
+            var age = DateTimeOffset.Now - Timestamp;
+            if (age < TimeSpan.FromMinutes(1))
+                return "";
+            return age < TimeSpan.FromHours(1)
+                ? $" · position {(int)age.TotalMinutes} min old"
+                : $" · position {(int)age.TotalHours} h old";
+        }
+    }
 }
 
 public enum LocationProblem
@@ -113,7 +130,7 @@ public sealed class LocationService
         location.Latitude,
         location.Longitude,
         location.Accuracy,
-        location.Timestamp,
+        location.Timestamp.ToLocalTime(),   // the device reports UTC; pages show the local clock
         timeToFix,
         fromLastKnown,
         high);
