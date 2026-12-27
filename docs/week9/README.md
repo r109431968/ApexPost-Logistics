@@ -84,6 +84,9 @@ The app shows the numbers; DECISIONS.md is my own work.
 | D3 | `d3-indoor-high-1.jpg` … `-3.jpg` | **phone**, indoors: three location fixes at High accuracy |
 | D3 | `d3-outdoor-medium-1.jpg` … `-3.jpg` | **phone**, outdoors: three location fixes at Medium accuracy |
 | D3 | `d3-outdoor-high-1.jpg` … `-3.jpg` | **phone**, outdoors: three location fixes at High accuracy |
+| D7 | `d7-bag-1-of-2.jpg` | **phone**, bag limit set to 2 in Settings: first parcel added, "Bag 1 of 2" |
+| D7 | `d7-bag-full-scanner.jpg` | **phone**: second parcel added, "The bag is full (2). Tap Done and close the bag.", counter red |
+| D7 | `d7-bag-full-list.jpg` | **phone**: dispatch bag page at 2 of 2, red counter and fill bar |
 
 * D1: scanner "Decoded in … s" and "Last scan: … (format, camera)" (bag mode keeps the scanner open between scans).
 * D2: intake photo line (size, pixel limit, quality) for different Settings → Intake photos values.
