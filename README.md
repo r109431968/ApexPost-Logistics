@@ -506,6 +506,8 @@ Run on Windows as before: start the API without `-Http`, then
 Tool: Claude (Anthropic). Used for: drafting the Week 9 code of ApexPost.Branch (Toolkit migration, routes, converters, behaviors,
 the seven use cases, themes, permissions, platform settings), `samples/shipments.csv`, `branches.json`, the first draft of
 WEEK9-DESIGN.md and this README section. Not used for **DECISIONS.md** or the handwritten summary: those are my own work, from my
-own measurements. What I did: I built and ran the app on the lab VM, tested every use case on Android and Windows, took the
-screenshots and the recording, made the measurements for D1–D8 and changed the code where my testing found problems.
+own measurements. What I did: I built and ran the app on the lab VM, tested every use case on the Android emulator, on Windows
+and on my own phone, took the screenshots and the recording, and made the measurements for D1–D8. My testing found ten problems
+(WEEK9-DESIGN.md §13); I reported each one with its screenshot or crash log, the fixes were drafted with Claude, and I tested
+each fix again on the device.
 
