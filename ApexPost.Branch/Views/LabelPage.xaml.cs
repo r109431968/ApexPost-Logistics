@@ -11,16 +11,16 @@ public partial class LabelPage : ContentPage
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;
-        Code128View.SizeChanged += OnBarcodeSizeChanged;
+        BarcodeBox.SizeChanged += OnBarcodeSizeChanged;
     }
 
-    // SizeChanged comes before the handler is arranged, so the value is given one dispatcher turn later, when the barcode
-    // view knows its size (see LabelViewModel.BarcodeValue).
+    // SizeChanged comes before the barcode view inside the box is arranged, so the value is given a moment later, when the
+    // barcode view knows its size (see LabelViewModel.BarcodeValue).
     private void OnBarcodeSizeChanged(object? sender, EventArgs e)
     {
-        if (Code128View.Width <= 0 || Code128View.Height <= 0)
+        if (BarcodeBox.Width <= 0 || BarcodeBox.Height <= 0)
             return;
-        Code128View.SizeChanged -= OnBarcodeSizeChanged;
+        BarcodeBox.SizeChanged -= OnBarcodeSizeChanged;
         Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(50), _viewModel.OnBarcodeSized);
     }
 }

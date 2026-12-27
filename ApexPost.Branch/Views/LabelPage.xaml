@@ -52,15 +52,18 @@
 
                     <Label Text="{Binding TrackingNumber}" Style="{StaticResource LabelPrintText}" FontSize="24" HorizontalOptions="Center" />
 
-                    <zxing:BarcodeGeneratorView x:Name="Code128View"
-                                                Format="Code128"
-                                                Value="{Binding BarcodeValue}"
-                                                ForegroundColor="Black"
-                                                BackgroundColor="White"
-                                                BarcodeMargin="2"
-                                                WidthRequest="{StaticResource BarcodeWidth}"
-                                                HeightRequest="{StaticResource BarcodeHeight}"
-                                                HorizontalOptions="Center" />
+                    <!-- The barcode fills a fixed-size box: on Windows the barcode view has no size of its own until it has
+                         an image, so the box gives it 300 × 90 before the value is set (see LabelPage.xaml.cs). -->
+                    <Grid x:Name="BarcodeBox"
+                          WidthRequest="{StaticResource BarcodeWidth}"
+                          HeightRequest="{StaticResource BarcodeHeight}"
+                          HorizontalOptions="Center">
+                        <zxing:BarcodeGeneratorView Format="Code128"
+                                                    Value="{Binding BarcodeValue}"
+                                                    ForegroundColor="Black"
+                                                    BackgroundColor="White"
+                                                    BarcodeMargin="2" />
+                    </Grid>
 
                     <BoxView HeightRequest="2" Color="#111111" />
                     <Grid ColumnDefinitions="*,Auto">
