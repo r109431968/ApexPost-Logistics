@@ -12,7 +12,7 @@ namespace ApexPost.Branch.ViewModels;
 /// <item>Pick a .csv with FilePicker (file-type filters per platform).</item>
 /// <item>Parse and check every row on the device; preview valid and invalid rows in a grouped CollectionView with the reason.</item>
 /// <item>Import: create each valid row through the API, one after another, with progress ("7 of 12 imported") and Cancel
-/// (a CancellationToken from [RelayCommand(IncludeCancelCommand = true)]). Each 400 or 409 answer is shown against its row,
+/// (the command's CancellationToken, cancelled by CancelImportCommand on a worker thread). Each 400 or 409 answer is shown against its row,
 /// and the import goes on with the next row (decision D5).</item>
 /// </list>
 /// </summary>
@@ -68,8 +68,10 @@ public sealed partial class CsvImportViewModel : ViewModelBase
     public double Progress => ValidCount == 0 ? 0 : (double)Processed / ValidCount;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(PickFileCommand), nameof(ImportCommand))]
+    [NotifyCanExecuteChangedFor(nameof(PickFileCommand), nameof(ImportCommand), nameof(CancelImportCommand))]
     public partial bool IsImporting { get; private set; }
+
+    private CancellationTokenSource? _importCancellation;
 
     [ObservableProperty]
     public partial string ResultText { get; private set; }
@@ -127,11 +129,17 @@ public sealed partial class CsvImportViewModel : ViewModelBase
 
     private bool CanImport() => !IsImporting && ValidCount > 0 && Processed < ValidCount;
 
-    /// <summary>Creates the valid rows through the API. ImportCancelCommand (generated) cancels the token.</summary>
-    [RelayCommand(CanExecute = nameof(CanImport), IncludeCancelCommand = true, AllowConcurrentExecutions = false)]
-    private async Task ImportAsync(CancellationToken cancellationToken)
+    /// <summary>
+    /// Creates the valid rows through the API, one after another. The command's CancellationToken is linked to the one that
+    /// <see cref="CancelImportCommand"/> cancels.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanImport), AllowConcurrentExecutions = false)]
+    private async Task ImportAsync(CancellationToken commandToken)
     {
         ClearError();
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(commandToken);
+        _importCancellation = cancellation;
+        var cancellationToken = cancellation.Token;
         IsImporting = true;
         var rows = Groups.SelectMany(group => group).Where(row => row.State == CsvRowState.Valid).ToList();
         try
@@ -147,6 +155,11 @@ public sealed partial class CsvImportViewModel : ViewModelBase
                     row.State = CsvRowState.Created;
                     row.Message = "Created";
                     CreatedCount++;
+                }
+                catch (DataServiceException) when (cancellationToken.IsCancellationRequested)
+                {
+                    // Android can report a cancelled request as a connection error: it is a cancellation, not a refusal.
+                    throw new OperationCanceledException(cancellationToken);
                 }
                 catch (DataServiceException error) when (error.Kind == DataErrorKind.Unauthorized)
                 {
@@ -177,10 +190,47 @@ public sealed partial class CsvImportViewModel : ViewModelBase
             MarkNotSent(rows, "Not sent: the import was cancelled");
             ResultText = $"Cancelled after {Processed} of {ValidCount}: {CreatedCount} created, {FailedCount} refused.";
         }
+        catch (Exception exception)
+        {
+            // A command must never take the app down: an unexpected error ends the import and is shown.
+            ErrorLog.Write("CSV import", exception);
+            MarkNotSent(rows, "Not sent: the import stopped after an error");
+            ShowError("The import stopped because of an unexpected error. The rows above it show what was done.");
+        }
         finally
         {
+            _importCancellation = null;
             IsImporting = false;
         }
+    }
+
+    private bool CanCancelImport() => IsImporting;
+
+    /// <summary>
+    /// Cancels the running import. The cancellation runs on a worker thread: cancelling an HTTP request closes its
+    /// connection, and on Android that must not happen on the UI thread (it crashed the app when Cancel was tapped).
+    /// The import itself stops on the UI thread, before the next row.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanCancelImport))]
+    private void CancelImport()
+    {
+        if (_importCancellation is not { } cancellation)
+            return;
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                cancellation.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+                // The import finished in the meantime.
+            }
+            catch (AggregateException exception)
+            {
+                ErrorLog.Write("CSV import cancel", exception);
+            }
+        });
     }
 
     [RelayCommand(CanExecute = nameof(CanPick))]
@@ -207,8 +257,9 @@ public sealed partial class CsvImportViewModel : ViewModelBase
     {
         foreach (var row in rows.Where(row => row.State is CsvRowState.Valid or CsvRowState.Importing))
         {
+            // The row that was being sent may have reached the API before the stop.
+            row.Message = row.State == CsvRowState.Importing ? "Stopped while sending: check in Shipments whether it was created" : message;
             row.State = CsvRowState.Skipped;
-            row.Message = message;
         }
     }
 

@@ -171,7 +171,7 @@ Toolkit features used across the app:
 | `[ObservableProperty]` + `[NotifyPropertyChangedFor]` | every ViewModel (`Notice → HasNotice`, `PhotoPath → HasPhoto, PhotoButtonText`, `Fix → Position, HasFix` …) |
 | `[RelayCommand]` with `CanExecute` + `[NotifyCanExecuteChangedFor]` | Sign in, Save (edit form, intake), Enter (scanner manual entry), Import, Close bag, Export CSV, Remove photo |
 | `AllowConcurrentExecutions = false` | every command that calls the API, the camera, the GPS or a file dialog |
-| `CancellationToken` + `IncludeCancelCommand = true` | `ImportCommand` / generated `ImportCancelCommand` (UC5), `ExportCommand` (UC7) |
+| `CancellationToken` in an async `[RelayCommand]` | `ImportCommand` (UC5): its token is linked to the one `CancelImportCommand` cancels, `ExportCommand` (UC7). (The generated `IncludeCancelCommand` was tried first: on Android it cancelled the HTTP request on the UI thread and the app crashed, so the cancel now runs on a worker thread.) |
 | partial `OnXChanged` methods | Settings saves each option; the edit form clears a field's error when it changes; the report reloads when the day changes |
 | `ObservableObject` for list items | `CsvImportRow` (state and message change during the import), `StatusFilterOption` |
 
