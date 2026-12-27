@@ -9,7 +9,7 @@ public sealed class AppSettings
 {
     public const int DefaultBagLimit = 20;
     public const int DefaultPhotoMaxSize = 1600;
-    public const int DefaultPhotoQuality = 80;
+    public const int DefaultPhotoQuality = 60;
     public const int DefaultPhotoKeepDays = 30;
     public const int DefaultGpsTimeoutSeconds = 10;
 

@@ -210,7 +210,7 @@ bag `{0} of {1}`; CSV row `Line {0} · {1}`; settings values (`Up to {0} parcels
 ## 7. The seven use cases
 
 Default values in code (all can be changed in Settings; the choice and reasons are DECISIONS.md):
-bag limit 20; photo longest side 1600 px, JPEG quality 80, photos kept 30 days, EXIF removed; GPS Medium accuracy, 10 s timeout,
+bag limit 20; photo longest side 1600 px, JPEG quality 60, photos kept 30 days, EXIF removed; GPS Medium accuracy, 10 s timeout,
 no last-known fallback; CSV import continues after a refused row, at most 200 rows; ZXing reads QR and Code 128 only.
 
 ### UC1 Scan to find (scanner)
