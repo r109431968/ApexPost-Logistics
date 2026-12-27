@@ -22,3 +22,9 @@ Import it a second time to see a 409 on every row that was created the first tim
 development data). The Android emulator's camera shows a virtual room; its TV screen shows the **Wall** image. To scan a label
 in the emulator: Extended controls (⋯) → **Camera** → **Virtual scene images** → **Wall** → choose one of these files, then
 point the scanner at the TV. On a real phone, scan the label shown by the app's Label page instead.
+
+## A longer file for progress and Cancel (`shipments-large.csv`)
+
+150 valid, fictional rows (APX-90270001 to APX-90270150). Importing them one by one takes long enough to see the progress
+("37 of 150 imported") and to press **Cancel**: the rows not yet sent are marked "Not sent: the import was cancelled".
+Each imported row creates a shipment in the development database, so cancel early if you only need the screenshots.
