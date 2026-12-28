@@ -18,6 +18,19 @@ public static class ApiEndpoint
     public const string BaseAddress = "https://localhost:7241/";
 #endif
 
+    /// <summary>
+    /// The address to use: the Settings override when it is a valid http(s) address, otherwise <see cref="BaseAddress"/>.
+    /// A real phone on USB uses http://127.0.0.1:5241/ after "adb reverse tcp:5241 tcp:5241" (the API stays on localhost).
+    /// </summary>
+    public static Uri Resolve(string? overrideAddress)
+    {
+        if (!string.IsNullOrWhiteSpace(overrideAddress)
+            && Uri.TryCreate(overrideAddress.Trim().TrimEnd('/') + "/", UriKind.Absolute, out var custom)
+            && (custom.Scheme == Uri.UriSchemeHttp || custom.Scheme == Uri.UriSchemeHttps))
+            return custom;
+        return new Uri(BaseAddress);
+    }
+
     /// <summary>How long one request may take before the app shows "Can't reach the server".</summary>
     public static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(15);
 }

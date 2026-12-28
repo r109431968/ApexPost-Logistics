@@ -2,52 +2,98 @@ using ApexPost.Branch.Themes;
 
 namespace ApexPost.Branch.Services;
 
+/// <summary>Light, Dark, or System (follow the device).</summary>
+public enum ThemeMode
+{
+    System,
+    Light,
+    Dark
+}
+
 /// <summary>
-/// Switches between the light and dark colour sets at runtime. It replaces the theme dictionary in the application's
-/// resources; every <c>{DynamicResource}</c> that uses one of its keys updates at once. The choice is remembered in
-/// Preferences (a display setting, not a secret). Created once in <see cref="App"/> and passed on to whoever needs it.
+/// The theme system (Week 9, Part E).
+/// <list type="bullet">
+/// <item>The colours that follow the theme live in LightTheme.xaml and DarkTheme.xaml (same keys). Exactly one of them is merged
+/// into the application resources; every page uses those colours as {DynamicResource}, so swapping the dictionary recolours
+/// every open screen at once.</item>
+/// <item>Application.UserAppTheme is set too, so {AppThemeBinding} values and native controls follow the same choice.</item>
+/// <item>System mode follows the device live: when the phone switches between light and dark, RequestedThemeChanged fires and
+/// the matching dictionary is merged.</item>
+/// <item>The choice is remembered with Preferences.</item>
+/// </list>
 /// </summary>
 public sealed class ThemeService
 {
     private const string PreferenceKey = "branch.theme";
-    private readonly Application _application;
 
-    public ThemeService(Application application)
+    private readonly IPreferences _preferences;
+    private Application? _application;
+
+    public ThemeService(IPreferences preferences)
     {
-        _application = application;
+        _preferences = preferences;
     }
 
-    /// <summary>The theme in use. Dark is the default.</summary>
-    public AppTheme Current { get; private set; } = AppTheme.Dark;
+    public ThemeMode Mode { get; private set; } = ThemeMode.System;
 
-    public bool IsDark => Current == AppTheme.Dark;
+    /// <summary>The theme on screen now (for System mode: the device's theme).</summary>
+    public AppTheme EffectiveTheme { get; private set; } = AppTheme.Dark;
 
-    /// <summary>Raised after the colours have been swapped.</summary>
+    public bool IsDark => EffectiveTheme == AppTheme.Dark;
+
     public event EventHandler? ThemeChanged;
 
-    public void ApplySaved()
+    /// <summary>Called once by App: applies the saved mode and starts following the device for System mode.</summary>
+    public void Initialize(Application application)
     {
-        var saved = Preferences.Default.Get(PreferenceKey, nameof(AppTheme.Dark));
-        Apply(saved == nameof(AppTheme.Light) ? AppTheme.Light : AppTheme.Dark);
+        _application = application;
+        application.RequestedThemeChanged += (_, e) =>
+        {
+            if (Mode == ThemeMode.System)
+                ApplyColours(e.RequestedTheme == AppTheme.Light ? AppTheme.Light : AppTheme.Dark);
+        };
+        var saved = _preferences.Get(PreferenceKey, nameof(ThemeMode.System));
+        SetMode(Enum.TryParse<ThemeMode>(saved, out var mode) ? mode : ThemeMode.System);
     }
 
-    public void Toggle() => Apply(IsDark ? AppTheme.Light : AppTheme.Dark);
+    /// <summary>The sign-in page's button: switches between explicit Light and Dark.</summary>
+    public void Toggle() => SetMode(IsDark ? ThemeMode.Light : ThemeMode.Dark);
 
-    public void Apply(AppTheme theme)
+    public void SetMode(ThemeMode mode)
     {
-        var target = theme == AppTheme.Light ? AppTheme.Light : AppTheme.Dark;
+        if (_application is null)
+            return;
+        Mode = mode;
+        _preferences.Set(PreferenceKey, mode.ToString());
+        _application.UserAppTheme = mode switch
+        {
+            ThemeMode.Light => AppTheme.Light,
+            ThemeMode.Dark => AppTheme.Dark,
+            _ => AppTheme.Unspecified
+        };
+        var device = _application.PlatformAppTheme == AppTheme.Light ? AppTheme.Light : AppTheme.Dark;
+        ApplyColours(mode switch
+        {
+            ThemeMode.Light => AppTheme.Light,
+            ThemeMode.Dark => AppTheme.Dark,
+            _ => device
+        });
+    }
+
+    private void ApplyColours(AppTheme theme)
+    {
+        if (_application is null)
+            return;
         var merged = _application.Resources.MergedDictionaries;
-
-        var previous = merged.FirstOrDefault(dictionary => dictionary is LightTheme or DarkTheme);
-        if (previous is not null)
-            merged.Remove(previous);
-        merged.Add(target == AppTheme.Light ? new LightTheme() : new DarkTheme());
-
-        // The native parts (Windows title bar and text boxes, Android pickers and dialogs) follow the same theme.
-        _application.UserAppTheme = target;
-
-        Current = target;
-        Preferences.Default.Set(PreferenceKey, target.ToString());
+        var current = merged.FirstOrDefault(dictionary => dictionary is LightTheme or DarkTheme);
+        var alreadyShown = theme == AppTheme.Light ? current is LightTheme : current is DarkTheme;
+        if (!alreadyShown)
+        {
+            if (current is not null)
+                merged.Remove(current);
+            merged.Add(theme == AppTheme.Light ? new LightTheme() : new DarkTheme());
+        }
+        EffectiveTheme = theme;
         ThemeChanged?.Invoke(this, EventArgs.Empty);
     }
 }

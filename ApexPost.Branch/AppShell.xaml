@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
-  The app's main structure after sign-in (StudentHub Stage 3): a Shell with a flyout.
+  The app's main structure after sign-in: a Shell with a flyout (Weeks 7–8) and registered page routes (Week 9).
   * Flyout header: the signed-in user. Flyout footer: Sign out.
-  * FlyoutItem routes come from AppNavigation.Routes ({x:Static}), so Shell.Current.GoToAsync("//shipments") in code always
-    matches. Each ShellContent has its own route (dashboardPage, ...), as in Stage 3.
+  * FlyoutItem routes come from AppNavigation.Routes ({x:Static}), so GoToAsync("//shipments") always matches.
+  * Each ShellContent uses ContentTemplate: Shell creates the page through the dependency-injection container when it is
+    first shown, so the page receives its ViewModel in the constructor.
+  * The other pages (details, edit, scanner, intake, …) are registered routes (AppShell.xaml.cs) opened with GoToAsync URIs.
   * The flyout is a drawer on a phone and stays open (Locked) on a desktop: {OnIdiom}.
-  * Never wrapped in a NavigationPage: Shell has its own navigation stack (used by the list → details → edit pages).
-  * Colours are DynamicResources, so the Shell follows the theme switch too.
 -->
 <Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
        xmlns:nav="clr-namespace:ApexPost.Branch.AppNavigation"
+       xmlns:views="clr-namespace:ApexPost.Branch.Views"
+       xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
        x:Class="ApexPost.Branch.AppShell"
+       x:DataType="vm:AppShellViewModel"
        Title="ApexPost Branch"
        FlyoutBehavior="{OnIdiom Phone=Flyout, Default=Locked}"
        FlyoutWidth="{OnIdiom Phone=280, Default=250}"
@@ -31,7 +34,7 @@
 
     <!-- One template for every flyout item, so the text colour follows the theme on Android and Windows. -->
     <Shell.ItemTemplate>
-        <DataTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
             <Grid Padding="20,14">
                 <VisualStateManager.VisualStateGroups>
                     <VisualStateGroupList>
@@ -55,19 +58,16 @@
     </Shell.ItemTemplate>
 
     <FlyoutItem Title="Dashboard" Route="{x:Static nav:Routes.Dashboard}">
-        <ShellContent x:Name="DashboardContent" Title="Dashboard" Route="dashboardPage" />
+        <ShellContent Title="Dashboard" Route="dashboardPage" ContentTemplate="{DataTemplate views:DashboardPage}" />
     </FlyoutItem>
-
     <FlyoutItem Title="Shipments" Route="{x:Static nav:Routes.Shipments}">
-        <ShellContent x:Name="ShipmentsContent" Title="Shipments" Route="shipmentsPage" />
+        <ShellContent Title="Shipments" Route="shipmentsPage" ContentTemplate="{DataTemplate views:ShipmentsPage}" />
     </FlyoutItem>
-
     <FlyoutItem Title="New Shipment" Route="{x:Static nav:Routes.NewShipment}">
-        <ShellContent x:Name="NewShipmentContent" Title="New shipment" Route="newShipmentPage" />
+        <ShellContent Title="New shipment" Route="newShipmentPage" ContentTemplate="{DataTemplate views:ShipmentEditPage}" />
     </FlyoutItem>
-
     <FlyoutItem Title="Settings" Route="{x:Static nav:Routes.Settings}">
-        <ShellContent x:Name="SettingsContent" Title="Settings" Route="settingsPage" />
+        <ShellContent Title="Settings" Route="settingsPage" ContentTemplate="{DataTemplate views:SettingsPage}" />
     </FlyoutItem>
 
     <Shell.FlyoutFooter>
@@ -75,5 +75,4 @@
             <Button Text="Sign out" Style="{StaticResource SecondaryButton}" Command="{Binding SignOutCommand}" />
         </Grid>
     </Shell.FlyoutFooter>
-
 </Shell>

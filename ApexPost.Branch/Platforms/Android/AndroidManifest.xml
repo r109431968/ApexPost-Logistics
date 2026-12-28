@@ -3,4 +3,30 @@
 	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:label="ApexPost Branch"></application>
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<uses-permission android:name="android.permission.INTERNET" />
+
+	<!-- Week 9 device features. Declared here; the camera and location permissions are still asked at the moment they are
+	     needed (PermissionService), never at start-up. -->
+	<!-- Scanner (UC1, UC3) and intake photo (UC2) -->
+	<uses-permission android:name="android.permission.CAMERA" />
+	<!-- Intake location (UC2) and nearest branch (UC6). FINE for GPS, COARSE so the user can choose "approximate". -->
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+	<!-- Scan feedback (short vibration on accept / refuse) -->
+	<uses-permission android:name="android.permission.VIBRATE" />
+
+	<!-- Not required: the app still installs on a device without them; the features then show "not available". -->
+	<uses-feature android:name="android.hardware.camera" android:required="false" />
+	<uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+	<uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+	<!-- Android 11+ package visibility: MediaPicker.CapturePhotoAsync starts the camera app, Map.OpenAsync a maps app. -->
+	<queries>
+		<intent>
+			<action android:name="android.media.action.IMAGE_CAPTURE" />
+		</intent>
+		<intent>
+			<action android:name="android.intent.action.VIEW" />
+			<data android:scheme="geo" />
+		</intent>
+	</queries>
 </manifest>

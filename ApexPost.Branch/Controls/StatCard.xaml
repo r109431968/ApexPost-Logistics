@@ -5,23 +5,26 @@
 -->
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
              x:Class="ApexPost.Branch.Controls.StatCard"
+             x:DataType="controls:StatCard"
              x:Name="Root">
 
-    <Border Style="{StaticResource CardBorder}" Padding="16,14">
+    <!-- BindingContext = this control, so the bindings below are compiled against StatCard (x:DataType). -->
+    <Border Style="{StaticResource CardBorder}" Padding="16,14" BindingContext="{x:Reference Root}">
         <Grid ColumnDefinitions="6,*" ColumnSpacing="14">
 
             <BoxView Grid.Column="0"
-                     Color="{Binding AccentColor, Source={x:Reference Root}}"
+                     Color="{Binding AccentColor}"
                      CornerRadius="3"
                      VerticalOptions="Fill" />
 
             <VerticalStackLayout Grid.Column="1" Spacing="2">
-                <Label Text="{Binding Title, Source={x:Reference Root}}" Style="{StaticResource FieldLabel}" />
-                <Label Text="{Binding Value, Source={x:Reference Root}}" Style="{StaticResource StatValueLabel}" />
-                <Label Text="{Binding Caption, Source={x:Reference Root}}"
+                <Label Text="{Binding Title}" Style="{StaticResource FieldLabel}" />
+                <Label Text="{Binding Value}" Style="{StaticResource StatValueLabel}" />
+                <Label Text="{Binding Caption}"
                        Style="{StaticResource CaptionLabel}"
-                       IsVisible="{Binding Caption, Source={x:Reference Root}, Converter={StaticResource HasText}}" />
+                       IsVisible="{Binding Caption, Converter={StaticResource HasText}}" />
             </VerticalStackLayout>
 
         </Grid>

@@ -19,25 +19,25 @@ public sealed class ApiShipmentDataService : IShipmentDataService
     private const int LargestPageSize = 50;
 
     private readonly AppSession _session;
-    private readonly IApexPostClient _client;
+    private readonly AppSettings _settings;
+    private HttpClient _httpClient;
+    private IApexPostClient _client;
+    private Uri _baseAddress;
 
-    public ApiShipmentDataService(AppSession session)
+    public ApiShipmentDataService(AppSession session, AppSettings settings)
     {
         _session = session;
-
-        // One HttpClient for the whole life of the app (not one per call), as Microsoft recommends for client apps.
-        var httpClient = new HttpClient(new BearerTokenHandler(session))
-        {
-            BaseAddress = new Uri(ApiEndpoint.BaseAddress),
-            Timeout = ApiEndpoint.RequestTimeout
-        };
-        _client = new ApexPostClient(httpClient);
+        _settings = settings;
+        _baseAddress = ApiEndpoint.Resolve(settings.ApiAddressOverride);
+        (_httpClient, _client) = CreateClient(_baseAddress);
     }
 
-    public string SourceDescription => $"ApexPost API · {ApiEndpoint.BaseAddress}";
+    public string SourceDescription => $"ApexPost API · {_baseAddress}";
 
-    public Task<UserSession> SignInAsync(string userName, string password, CancellationToken cancellationToken = default) =>
-        CallAsync(async token =>
+    public Task<UserSession> SignInAsync(string userName, string password, CancellationToken cancellationToken = default)
+    {
+        UseCurrentAddress();
+        return CallAsync(async token =>
         {
             var response = await _client.CreateTokenV2Async(
                 new TokenRequest { UserName = userName.Trim(), Password = password }, token);
@@ -54,6 +54,30 @@ public sealed class ApiShipmentDataService : IShipmentDataService
                 ExpiresAtUtc = claims.ExpiresAtUtc ?? DateTimeOffset.UtcNow.AddSeconds(response.ExpiresInSeconds)
             };
         }, cancellationToken, requiresSession: false);
+    }
+
+    // One HttpClient for the whole life of the app (not one per call), as Microsoft recommends for client apps. It is replaced
+    // only when the API address in Settings (or on the sign-in page) changed, and only at sign-in, when no other call runs.
+    private (HttpClient Http, IApexPostClient Client) CreateClient(Uri baseAddress)
+    {
+        var httpClient = new HttpClient(new BearerTokenHandler(_session))
+        {
+            BaseAddress = baseAddress,
+            Timeout = ApiEndpoint.RequestTimeout
+        };
+        return (httpClient, new ApexPostClient(httpClient));
+    }
+
+    private void UseCurrentAddress()
+    {
+        var address = ApiEndpoint.Resolve(_settings.ApiAddressOverride);
+        if (address == _baseAddress)
+            return;
+        var old = _httpClient;
+        _baseAddress = address;
+        (_httpClient, _client) = CreateClient(address);
+        old.Dispose();
+    }
 
     public Task<ShipmentPage> GetShipmentsAsync(ShipmentQuery query, CancellationToken cancellationToken = default) =>
         CallAsync(async token =>
@@ -163,7 +187,7 @@ public sealed class ApiShipmentDataService : IShipmentDataService
         catch (Exception exception) when (ApiErrorMapper.IsNetworkFailure(exception, cancellationToken))
         {
             // Only the address and the error type go to the log: no token, no request body.
-            ErrorLog.Write("API", exception, $"No answer from {ApiEndpoint.BaseAddress}");
+            ErrorLog.Write("API", exception, $"No answer from {_baseAddress}");
             throw new DataServiceException(DataErrorKind.Network, exception.Message, innerException: exception);
         }
     }

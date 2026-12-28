@@ -8,6 +8,7 @@ namespace ApexPost.Branch.Controls;
 /// is highlighted, and tapping it does nothing (no second navigation to the page you are on). The other buttons use the same
 /// absolute Shell routes as the flyout, so the bar and the flyout always agree. Each page has its own bar instance and sets
 /// ActiveRoute in its XAML; a page that is not on the bar (New shipment) leaves it empty, so nothing is highlighted.
+/// The Scan button (Week 9) is an action, not a page, so it is never highlighted.
 /// </summary>
 public partial class FloatingBottomBar : ContentView
 {
@@ -35,6 +36,21 @@ public partial class FloatingBottomBar : ContentView
     private async void OnShipmentsClicked(object? sender, EventArgs e) => await NavigateToAsync(Routes.Shipments);
 
     private async void OnSettingsClicked(object? sender, EventArgs e) => await NavigateToAsync(Routes.Settings);
+
+    /// <summary>The global Scan action: a relative push of the shared scanner route, from any main page.</summary>
+    private async void OnScanClicked(object? sender, EventArgs e)
+    {
+        if (Shell.Current is null)
+            return;
+        try
+        {
+            await Shell.Current.GoToAsync(Routes.ScannerFor(ScanPurposes.Find));
+        }
+        catch (Exception exception)
+        {
+            ErrorLog.Write("Bottom bar scan", exception);
+        }
+    }
 
     private async Task NavigateToAsync(string route)
     {

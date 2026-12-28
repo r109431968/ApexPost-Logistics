@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Summary of a closed dispatch bag, route "bag-summary". The DispatchBag object itself arrives through
+  ShellNavigationQueryParameters (key "bag"), because the bag exists only on this device.
+  Layout: a Grid with the totals card (Auto) and the parcel list (*); Done at the bottom.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ApexPost.Branch.Models"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
+             x:Class="ApexPost.Branch.Views.BagSummaryPage"
+             x:DataType="vm:BagSummaryViewModel"
+             Title="Bag summary">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="{StaticResource SpacingMedium}" Padding="{OnIdiom Phone=12, Default=24}">
+
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="18" RowSpacing="6">
+                <Label Grid.Row="0" Grid.ColumnSpan="2" Text="{Binding Headline}" Style="{StaticResource SectionLabel}" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Parcels" Style="{StaticResource FieldLabel}" />
+                <Label Grid.Row="1" Grid.Column="1" Style="{StaticResource ValueLabel}">
+                    <Label.Text>
+                        <MultiBinding StringFormat="{}{0} of {1}">
+                            <Binding Path="ItemCount" />
+                            <Binding Path="Limit" />
+                        </MultiBinding>
+                    </Label.Text>
+                </Label>
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Total weight" Style="{StaticResource FieldLabel}" />
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding TotalWeightKg, StringFormat='{0:0.00} kg'}" Style="{StaticResource ValueLabel}" />
+
+                <Label Grid.Row="3" Grid.Column="0" Text="Time" Style="{StaticResource FieldLabel}" />
+                <Label Grid.Row="3" Grid.Column="1" Style="{StaticResource ValueLabel}">
+                    <Label.Text>
+                        <MultiBinding StringFormat="{}{0} ({1})">
+                            <Binding Path="TimesText" />
+                            <Binding Path="DurationText" />
+                        </MultiBinding>
+                    </Label.Text>
+                </Label>
+
+                <Label Grid.Row="4" Grid.Column="0" Text="Duplicates refused" Style="{StaticResource FieldLabel}" />
+                <Label Grid.Row="4" Grid.Column="1" Text="{Binding DuplicatesRejected}" Style="{StaticResource ValueLabel}" />
+
+                <Label Grid.Row="5" Grid.Column="0" Text="Unknown refused" Style="{StaticResource FieldLabel}" />
+                <Label Grid.Row="5" Grid.Column="1" Text="{Binding UnknownRejected}" Style="{StaticResource ValueLabel}" />
+            </Grid>
+        </Border>
+
+        <!-- By destination city -->
+        <FlexLayout Grid.Row="1" Wrap="Wrap" BindableLayout.ItemsSource="{Binding Cities}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="vm:CityCount">
+                    <Border Style="{StaticResource GroupHeaderBorder}" Margin="0,0,8,8">
+                        <Label Style="{StaticResource FieldLabel}">
+                            <Label.Text>
+                                <MultiBinding StringFormat="{}{0}: {1}">
+                                    <Binding Path="City" />
+                                    <Binding Path="Count" />
+                                </MultiBinding>
+                            </Label.Text>
+                        </Label>
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </FlexLayout>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Items}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="No parcels in this bag." Style="{StaticResource SubtitleLabel}" HorizontalOptions="Center" Margin="0,24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:BagItem">
+                    <Border Style="{StaticResource RowBorder}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingMedium}">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="{Binding TrackingNumber}" Style="{StaticResource ValueLabel}" />
+                                <Label Text="{Binding RecipientCity}" Style="{StaticResource CaptionLabel}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="End">
+                                <Label Text="{Binding WeightKg, StringFormat='{0:0.00} kg'}" HorizontalOptions="End" />
+                                <Label Text="{Binding ScannedAt, StringFormat='{0:HH:mm:ss}'}" Style="{StaticResource CaptionLabel}" HorizontalOptions="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="3" Text="Done" Command="{Binding DoneCommand}" Margin="0,0,0,8" />
+    </Grid>
+</ContentPage>

@@ -5,7 +5,9 @@
 -->
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
              x:Class="ApexPost.Branch.Controls.ErrorBanner"
+             x:DataType="vm:ViewModelBase"
              IsVisible="{Binding HasError}">
 
     <Border Style="{StaticResource ErrorBannerBorder}">

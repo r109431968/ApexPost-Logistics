@@ -1,47 +1,150 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-  Settings: theme switch (runtime, DynamicResource), the API address in use, the session, and Sign out.
-  Layout: a ScrollView with cards stacked vertically (VerticalStackLayout); inside a card, a Grid puts the switch next to its
-  text. The floating bottom bar is in the last row of the page Grid.
-  Binding modes: TwoWay for the theme switch (the user changes it), OneWay for the theme name (the ViewModel changes it),
-  OneTime for values that stay the same for the whole session (API address, user, session end, version).
+  Settings. Every option is bound two-way to SettingsViewModel, which saves it with Preferences at once.
+  Layout: a ScrollView with cards stacked vertically (VerticalStackLayout); the floating bottom bar is the last row.
+  * Theme (Part E): three RadioButtons in one group; RadioButtonGroup.SelectedValue is bound two-way to ThemeMode.
+    Light and Dark are fixed; System follows the device, also while the app is open.
+  * Device features (decisions D2, D3, D7): bag limit, photo size, quality and how long photos stay, GPS accuracy, timeout and
+    the last-known fallback. The user measures with these and writes the decisions in DECISIONS.md.
+  * API address for a real phone on the same network (the emulator default is http://10.0.2.2).
+  Binding modes: TwoWay for what the user changes, OneWay for text the ViewModel changes, OneTime for values that stay the same
+  for the whole session (API address in use, user, session end, version).
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ApexPost.Branch.Controls"
              xmlns:nav="clr-namespace:ApexPost.Branch.AppNavigation"
+             xmlns:services="clr-namespace:ApexPost.Branch.Services"
+             xmlns:vm="clr-namespace:ApexPost.Branch.ViewModels"
              x:Class="ApexPost.Branch.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
              Title="Settings">
 
     <Grid RowDefinitions="*,Auto">
 
         <ScrollView Grid.Row="0">
-            <VerticalStackLayout Padding="{OnIdiom Phone=16, Default=28}" Spacing="16" MaximumWidthRequest="760">
+            <VerticalStackLayout Padding="{OnIdiom Phone=16, Default=28}" Spacing="{StaticResource SpacingLarge}" MaximumWidthRequest="760">
 
                 <Label Text="Settings" Style="{StaticResource TitleLabel}" SemanticProperties.HeadingLevel="Level1" />
 
+                <!-- Theme: Light / Dark / System -->
                 <Border Style="{StaticResource CardBorder}">
-                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="2">
-                        <Label Grid.Row="0" Grid.Column="0" Text="Dark theme" Style="{StaticResource ValueLabel}" />
-                        <Label Grid.Row="1" Grid.Column="0"
-                               Text="{Binding ThemeName, Mode=OneWay, StringFormat='Now: {0}. The colours change at once on every screen.'}"
-                               Style="{StaticResource CaptionLabel}" />
-                        <Switch Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
-                                IsToggled="{Binding IsDarkTheme, Mode=TwoWay}"
-                                VerticalOptions="Center"
-                                SemanticProperties.Description="Dark theme" />
-                    </Grid>
+                    <VerticalStackLayout Spacing="{StaticResource SpacingSmall}"
+                                         RadioButtonGroup.GroupName="ThemeChoice"
+                                         RadioButtonGroup.SelectedValue="{Binding ThemeMode, Mode=TwoWay}">
+                        <Label Text="Theme" Style="{StaticResource SectionLabel}" />
+                        <RadioButton Content="Light" Value="{x:Static services:ThemeMode.Light}" />
+                        <RadioButton Content="Dark" Value="{x:Static services:ThemeMode.Dark}" />
+                        <RadioButton Content="System (follow the device)" Value="{x:Static services:ThemeMode.System}" />
+                        <Label Text="{Binding ThemeDescription, Mode=OneWay}" Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
                 </Border>
 
+                <!-- Dispatch bag (D7) -->
                 <Border Style="{StaticResource CardBorder}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="API address in use" Style="{StaticResource FieldLabel}" />
-                        <Label Text="{Binding DataSource, Mode=OneTime}" Style="{StaticResource ValueLabel}" LineBreakMode="CharacterWrap" />
-                        <Label Text="Windows uses https://localhost, the Android emulator http://10.0.2.2 (see the README)."
+                    <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                        <Label Text="Dispatch bag" Style="{StaticResource SectionLabel}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingMedium}">
+                            <Label Grid.Column="0"
+                                   Text="{Binding BagLimit, StringFormat='Up to {0} parcels in one bag'}"
+                                   VerticalOptions="Center" />
+                            <Stepper Grid.Column="1"
+                                     Minimum="1"
+                                     Maximum="200"
+                                     Increment="1"
+                                     Value="{Binding BagLimit, Mode=TwoWay}"
+                                     SemanticProperties.Description="Bag limit" />
+                        </Grid>
+                        <Label Text="A scan is refused when the bag is full, the parcel is already in it, or the API does not know it."
                                Style="{StaticResource CaptionLabel}" />
                     </VerticalStackLayout>
                 </Border>
 
+                <!-- Photos (D2) -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                        <Label Text="Intake photos" Style="{StaticResource SectionLabel}" />
+
+                        <Label Text="Largest side" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Picker ItemsSource="{Binding PhotoSizes}"
+                                    SelectedItem="{Binding PhotoSize, Mode=TwoWay}"
+                                    Title="{OnPlatform Android='Photo size'}"
+                                    SemanticProperties.Description="Photo size">
+                                <Picker.ItemDisplayBinding>
+                                    <Binding Path="Text" x:DataType="vm:PhotoSizeOption" />
+                                </Picker.ItemDisplayBinding>
+                            </Picker>
+                        </Border>
+
+                        <Label Text="{Binding PhotoQuality, StringFormat='JPEG quality: {0}'}" Style="{StaticResource FieldLabel}" Margin="0,6,0,0" />
+                        <Slider Minimum="30"
+                                Maximum="100"
+                                Value="{Binding PhotoQuality, Mode=TwoWay}"
+                                SemanticProperties.Description="JPEG quality" />
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingMedium}">
+                            <Label Grid.Column="0"
+                                   Text="{Binding PhotoKeepDays, StringFormat='Keep photos for {0} days'}"
+                                   VerticalOptions="Center" />
+                            <Stepper Grid.Column="1"
+                                     Minimum="1"
+                                     Maximum="90"
+                                     Increment="1"
+                                     Value="{Binding PhotoKeepDays, Mode=TwoWay}"
+                                     SemanticProperties.Description="Days to keep photos" />
+                        </Grid>
+                        <Label Text="Photos are stored on this device only, without location data (EXIF removed). Older intakes and their photos are deleted when the app starts."
+                               Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- GPS (D3) -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                        <Label Text="Location" Style="{StaticResource SectionLabel}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingMedium}">
+                            <Label Grid.Column="0" Text="High accuracy (slower, uses more battery)" VerticalOptions="Center" />
+                            <Switch Grid.Column="1" IsToggled="{Binding GpsHighAccuracy, Mode=TwoWay}" SemanticProperties.Description="High accuracy" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingMedium}">
+                            <Label Grid.Column="0"
+                                   Text="{Binding GpsTimeoutSeconds, StringFormat='Give up after {0} seconds'}"
+                                   VerticalOptions="Center" />
+                            <Stepper Grid.Column="1"
+                                     Minimum="2"
+                                     Maximum="60"
+                                     Increment="1"
+                                     Value="{Binding GpsTimeoutSeconds, Mode=TwoWay}"
+                                     SemanticProperties.Description="GPS timeout in seconds" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingMedium}">
+                            <Label Grid.Column="0" Text="Use the last known location when no fix comes in time" VerticalOptions="Center" />
+                            <Switch Grid.Column="1" IsToggled="{Binding UseLastKnownLocation, Mode=TwoWay}" SemanticProperties.Description="Use last known location" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- API address -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{StaticResource SpacingSmall}">
+                        <Label Text="API address in use" Style="{StaticResource FieldLabel}" />
+                        <Label Text="{Binding DataSource, Mode=OneTime}" Style="{StaticResource ValueLabel}" LineBreakMode="CharacterWrap" />
+                        <Label Text="API address for a real phone (optional)" Style="{StaticResource FieldLabel}" Margin="0,6,0,0" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry Text="{Binding ApiAddressOverride, Mode=TwoWay}"
+                                   Placeholder="for example http://127.0.0.1:5241"
+                                   Keyboard="Url"
+                                   IsSpellCheckEnabled="False"
+                                   IsTextPredictionEnabled="False"
+                                   SemanticProperties.Description="API address override" />
+                        </Border>
+                        <Label Text="Leave empty for the default (Windows https://localhost:7241, emulator http://10.0.2.2:5241). A real phone on USB: run adb reverse tcp:5241 tcp:5241 on the PC and enter http://127.0.0.1:5241. Used from the next sign-in (also on the sign-in page)."
+                               Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Session -->
                 <Border Style="{StaticResource CardBorder}">
                     <VerticalStackLayout Spacing="10">
                         <VerticalStackLayout Spacing="2">
@@ -57,7 +160,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Label Text="{Binding AppVersion, Mode=OneTime}" Style="{StaticResource CaptionLabel}" />
+                <Label Text="{Binding AppVersion, Mode=OneTime}" Style="{StaticResource CaptionLabel}" Margin="0,0,0,12" />
             </VerticalStackLayout>
         </ScrollView>
 

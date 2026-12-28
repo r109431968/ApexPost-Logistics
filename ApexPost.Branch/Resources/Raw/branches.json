@@ -1,0 +1,112 @@
+[
+  {
+    "Id": "PNQ-SHV",
+    "Name": "ApexPost Shivajinagar",
+    "City": "Pune",
+    "Address": "Unit 4, Fictional Plaza, Shivajinagar",
+    "Latitude": 18.5308,
+    "Longitude": 73.8475,
+    "Phone": "+91 20 5550 0101",
+    "OpeningHours": "Mon–Sat 09:00–19:00"
+  },
+  {
+    "Id": "PNQ-KTH",
+    "Name": "ApexPost Kothrud",
+    "City": "Pune",
+    "Address": "Shop 11, Sample Arcade, Kothrud",
+    "Latitude": 18.5074,
+    "Longitude": 73.8077,
+    "Phone": "+91 20 5550 0102",
+    "OpeningHours": "Mon–Sat 09:00–19:00"
+  },
+  {
+    "Id": "PNQ-HJW",
+    "Name": "ApexPost Hinjewadi",
+    "City": "Pune",
+    "Address": "Ground floor, Demo Tech Park, Hinjewadi Phase 1",
+    "Latitude": 18.5912,
+    "Longitude": 73.7389,
+    "Phone": "+91 20 5550 0103",
+    "OpeningHours": "Mon–Fri 08:30–20:00"
+  },
+  {
+    "Id": "PNQ-VMN",
+    "Name": "ApexPost Viman Nagar",
+    "City": "Pune",
+    "Address": "Block B, Example Square, Viman Nagar",
+    "Latitude": 18.5679,
+    "Longitude": 73.9143,
+    "Phone": "+91 20 5550 0104",
+    "OpeningHours": "Mon–Sat 09:00–19:00"
+  },
+  {
+    "Id": "PNQ-HDP",
+    "Name": "ApexPost Hadapsar",
+    "City": "Pune",
+    "Address": "Unit 7, Placeholder Mall, Hadapsar",
+    "Latitude": 18.5089,
+    "Longitude": 73.926,
+    "Phone": "+91 20 5550 0105",
+    "OpeningHours": "Mon–Sat 10:00–18:00"
+  },
+  {
+    "Id": "PNQ-BNR",
+    "Name": "ApexPost Baner",
+    "City": "Pune",
+    "Address": "Shop 3, Mock Street, Baner",
+    "Latitude": 18.559,
+    "Longitude": 73.7868,
+    "Phone": "+91 20 5550 0106",
+    "OpeningHours": "Mon–Sat 09:00–19:00"
+  },
+  {
+    "Id": "PNQ-SWG",
+    "Name": "ApexPost Swargate",
+    "City": "Pune",
+    "Address": "Counter 2, Test Building, Swargate",
+    "Latitude": 18.5018,
+    "Longitude": 73.8636,
+    "Phone": "+91 20 5550 0107",
+    "OpeningHours": "Mon–Sun 08:00–21:00"
+  },
+  {
+    "Id": "PCM-PMP",
+    "Name": "ApexPost Pimpri",
+    "City": "Pimpri-Chinchwad",
+    "Address": "Unit 9, Sample Complex, Pimpri",
+    "Latitude": 18.6298,
+    "Longitude": 73.7997,
+    "Phone": "+91 20 5550 0108",
+    "OpeningHours": "Mon–Sat 09:00–19:00"
+  },
+  {
+    "Id": "PCM-WKD",
+    "Name": "ApexPost Wakad",
+    "City": "Pimpri-Chinchwad",
+    "Address": "Shop 15, Demo Heights, Wakad",
+    "Latitude": 18.5974,
+    "Longitude": 73.7707,
+    "Phone": "+91 20 5550 0109",
+    "OpeningHours": "Mon–Sat 09:00–19:00"
+  },
+  {
+    "Id": "BOM-ADH",
+    "Name": "ApexPost Andheri",
+    "City": "Mumbai",
+    "Address": "Unit 21, Example Hub, Andheri East",
+    "Latitude": 19.1136,
+    "Longitude": 72.8697,
+    "Phone": "+91 22 5550 0110",
+    "OpeningHours": "Mon–Sat 09:00–20:00"
+  },
+  {
+    "Id": "NSK-CBS",
+    "Name": "ApexPost Nashik Central",
+    "City": "Nashik",
+    "Address": "Shop 6, Fictional Market, Nashik",
+    "Latitude": 19.9975,
+    "Longitude": 73.7898,
+    "Phone": "+91 253 555 0111",
+    "OpeningHours": "Mon–Sat 10:00–18:00"
+  }
+]

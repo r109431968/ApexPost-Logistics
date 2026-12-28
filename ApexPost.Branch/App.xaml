@@ -1,23 +1,42 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Application resources (Week 9, Part E).
+  * Separate dictionaries, merged here: Colors.xaml (brand and status colours), Styles.xaml (sizes, implicit and explicit
+    styles) and one theme dictionary. DarkTheme.xaml and LightTheme.xaml have the same keys; ThemeService replaces the one
+    merged here with the other one at runtime (Light, Dark or System).
+  * Converters: our own (IValueConverter, in Converters/) and five from CommunityToolkit.Maui.
+-->
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:converters="clr-namespace:ApexPost.Branch.Converters"
+             xmlns:themes="clr-namespace:ApexPost.Branch.Themes"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="ApexPost.Branch.App">
     <Application.Resources>
         <ResourceDictionary>
-            <!-- Brand and status colours, then the styles. The theme colours (LightTheme or DarkTheme) are added by
-                 ThemeService at start-up and swapped at runtime. -->
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                <!-- The theme colours. Swapped by ThemeService (LightTheme.xaml ⇄ DarkTheme.xaml). -->
+                <themes:DarkTheme />
             </ResourceDictionary.MergedDictionaries>
 
-            <!-- Value converters used by {Binding ..., Converter={StaticResource ...}} on every screen. -->
+            <!-- Our own converters (Converters/ValueConverters.cs). -->
             <converters:StatusToColorConverter x:Key="StatusToColor" />
             <converters:EnumToTextConverter x:Key="EnumToText" />
             <converters:UtcToLocalTimeConverter x:Key="UtcToLocal" />
-            <converters:HasTextConverter x:Key="HasText" />
-            <converters:InverseBoolConverter x:Key="Not" />
+            <converters:PhotoPathToImageSourceConverter x:Key="PhotoPathToImage" />
+            <converters:CoordinatesConverter x:Key="Coordinates" />
+            <converters:DistanceConverter x:Key="Distance" />
+            <converters:CsvRowStateToColorConverter x:Key="CsvRowStateToColor" />
+            <converters:BagFillToColorConverter x:Key="BagFillToColor" />
+
+            <!-- CommunityToolkit.Maui converters. -->
+            <toolkit:IsStringNotNullOrWhiteSpaceConverter x:Key="HasText" />
+            <toolkit:InvertedBoolConverter x:Key="Not" />
+            <toolkit:IsNotNullConverter x:Key="IsNotNull" />
+            <toolkit:IntToBoolConverter x:Key="IntToBool" />
+            <toolkit:BoolToObjectConverter x:Key="TorchText" TrueObject="Torch off" FalseObject="Torch on" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
