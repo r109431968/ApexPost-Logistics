@@ -65,7 +65,8 @@ phone running the sample-data build (README, "Phone build with sample data"), wi
 |---|---|
 | `personal-own-label-scanned.jpg` | **phone**: the laptop's UC4 label scanned through UC1, details page, phone status bar |
 | `personal-handwritten-parcel.jpg` | **phone**: intake of my handwritten note (name, date, "ApexPost Week 9"), photo and GPS location |
-| `decisions-handwritten.jpg` | my signed, dated D1–D8 summary photographed with the app's intake camera |
+| `decisions-handwritten.jpg` | my signed, dated D1–D8 summary, photographed with the app's intake camera (UC2) and saved with **Save a copy of the photo** |
+| `decisions-handwritten-intake.jpg` | **phone**: details page of APX-10000006 with that photo in the Counter intake card (28 Dec 2026, 22:53) |
 | `week9-recording.mp4` | **phone**, 72 s: scan → details → intake (photo, GPS) → details → dispatch bag with 3 scans → summary |
 
 The trainer's personal-code screenshot is not included: the trainer cancelled that item, so no code was issued.
