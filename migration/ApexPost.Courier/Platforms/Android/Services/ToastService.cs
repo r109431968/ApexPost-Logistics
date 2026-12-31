@@ -1,16 +1,9 @@
-using Android.Widget;
-using ApexPost.Courier.Droid.Services;
-using ApexPost.Courier.Services;
+using CommunityToolkit.Maui.Core;
 
-[assembly: Xamarin.Forms.Dependency(typeof(ToastService))]
+namespace ApexPost.Courier.Services;
 
-namespace ApexPost.Courier.Droid.Services
+public sealed partial class ToastService
 {
-    public class ToastService : IToastService
-    {
-        public void Show(string message)
-        {
-            Toast.MakeText(Android.App.Application.Context, message, ToastLength.Short).Show();
-        }
-    }
+    // Android shows a native toast. Short (about 2 s) matches the legacy ToastLength.Short.
+    private static partial ToastDuration GetDuration() => ToastDuration.Short;
 }

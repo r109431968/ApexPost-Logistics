@@ -28,7 +28,7 @@
 
             <Border Style="{StaticResource Card}"
                     BackgroundColor="{Binding Delivery.Status, Converter={StaticResource StatusToColor}}">
-                <!-- HorizontalOptions was CenterAndExpand. -->
+                <!-- Was centred with an expand option. -->
                 <Label Text="{Binding Delivery.Status, StringFormat='Status: {0}'}"
                        TextColor="White"
                        FontFamily="OpenSansSemibold"
@@ -36,7 +36,7 @@
             </Border>
 
             <!-- IsEnabled was bound to CanMarkDelivered. The command's CanExecute now decides, so no IsEnabled binding is needed.
-                 HorizontalOptions FillAndExpand: a button in a VerticalStackLayout fills the width by default. -->
+                 The legacy buttons had a fill-and-expand option: a button in a VerticalStackLayout fills the width anyway. -->
             <Button Text="Mark as delivered"
                     Command="{Binding MarkDeliveredCommand}"
                     BackgroundColor="{StaticResource ApexNavy}"

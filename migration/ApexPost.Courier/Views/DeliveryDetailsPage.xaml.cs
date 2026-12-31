@@ -1,14 +1,13 @@
-using ApexPost.Courier.Models;
 using ApexPost.Courier.ViewModels;
 
-namespace ApexPost.Courier.Views
+namespace ApexPost.Courier.Views;
+
+/// <summary>Was <c>new DeliveryDetailsPage(delivery)</c> creating its own view model; now Shell creates both through DI.</summary>
+public partial class DeliveryDetailsPage : ContentPage
 {
-    public partial class DeliveryDetailsPage : ContentPage
+    public DeliveryDetailsPage(DeliveryDetailsViewModel viewModel)
     {
-        public DeliveryDetailsPage(Delivery delivery)
-        {
-            InitializeComponent();
-            BindingContext = new DeliveryDetailsViewModel(delivery);
-        }
+        InitializeComponent();
+        BindingContext = viewModel;
     }
 }

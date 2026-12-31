@@ -15,7 +15,7 @@
         <toolkit:InvertedBoolConverter x:Key="InvertedBool" />
     </ContentPage.Resources>
 
-    <!-- Was a StackLayout with a VerticalOptions="FillAndExpand" ListView. MAUI's StackLayout ignores "AndExpand", so the page is
+    <!-- Was a StackLayout whose ListView used an "expand" layout option. MAUI's StackLayout ignores those options, so the page is
          a Grid: header, list (takes the rest), hint. -->
     <Grid RowDefinitions="Auto,*,Auto">
 
@@ -76,7 +76,7 @@
                                     <Label Text="{Binding RecipientName}" />
                                     <Label Text="{Binding DueBy, StringFormat='Due by {0:HH:mm}'}" FontSize="12" TextColor="Gray" />
                                 </VerticalStackLayout>
-                                <!-- Status badge: was a Frame (CornerRadius 12, HasShadow False, CenterAndExpand). -->
+                                <!-- Status badge: was a Frame (CornerRadius 12, HasShadow False, centred with an expand option). -->
                                 <Border Grid.Column="1"
                                         BackgroundColor="{Binding Status, Converter={StaticResource StatusToColor}}"
                                         StrokeShape="RoundRectangle 12"
