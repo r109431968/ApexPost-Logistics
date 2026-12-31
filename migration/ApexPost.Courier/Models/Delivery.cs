@@ -1,32 +1,37 @@
-using System;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
-namespace ApexPost.Courier.Models
+namespace ApexPost.Courier.Models;
+
+/// <summary>
+/// One of today's deliveries, as stored in Resources/Raw/deliveries.json.
+/// Newtonsoft's [JsonProperty("camelCase")] attributes are gone: System.Text.Json with web defaults reads camelCase names.
+/// It is now an immutable record: "Mark as delivered" makes a copy with the new status (<c>with { Status = ... }</c>), which also
+/// lets the list replace the row, as the legacy code did by hand.
+/// </summary>
+public sealed record Delivery
 {
-    public class Delivery
-    {
-        [JsonProperty("trackingNumber")]
-        public string TrackingNumber { get; set; }
+    public required string TrackingNumber { get; init; }
 
-        [JsonProperty("recipientName")]
-        public string RecipientName { get; set; }
+    public required string RecipientName { get; init; }
 
-        [JsonProperty("address")]
-        public string Address { get; set; }
+    public string Address { get; init; } = "";
 
-        [JsonProperty("city")]
-        public string City { get; set; }
+    public string City { get; init; } = "";
 
-        [JsonProperty("weightKg")]
-        public double WeightKg { get; set; }
+    public double WeightKg { get; init; }
 
-        [JsonProperty("status")]
-        public string Status { get; set; }
+    public string Status { get; init; } = DeliveryStatus.OutForDelivery;
 
-        [JsonProperty("dueBy")]
-        public DateTime DueBy { get; set; }
+    public DateTime DueBy { get; init; }
 
-        [JsonIgnore]
-        public bool IsDelivered => Status == "Delivered";
-    }
+    [JsonIgnore]
+    public bool IsDelivered => Status == DeliveryStatus.Delivered;
+}
+
+/// <summary>The status strings used in deliveries.json (they were string literals spread over the legacy code).</summary>
+public static class DeliveryStatus
+{
+    public const string OutForDelivery = "OutForDelivery";
+    public const string Delivered = "Delivered";
+    public const string Failed = "Failed";
 }

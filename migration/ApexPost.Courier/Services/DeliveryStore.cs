@@ -1,29 +1,42 @@
-using System.Collections.Generic;
-using System.IO;
-using System.Reflection;
-using System.Threading.Tasks;
+using System.Text.Json;
 using ApexPost.Courier.Models;
-using Newtonsoft.Json;
 
-namespace ApexPost.Courier.Services
+namespace ApexPost.Courier.Services;
+
+/// <summary>
+/// Was a static class reading an EmbeddedResource with Newtonsoft.Json. Now an instance registered in MauiProgram (a singleton,
+/// because it holds the day's list for both pages) that reads the MAUI asset through <see cref="IFileSystem"/>.
+/// </summary>
+public sealed class DeliveryStore(IFileSystem fileSystem) : IDeliveryStore
 {
-    /// <summary>Loads today's deliveries from the JSON file embedded in the app.</summary>
-    public static class DeliveryStore
+    private const string FileName = "deliveries.json";
+
+    // Same as the legacy code: a short wait so the loading spinner is visible, as if the list came from the network.
+    private static readonly TimeSpan SimulatedNetworkDelay = TimeSpan.FromMilliseconds(800);
+
+    private List<Delivery> _deliveries = [];
+
+    public async Task<IReadOnlyList<Delivery>> LoadTodayAsync(CancellationToken cancellationToken = default)
     {
-        private const string ResourceName = "ApexPost.Courier.Data.deliveries.json";
+        await Task.Delay(SimulatedNetworkDelay, cancellationToken);
 
-        public static async Task<List<Delivery>> LoadTodayAsync()
-        {
-            // Simulate a slow network so the loading dialog is visible.
-            await Task.Delay(800);
+        await using var stream = await fileSystem.OpenAppPackageFileAsync(FileName);
+        var items = await JsonSerializer.DeserializeAsync(stream, DeliveryJsonContext.Default.ListDelivery, cancellationToken) ?? [];
 
-            var assembly = typeof(DeliveryStore).GetTypeInfo().Assembly;
-            using (var stream = assembly.GetManifestResourceStream(ResourceName))
-            using (var reader = new StreamReader(stream))
-            {
-                var json = await reader.ReadToEndAsync();
-                return JsonConvert.DeserializeObject<List<Delivery>>(json);
-            }
-        }
+        _deliveries = [.. items.OrderBy(d => d.DueBy)];
+        return _deliveries;
+    }
+
+    public Delivery? Find(string trackingNumber) => _deliveries.Find(d => d.TrackingNumber == trackingNumber);
+
+    public Delivery? MarkDelivered(string trackingNumber)
+    {
+        var index = _deliveries.FindIndex(d => d.TrackingNumber == trackingNumber);
+        if (index < 0)
+            return null;
+
+        var updated = _deliveries[index] with { Status = DeliveryStatus.Delivered };
+        _deliveries[index] = updated;
+        return updated;
     }
 }
