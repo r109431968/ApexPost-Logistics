@@ -3,83 +3,99 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:converters="clr-namespace:ApexPost.Courier.Converters"
+             xmlns:models="clr-namespace:ApexPost.Courier.Models"
+             xmlns:vm="clr-namespace:ApexPost.Courier.ViewModels"
              x:Class="ApexPost.Courier.Views.DeliveriesPage"
+             x:DataType="vm:DeliveriesViewModel"
              Title="Today's deliveries"
              BackgroundColor="{StaticResource PageBackground}">
 
     <ContentPage.Resources>
         <converters:StatusToColorConverter x:Key="StatusToColor" />
-        <toolkit:ItemTappedEventArgsConverter x:Key="ItemTappedConverter" />
         <toolkit:InvertedBoolConverter x:Key="InvertedBool" />
     </ContentPage.Resources>
 
-    <StackLayout Spacing="0">
+    <!-- Was a StackLayout with a VerticalOptions="FillAndExpand" ListView. MAUI's StackLayout ignores "AndExpand", so the page is
+         a Grid: header, list (takes the rest), hint. -->
+    <Grid RowDefinitions="Auto,*,Auto">
 
-        <!-- Header: courier device on the left, live clock and connection on the right -->
-        <RelativeLayout BackgroundColor="{StaticResource ApexNavy}" HeightRequest="64">
+        <!-- Header: was a RelativeLayout with Constant and RelativeToParent constraints (16 px from the left, 96 px from the
+             right edge). The same layout as a 2 x 2 Grid. -->
+        <Grid Grid.Row="0"
+              BackgroundColor="{StaticResource ApexNavy}"
+              HeightRequest="64"
+              Padding="16,8"
+              ColumnDefinitions="*,80"
+              RowDefinitions="*,*">
             <Label Text="{Binding DeviceDescription}"
                    TextColor="White"
                    FontSize="13"
-                   RelativeLayout.XConstraint="{ConstraintExpression Type=Constant, Constant=16}"
-                   RelativeLayout.YConstraint="{ConstraintExpression Type=Constant, Constant=10}" />
-            <Label Text="{Binding RemainingText}"
+                   LineBreakMode="TailTruncation" />
+            <Label Grid.Row="1"
+                   Text="{Binding RemainingText}"
                    TextColor="{StaticResource ApexAmber}"
-                   FontAttributes="Bold"
-                   RelativeLayout.XConstraint="{ConstraintExpression Type=Constant, Constant=16}"
-                   RelativeLayout.YConstraint="{ConstraintExpression Type=Constant, Constant=34}" />
-            <Label Text="{Binding ClockText}"
+                   FontFamily="OpenSansSemibold" />
+            <Label Grid.Column="1"
+                   Text="{Binding ClockText}"
                    TextColor="White"
-                   FontSize="16"
-                   RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1, Constant=-96}"
-                   RelativeLayout.YConstraint="{ConstraintExpression Type=Constant, Constant=10}" />
-            <Label Text="{Binding ConnectionText}"
+                   FontSize="16" />
+            <Label Grid.Row="1"
+                   Grid.Column="1"
+                   Text="{Binding ConnectionText}"
                    TextColor="White"
-                   FontSize="12"
-                   RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1, Constant=-96}"
-                   RelativeLayout.YConstraint="{ConstraintExpression Type=Constant, Constant=36}" />
-        </RelativeLayout>
+                   FontSize="12" />
+        </Grid>
 
-        <ListView x:Name="DeliveriesList"
-                  ItemsSource="{Binding Deliveries}"
-                  HasUnevenRows="True"
-                  SeparatorVisibility="None"
-                  SelectionMode="None"
-                  IsPullToRefreshEnabled="True"
-                  RefreshCommand="{Binding LoadCommand}"
-                  IsRefreshing="{Binding IsBusy}"
-                  VerticalOptions="FillAndExpand">
-            <ListView.Behaviors>
-                <toolkit:EventToCommandBehavior EventName="ItemTapped"
-                                            Command="{Binding OpenDeliveryCommand}"
-                                            EventArgsConverter="{StaticResource ItemTappedConverter}" />
-            </ListView.Behaviors>
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <ViewCell>
-                        <Frame Style="{StaticResource CardFrame}" Margin="12,6">
-                            <StackLayout Orientation="Horizontal">
-                                <StackLayout HorizontalOptions="StartAndExpand">
-                                    <Label Text="{Binding TrackingNumber}" FontAttributes="Bold" FontSize="16" />
+        <!-- Was a ListView with IsPullToRefreshEnabled, RefreshCommand and IsRefreshing. ListView and ViewCell are obsolete in
+             .NET 10: pull to refresh is now a RefreshView around a CollectionView. -->
+        <RefreshView Grid.Row="1"
+                     Command="{Binding LoadCommand}"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     RefreshColor="{StaticResource ApexNavy}">
+            <CollectionView ItemsSource="{Binding Deliveries}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="24,48" Spacing="8" HorizontalOptions="Center">
+                        <Image Source="parcel.png" HeightRequest="64" WidthRequest="64" />
+                        <Label Text="No deliveries loaded yet." HorizontalOptions="Center" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <!-- Was a ViewCell holding a Frame. The tap was an ItemTapped EventToCommandBehavior with the toolkit's
+                         ItemTappedEventArgsConverter; a CollectionView has no ItemTapped, so each card has a tap gesture
+                         that passes its delivery to the command. -->
+                    <DataTemplate x:DataType="models:Delivery">
+                        <Border Style="{StaticResource Card}" Margin="12,6">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenDeliveryCommand, Source={RelativeSource AncestorType={x:Type vm:DeliveriesViewModel}}, x:DataType=vm:DeliveriesViewModel}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding TrackingNumber}" FontFamily="OpenSansSemibold" FontSize="16" />
                                     <Label Text="{Binding RecipientName}" />
                                     <Label Text="{Binding DueBy, StringFormat='Due by {0:HH:mm}'}" FontSize="12" TextColor="Gray" />
-                                </StackLayout>
-                                <Frame BackgroundColor="{Binding Status, Converter={StaticResource StatusToColor}}"
-                                       CornerRadius="12"
-                                       Padding="10,4"
-                                       HasShadow="False"
-                                       VerticalOptions="CenterAndExpand">
+                                </VerticalStackLayout>
+                                <!-- Status badge: was a Frame (CornerRadius 12, HasShadow False, CenterAndExpand). -->
+                                <Border Grid.Column="1"
+                                        BackgroundColor="{Binding Status, Converter={StaticResource StatusToColor}}"
+                                        StrokeShape="RoundRectangle 12"
+                                        StrokeThickness="0"
+                                        Padding="10,4"
+                                        VerticalOptions="Center">
                                     <Label Text="{Binding Status}" TextColor="White" FontSize="12" />
-                                </Frame>
-                            </StackLayout>
-                        </Frame>
-                    </ViewCell>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
 
-        <Label Text="Pull down to load today's deliveries."
-               HorizontalOptions="CenterAndExpand"
+        <Label Grid.Row="2"
+               Text="Pull down to load today's deliveries."
+               HorizontalOptions="Center"
                Margin="0,0,0,16"
-               IsVisible="{Binding IsBusy, Converter={StaticResource InvertedBool}}" />
-    </StackLayout>
+               IsVisible="{Binding IsRefreshing, Converter={StaticResource InvertedBool}}" />
+    </Grid>
 </ContentPage>

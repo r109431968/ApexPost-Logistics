@@ -2,7 +2,9 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:converters="clr-namespace:ApexPost.Courier.Converters"
+             xmlns:vm="clr-namespace:ApexPost.Courier.ViewModels"
              x:Class="ApexPost.Courier.Views.DeliveryDetailsPage"
+             x:DataType="vm:DeliveryDetailsViewModel"
              Title="{Binding Delivery.TrackingNumber}"
              BackgroundColor="{StaticResource PageBackground}">
 
@@ -11,38 +13,39 @@
     </ContentPage.Resources>
 
     <ScrollView>
-        <StackLayout Padding="16" Spacing="12">
+        <VerticalStackLayout Padding="16" Spacing="12">
 
-            <Frame Style="{StaticResource CardFrame}">
-                <StackLayout Spacing="6">
-                    <Label Text="{Binding Delivery.RecipientName}" FontSize="20" FontAttributes="Bold" />
+            <!-- The two cards were Frames with the CardFrame style. -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding Delivery.RecipientName}" FontSize="20" FontFamily="OpenSansSemibold" />
                     <Label Text="{Binding Delivery.Address}" />
                     <Label Text="{Binding Delivery.City}" />
                     <Label Text="{Binding Delivery.WeightKg, StringFormat='{0:0.0} kg'}" TextColor="Gray" />
                     <Label Text="{Binding Delivery.DueBy, StringFormat='Due by {0:HH:mm}'}" TextColor="Gray" />
-                </StackLayout>
-            </Frame>
+                </VerticalStackLayout>
+            </Border>
 
-            <Frame Style="{StaticResource CardFrame}"
-                   BackgroundColor="{Binding Delivery.Status, Converter={StaticResource StatusToColor}}">
+            <Border Style="{StaticResource Card}"
+                    BackgroundColor="{Binding Delivery.Status, Converter={StaticResource StatusToColor}}">
+                <!-- HorizontalOptions was CenterAndExpand. -->
                 <Label Text="{Binding Delivery.Status, StringFormat='Status: {0}'}"
                        TextColor="White"
-                       FontAttributes="Bold"
-                       HorizontalOptions="CenterAndExpand" />
-            </Frame>
+                       FontFamily="OpenSansSemibold"
+                       HorizontalOptions="Center" />
+            </Border>
 
+            <!-- IsEnabled was bound to CanMarkDelivered. The command's CanExecute now decides, so no IsEnabled binding is needed.
+                 HorizontalOptions FillAndExpand: a button in a VerticalStackLayout fills the width by default. -->
             <Button Text="Mark as delivered"
                     Command="{Binding MarkDeliveredCommand}"
-                    IsEnabled="{Binding CanMarkDelivered}"
                     BackgroundColor="{StaticResource ApexNavy}"
-                    TextColor="White"
-                    HorizontalOptions="FillAndExpand" />
+                    TextColor="White" />
 
             <Button Text="Share summary"
                     Command="{Binding ShareCommand}"
                     BackgroundColor="{StaticResource ApexAmber}"
-                    TextColor="{StaticResource ApexNavy}"
-                    HorizontalOptions="FillAndExpand" />
-        </StackLayout>
+                    TextColor="{StaticResource ApexNavy}" />
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
