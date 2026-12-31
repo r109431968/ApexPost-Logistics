@@ -23,3 +23,8 @@ logs/
 scripts/admin-screenshots/node_modules/
 scripts/admin-screenshots/package-lock.json
 scripts/admin-screenshots/failed/
+
+# Week 10: Firebase config is per developer and stays out of the repository (see google-services.sample.json).
+google-services.json
+GoogleService-Info.plist
+*firebase-adminsdk*.json
