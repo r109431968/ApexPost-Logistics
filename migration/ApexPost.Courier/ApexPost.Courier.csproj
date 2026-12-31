@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    ApexPost Courier 1.5 (Week 10, Part E-4): the legacy Xamarin.Forms 5 app, which had two projects
+    ApexPost Courier 1.5 (Week 10, Part E-4): the legacy Xamarin Forms 5 app, which had two projects
     (ApexPost.Courier, netstandard2.0, and ApexPost.Courier.Android, old project format), converted by hand into one
     .NET MAUI 10 project. This file was written by hand, not produced by the Upgrade Assistant.
   -->
@@ -53,8 +53,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Xamarin.Forms 5 -> Microsoft.Maui.Controls; Xamarin.Essentials is built into MAUI;
-         Xamarin.CommunityToolkit -> CommunityToolkit.Maui (+ CommunityToolkit.Mvvm for commands and messaging);
+    <!-- Xamarin Forms 5 -> Microsoft.Maui.Controls; Xamarin Essentials is built into MAUI;
+         the Xamarin Community Toolkit -> CommunityToolkit.Maui (+ CommunityToolkit.Mvvm for commands and messaging);
          Newtonsoft.Json -> System.Text.Json (built in); Acr.UserDialogs removed (decision D7). -->
     <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
     <PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />

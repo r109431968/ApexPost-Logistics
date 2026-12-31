@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:converters="clr-namespace:ApexPost.Courier.Converters"
              x:Class="ApexPost.Courier.Views.DeliveriesPage"
              Title="Today's deliveries"
@@ -9,8 +9,8 @@
 
     <ContentPage.Resources>
         <converters:StatusToColorConverter x:Key="StatusToColor" />
-        <xct:ItemTappedEventArgsConverter x:Key="ItemTappedConverter" />
-        <xct:InvertedBoolConverter x:Key="InvertedBool" />
+        <toolkit:ItemTappedEventArgsConverter x:Key="ItemTappedConverter" />
+        <toolkit:InvertedBoolConverter x:Key="InvertedBool" />
     </ContentPage.Resources>
 
     <StackLayout Spacing="0">
@@ -49,7 +49,7 @@
                   IsRefreshing="{Binding IsBusy}"
                   VerticalOptions="FillAndExpand">
             <ListView.Behaviors>
-                <xct:EventToCommandBehavior EventName="ItemTapped"
+                <toolkit:EventToCommandBehavior EventName="ItemTapped"
                                             Command="{Binding OpenDeliveryCommand}"
                                             EventArgsConverter="{StaticResource ItemTappedConverter}" />
             </ListView.Behaviors>

@@ -1,7 +1,6 @@
 using System.Windows.Input;
 using ApexPost.Courier.Models;
 using ApexPost.Courier.Services;
-using Xamarin.Forms;
 
 namespace ApexPost.Courier.ViewModels
 {

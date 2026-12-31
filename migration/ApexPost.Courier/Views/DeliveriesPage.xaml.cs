@@ -1,5 +1,4 @@
 using ApexPost.Courier.ViewModels;
-using Xamarin.Forms;
 
 namespace ApexPost.Courier.Views
 {

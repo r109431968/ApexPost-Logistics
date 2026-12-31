@@ -6,8 +6,6 @@ using Acr.UserDialogs;
 using ApexPost.Courier.Models;
 using ApexPost.Courier.Services;
 using ApexPost.Courier.Views;
-using Xamarin.Essentials;
-using Xamarin.Forms;
 
 namespace ApexPost.Courier.ViewModels
 {

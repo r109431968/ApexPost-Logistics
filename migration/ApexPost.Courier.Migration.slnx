@@ -1,5 +1,5 @@
 <Solution>
-  <!-- Week 10: the migrated ApexPost Courier (Xamarin.Forms 5 -> .NET MAUI 10), kept apart from ApexPost.slnx because the
+  <!-- Week 10: the migrated ApexPost Courier (Xamarin Forms 5 -> .NET MAUI 10), kept apart from ApexPost.slnx because the
        repository already has a Week 4 project called ApexPost.Courier. -->
   <Project Path="ApexPost.Courier/ApexPost.Courier.csproj" />
 </Solution>

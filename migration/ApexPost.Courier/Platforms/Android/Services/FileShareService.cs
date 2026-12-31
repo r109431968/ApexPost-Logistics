@@ -2,7 +2,6 @@ using System.IO;
 using System.Threading.Tasks;
 using ApexPost.Courier.Droid.Services;
 using ApexPost.Courier.Services;
-using Xamarin.Essentials;
 
 [assembly: Xamarin.Forms.Dependency(typeof(FileShareService))]
 
