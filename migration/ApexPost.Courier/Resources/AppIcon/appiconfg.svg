@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <!-- A parcel: amber box with a navy strap -->
+  <rect x="148" y="160" width="160" height="136" rx="12" fill="#F2A900" />
+  <rect x="148" y="160" width="160" height="34" rx="12" fill="#FFC93C" />
+  <rect x="216" y="160" width="24" height="136" fill="#1F3A5F" />
+</svg>

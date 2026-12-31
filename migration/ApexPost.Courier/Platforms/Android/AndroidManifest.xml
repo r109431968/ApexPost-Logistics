@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The package name and version now come from ApplicationId / ApplicationVersion in the project file, and the target SDK
+     from net10.0-android (API 36), not from this file. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:label="ApexPost Courier"></application>
+	<!-- Same permissions as the legacy app: the header shows whether the phone is online. -->
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	<uses-permission android:name="android.permission.INTERNET" />
+</manifest>
